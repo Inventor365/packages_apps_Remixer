@@ -190,4 +190,33 @@
             android:defaultValue="false" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="sb_extra_padding_category"
+        android:title="@string/statusbar_extra_padding_category">
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="statusbar_extra_padding_start"
+            android:title="@string/statusbar_extra_padding_start_title"
+            android:defaultValue="0"
+            android:max="30"
+            app:min="-30"
+            app:showSeekBarValue="true" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="statusbar_extra_padding_top"
+            android:title="@string/statusbar_extra_padding_top_title"
+            android:defaultValue="0"
+            android:max="30"
+            app:min="-30"
+            app:showSeekBarValue="true" />
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="statusbar_extra_padding_end"
+            android:title="@string/statusbar_extra_padding_end_title"
+            android:defaultValue="0"
+            android:max="30"
+            app:min="-30"
+            app:showSeekBarValue="true" />
+    </PreferenceCategory>
+
 </PreferenceScreen>
