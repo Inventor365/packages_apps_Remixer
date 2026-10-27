@@ -340,9 +340,13 @@ class TrickyStore : SettingsPreferenceFragment() {
         val keyboxExists = !Settings.Secure.getString(
             requireContext().contentResolver, KEYBOX_KEY).isNullOrEmpty()
 
-        val targetContent = Settings.Secure.getString(
-            requireContext().contentResolver, TARGET_KEY)
-        val targetCount = targetContent?.lines()?.count { it.isNotBlank() } ?: 0
+        val targets = TrickyStoreAppSettings.installedTargets(
+            requireContext().packageManager,
+            TrickyStoreAppSettings.parseTargetList(
+                Settings.Secure.getString(requireContext().contentResolver, TARGET_KEY),
+            ),
+        )
+        val targetCount = targets.count { it.value != TargetMode.SKIP }
 
         findPreference<Preference>("ts_import_keybox")?.summary =
             if (keyboxExists) getString(R.string.ts_keybox_installed)
@@ -1119,20 +1123,13 @@ class TrickyStore : SettingsPreferenceFragment() {
 
     // ---- Verification-mode summary ------------------------------------------
 
-    private fun buildVerificationSummary(): String {
-        val content = Settings.Secure.getString(
-            requireContext().contentResolver, TARGET_KEY)
-            ?: return getString(R.string.ts_verification_mode_auto)
+    private fun buildVerificationSummary(targets: Map<String, TargetMode>): String {
+        if (targets.isEmpty()) return getString(R.string.ts_verification_mode_auto)
 
-        var auto = 0; var cert = 0; var leaf = 0
-        content.lines().forEach { line ->
-            val t = line.trim()
-            if (t.isNotBlank()) when {
-                t.endsWith("!") -> cert++
-                t.endsWith("?") -> leaf++
-                else            -> auto++
-            }
-        }
+        val counts = targets.values.groupingBy { it }.eachCount()
+        val auto = counts[TargetMode.AUTO] ?: 0
+        val cert = counts[TargetMode.CERT_GEN] ?: 0
+        val leaf = counts[TargetMode.LEAF_HACK] ?: 0
 
         if (auto == 0 && cert == 0 && leaf == 0)
             return getString(R.string.ts_verification_mode_auto)
