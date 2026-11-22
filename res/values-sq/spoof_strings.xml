@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Zgjidh profilin e imitimit</string>
     <string name="user_selectable_app_spoofing_summary">Imito vetitë e pajisjes për aplikacione dhe lojëra specifike</string>
     <string name="user_selectable_app_spoofing_title">Imitimi i aplikacioneve &amp; lojërave</string>
+    <string name="hide_developer_status_title">Fshih statusin e zhvilluesit</string>
+    <string name="hide_developer_status_summary">U thuaj aplikacioneve të zgjedhura se opsionet e zhvilluesit dhe korrigjimi USB janë të çaktivizuara</string>
+    <string name="hide_developer_status_none">"Nuk u përzgjodh asnjë aplikacion"</string>
+    <string name="hide_developer_status_empty">Zgjidh aplikacionet që refuzojnë të punojnë kur opsionet e zhvilluesit ose korrigjimi USB janë të aktivizuara</string>
+    <string name="hide_developer_status_clear">Pastro</string>
 </resources>

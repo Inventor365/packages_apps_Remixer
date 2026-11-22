@@ -3,4 +3,8 @@
     <plurals name="ts_added_installed_count">
         <item quantity="other">Hedeflere %d uygulama eklendi</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">%d uygulamadan gizli</item>
+        <item quantity="other">%d uygulamadan gizli</item>
+    </plurals>
 </resources>

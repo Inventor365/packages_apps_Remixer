@@ -15,4 +15,5 @@
     <string name="spoofing_reset_defaults_confirm">Ristabilìs</string>
     <string name="ts_untrusted_root_keep">Ten</string>
     <string name="ts_untrusted_root_replace">Sostituìs</string>
+    <string name="hide_developer_status_none">Nissune aplicazion selezionade</string>
 </resources>

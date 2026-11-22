@@ -4,4 +4,12 @@
         <item quantity="one">%d ઍપ લક્ષ્યોમાં ઉમેરાઈ</item>
         <item quantity="other">%d ઍપ લક્ષ્યોમાં ઉમેરાઈ</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">%d ઍપથી છુપાવેલું</item>
+        <item quantity="two">%d ઍપથી છુપાવેલું</item>
+        <item quantity="few">%d ઍપથી છુપાવેલું</item>
+        <item quantity="many">%d ઍપથી છુપાવેલું</item>
+        <item quantity="zero">%d ઍપથી છુપાવેલું</item>
+        <item quantity="other">%d ઍપથી છુપાવેલું</item>
+    </plurals>
 </resources>

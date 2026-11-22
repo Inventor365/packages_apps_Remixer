@@ -178,4 +178,9 @@
     <string name="ts_target_list_imported">Elenco di destinazioni importato</string>
     <string name="ts_untrusted_root_message">Questa keybox ha una catena di certificati radicata in un\'autorità che Resurrected Remix non riconosce. Su alcuni dispositivi potrebbe comunque superare Strong Integrity. Mantenerla installata o sostituirla con la keybox ufficiale?</string>
     <string name="ts_verification_leaf_count">%1$d foglia</string>
+    <string name="hide_developer_status_title">Nascondi stato sviluppatore</string>
+    <string name="hide_developer_status_summary">Indica alle app selezionate che le opzioni sviluppatore e il debug USB sono disattivati</string>
+    <string name="hide_developer_status_none">"Nessuna app selezionata"</string>
+    <string name="hide_developer_status_empty">Scegli le app che non funzionano con le opzioni sviluppatore o il debug USB attivi</string>
+    <string name="hide_developer_status_clear">Cancella</string>
 </resources>

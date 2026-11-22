@@ -180,4 +180,9 @@
     <string name="ts_fetch_keybox_summary">Завантажити офіційний keybox</string>
     <string name="ts_mode_skip">Пропустити</string>
     <string name="ts_untrusted_root_message">Цей keybox має ланцюжок сертифікатів, корінь якого належить центру, який Resurrected Remix не розпізнає. На деяких пристроях він усе ще може пройти Strong Integrity. Залишити його встановленим чи замінити офіційним keybox?</string>
+    <string name="hide_developer_status_title">Приховати статус розробника</string>
+    <string name="hide_developer_status_summary">Повідомляти вибраним застосункам, що параметри розробника та налагодження через USB вимкнено</string>
+    <string name="hide_developer_status_none">"Додатки не вибрано"</string>
+    <string name="hide_developer_status_empty">Виберіть застосунки, які не працюють, коли ввімкнено параметри розробника або налагодження через USB</string>
+    <string name="hide_developer_status_clear">Очистити</string>
 </resources>

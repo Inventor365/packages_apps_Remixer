@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Skryté pred %d aplikáciou</item>
+        <item quantity="few">Skryté pred %d aplikáciami</item>
+        <item quantity="many">Skryté pred %d aplikáciami</item>
+        <item quantity="other">Skryté pred %d aplikáciami</item>
+    </plurals>
+</resources>

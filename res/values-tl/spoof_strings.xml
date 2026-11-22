@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Piliin ang spoofing profile</string>
     <string name="user_selectable_app_spoofing_summary">I-spoof ang mga property ng device para sa mga partikular na app at laro</string>
     <string name="user_selectable_app_spoofing_title">App at game spoofing</string>
+    <string name="hide_developer_status_title">Itago ang developer status</string>
+    <string name="hide_developer_status_summary">Sabihin sa mga piniling app na naka-off ang developer options at USB debugging</string>
+    <string name="hide_developer_status_none">"Walang napiling app"</string>
+    <string name="hide_developer_status_empty">Piliin ang mga app na hindi gumagana kapag naka-on ang developer options o USB debugging</string>
+    <string name="hide_developer_status_clear">Burahin</string>
 </resources>

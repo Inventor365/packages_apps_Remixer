@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Pasirinkite klastojimo profilį</string>
     <string name="user_selectable_app_spoofing_summary">Klastoti įrenginio savybes konkrečioms programoms ir žaidimams</string>
     <string name="user_selectable_app_spoofing_title">Programų ir žaidimų klastojimas</string>
+    <string name="hide_developer_status_title">Slėpti kūrėjo būseną</string>
+    <string name="hide_developer_status_summary">Pasirinktoms programoms nurodyti, kad kūrėjo parinktys ir USB derinimas išjungti</string>
+    <string name="hide_developer_status_none">"Nepasirinkta jokių programų"</string>
+    <string name="hide_developer_status_empty">Pasirinkite programas, kurios neveikia, kai įjungtos kūrėjo parinktys ar USB derinimas</string>
+    <string name="hide_developer_status_clear">Išvalyti</string>
 </resources>

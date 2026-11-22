@@ -3,4 +3,8 @@
     <plurals name="ts_added_installed_count">
         <item quantity="other">Lisättiin %d sovellusta kohteisiin</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Piilotettu %d sovelluksesta</item>
+        <item quantity="other">Piilotettu %d sovelluksesta</item>
+    </plurals>
 </resources>

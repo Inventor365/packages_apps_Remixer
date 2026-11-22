@@ -177,4 +177,9 @@
     <string name="user_select_spoofing_profile_title">Velg spoofing-profil</string>
     <string name="user_selectable_app_spoofing_summary">Forfalsk enhetsegenskaper for bestemte apper og spill</string>
     <string name="user_selectable_app_spoofing_title">Spoofing for apper &amp; spill</string>
+    <string name="hide_developer_status_title">Skjul utviklerstatus</string>
+    <string name="hide_developer_status_summary">Si fra til valgte apper at utvikleralternativer og USB-feilsøking er av</string>
+    <string name="hide_developer_status_none">"Ingen apper er valgt"</string>
+    <string name="hide_developer_status_empty">Velg appene som ikke fungerer når utvikleralternativer eller USB-feilsøking er på</string>
+    <string name="hide_developer_status_clear">Tøm</string>
 </resources>

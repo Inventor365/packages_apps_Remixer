@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">স্পুফিং প্রোফাইল বেছে নিন</string>
     <string name="user_selectable_app_spoofing_summary">নির্দিষ্ট অ্যাপ ও গেমের জন্য ডিভাইসের বৈশিষ্ট্য স্পুফ করুন</string>
     <string name="user_selectable_app_spoofing_title">অ্যাপ ও গেম স্পুফিং</string>
+    <string name="hide_developer_status_title">ডেভেলপার স্ট্যাটাস লুকান</string>
+    <string name="hide_developer_status_summary">নির্বাচিত অ্যাপগুলোকে জানান যে ডেভেলপার অপশন ও USB ডিবাগিং বন্ধ আছে</string>
+    <string name="hide_developer_status_none">"কোনও অ্যাপ বেছে নেওয়া হয়নি"</string>
+    <string name="hide_developer_status_empty">যে অ্যাপগুলো ডেভেলপার অপশন বা USB ডিবাগিং চালু থাকলে কাজ করতে চায় না, সেগুলো বেছে নিন</string>
+    <string name="hide_developer_status_clear">মুছুন</string>
 </resources>

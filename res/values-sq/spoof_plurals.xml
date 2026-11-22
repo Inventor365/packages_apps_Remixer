@@ -8,4 +8,8 @@
         <item quantity="zero">U shtuan %d aplikacione te synimet</item>
         <item quantity="other">U shtuan %d aplikacione te synimet</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Fshehur nga %d aplikacion</item>
+        <item quantity="other">Fshehur nga %d aplikacione</item>
+    </plurals>
 </resources>

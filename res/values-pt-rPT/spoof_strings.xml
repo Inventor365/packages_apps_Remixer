@@ -126,4 +126,9 @@
     <string name="ts_mode_leaf">Folha</string>
     <string name="ts_untrusted_root_message">Este keybox tem uma cadeia de certificados ancorada em uma autoridade que o Resurrected Remix não reconhece. Ele ainda pode passar na Integridade Forte em alguns dispositivos. Manter instalado ou substituir pelo keybox oficial?</string>
     <string name="ts_verification_leaf_count">%1$d folha</string>
+    <string name="hide_developer_status_title">Ocultar status de desenvolvedor</string>
+    <string name="hide_developer_status_summary">Informar aos apps selecionados que as opções do desenvolvedor e a depuração USB estão desativadas</string>
+    <string name="hide_developer_status_none">"Nenhuma app selecionada"</string>
+    <string name="hide_developer_status_empty">Escolha os apps que não funcionam enquanto as opções do desenvolvedor ou a depuração USB estão ativadas</string>
+    <string name="hide_developer_status_clear">Limpar</string>
 </resources>

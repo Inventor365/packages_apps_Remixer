@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Абраць профіль падмены</string>
     <string name="user_selectable_app_spoofing_summary">Падмяняць уласцівасці прылады для пэўных прыкладанняў і гульняў</string>
     <string name="user_selectable_app_spoofing_title">Падмена для прыкладанняў і гульняў</string>
+    <string name="hide_developer_status_title">Схаваць статус распрацоўніка</string>
+    <string name="hide_developer_status_summary">Паведамляць выбраным праграмам, што параметры распрацоўніка і адладка па USB выключаны</string>
+    <string name="hide_developer_status_none">"Праграмы не выбраны"</string>
+    <string name="hide_developer_status_empty">Выберыце праграмы, якія не працуюць, калі ўключаны параметры распрацоўніка або адладка па USB</string>
+    <string name="hide_developer_status_clear">Ачысціць</string>
 </resources>

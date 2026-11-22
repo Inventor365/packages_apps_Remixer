@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Veldu líkingarsnið</string>
     <string name="user_selectable_app_spoofing_summary">Líkja eftir eiginleikum tækis fyrir ákveðin forrit og leiki</string>
     <string name="user_selectable_app_spoofing_title">Líking forrita &amp; leikja</string>
+    <string name="hide_developer_status_title">Fela þróunarstöðu</string>
+    <string name="hide_developer_status_summary">Segðu völdum forritum að þróunarvalkostir og USB-villuleit séu slökkt</string>
+    <string name="hide_developer_status_none">"Engin forrit valin"</string>
+    <string name="hide_developer_status_empty">Veldu forritin sem neita að virka meðan þróunarvalkostir eða USB-villuleit eru kveikt</string>
+    <string name="hide_developer_status_clear">Hreinsa</string>
 </resources>

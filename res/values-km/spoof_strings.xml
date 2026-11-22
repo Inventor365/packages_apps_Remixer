@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">ជ្រើសរើសប្រវត្តិរូបក្លែងបន្លំ</string>
     <string name="user_selectable_app_spoofing_summary">ក្លែងធ្វើលក្ខណៈឧបករណ៍សម្រាប់កម្មវិធី និងហ្គេមជាក់លាក់</string>
     <string name="user_selectable_app_spoofing_title">ការក្លែងធ្វើកម្មវិធី &amp; ហ្គេម</string>
+    <string name="hide_developer_status_title">លាក់ស្ថានភាពអ្នកអភិវឌ្ឍន៍</string>
+    <string name="hide_developer_status_summary">ប្រាប់កម្មវិធីដែលបានជ្រើសរើសថា ជម្រើសអ្នកអភិវឌ្ឍន៍ និង USB debugging ត្រូវបានបិទ</string>
+    <string name="hide_developer_status_none">"គ្មានកម្មវិធី​ដែលបាន​ជ្រើសរើសទេ"</string>
+    <string name="hide_developer_status_empty">ជ្រើសកម្មវិធីដែលមិនដំណើរការនៅពេលជម្រើសអ្នកអភិវឌ្ឍន៍ ឬ USB debugging ត្រូវបានបើក</string>
+    <string name="hide_developer_status_clear">សម្អាត</string>
 </resources>

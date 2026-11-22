@@ -5,4 +5,12 @@
         <item quantity="many">Aggiunte %d app ai target</item>
         <item quantity="other">Aggiunte %d app ai target</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Nascosto da %d app</item>
+        <item quantity="two">Nascosto da %d app</item>
+        <item quantity="few">Nascosto da %d app</item>
+        <item quantity="many">Nascosto da %d app</item>
+        <item quantity="zero">Nascosto da %d app</item>
+        <item quantity="other">Nascosto da %d app</item>
+    </plurals>
 </resources>

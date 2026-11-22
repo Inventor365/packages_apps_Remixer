@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">स्पूफिंग प्रोफाइल निवडा</string>
     <string name="user_selectable_app_spoofing_summary">विशिष्ट अ‍ॅप्स आणि गेम्ससाठी डिव्हाइस गुणधर्म स्पूफ करा</string>
     <string name="user_selectable_app_spoofing_title">अ‍ॅप आणि गेम स्पूफिंग</string>
+    <string name="hide_developer_status_title">डेव्हलपर स्टेटस लपवा</string>
+    <string name="hide_developer_status_summary">निवडलेल्या ॲप्सना सांगा की डेव्हलपर पर्याय आणि USB डीबगिंग बंद आहेत</string>
+    <string name="hide_developer_status_none">"अ‍ॅप्स निवडली नाहीत"</string>
+    <string name="hide_developer_status_empty">डेव्हलपर पर्याय किंवा USB डीबगिंग चालू असताना काम करण्यास नकार देणारे ॲप्स निवडा</string>
+    <string name="hide_developer_status_clear">साफ करा</string>
 </resources>

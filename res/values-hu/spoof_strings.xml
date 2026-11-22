@@ -179,4 +179,9 @@
     <string name="ts_mode_skip">Kihagyás</string>
     <string name="ts_target_list_imported">Célpontlista importálva</string>
     <string name="ts_untrusted_root_message">Ennek a keyboxnak olyan tanúsítványlánca van, amelynek gyökere a Resurrected Remix számára ismeretlen hitelesítő szervezethez tartozik. Egyes eszközökön így is átmehet az Erős integritás ellenőrzésen. Megtartod telepítve, vagy lecseréled a hivatalos keyboxra?</string>
+    <string name="hide_developer_status_title">Fejlesztői állapot elrejtése</string>
+    <string name="hide_developer_status_summary">Értesítés a kiválasztott alkalmazásoknak, hogy a fejlesztői beállítások és az USB-hibakeresés ki van kapcsolva</string>
+    <string name="hide_developer_status_none">"Nincs kiválasztott alkalmazás"</string>
+    <string name="hide_developer_status_empty">Válaszd ki azokat az alkalmazásokat, amelyek nem működnek, ha a fejlesztői beállítások vagy az USB-hibakeresés be van kapcsolva</string>
+    <string name="hide_developer_status_clear">Törlés</string>
 </resources>

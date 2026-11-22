@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">%d tətbiqdən gizlədilib</item>
+        <item quantity="two">%d tətbiqdən gizlədilib</item>
+        <item quantity="few">%d tətbiqdən gizlədilib</item>
+        <item quantity="many">%d tətbiqdən gizlədilib</item>
+        <item quantity="zero">%d tətbiqdən gizlədilib</item>
+        <item quantity="other">%d tətbiqdən gizlədilib</item>
+    </plurals>
+</resources>

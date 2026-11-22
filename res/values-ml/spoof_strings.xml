@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">സ്പൂഫിംഗ് പ്രൊഫൈൽ തിരഞ്ഞെടുക്കുക</string>
     <string name="user_selectable_app_spoofing_summary">നിർദ്ദിഷ്ട ആപ്പുകൾക്കും ഗെയിമുകൾക്കും ഉപകരണ പ്രോപ്പർട്ടികൾ സ്പൂഫ് ചെയ്യുക</string>
     <string name="user_selectable_app_spoofing_title">ആപ്പ് &amp; ഗെയിം സ്പൂഫിംഗ്</string>
+    <string name="hide_developer_status_title">ഡെവലപ്പർ സ്റ്റാറ്റസ് മറയ്ക്കുക</string>
+    <string name="hide_developer_status_summary">ഡെവലപ്പർ ഓപ്‌ഷനുകളും USB ഡീബഗ്ഗിംഗും ഓഫാണെന്ന് തിരഞ്ഞെടുത്ത ആപ്പുകളെ അറിയിക്കുക</string>
+    <string name="hide_developer_status_none">"ആപ്പുകളൊന്നും തിരഞ്ഞെടുത്തിട്ടില്ല"</string>
+    <string name="hide_developer_status_empty">ഡെവലപ്പർ ഓപ്‌ഷനോ USB ഡീബഗ്ഗിംഗോ ഓണായിരിക്കുമ്പോൾ പ്രവർത്തിക്കാത്ത ആപ്പുകൾ തിരഞ്ഞെടുക്കുക</string>
+    <string name="hide_developer_status_clear">മായ്ക്കുക</string>
 </resources>

@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Spoofing профайл сонгох</string>
     <string name="user_selectable_app_spoofing_summary">Тодорхой апп, тоглоомд төхөөрөмжийн шинж чанарыг хуурамчаар харуулах</string>
     <string name="user_selectable_app_spoofing_title">Апп &amp; тоглоомын spoofing</string>
+    <string name="hide_developer_status_title">Хөгжүүлэгчийн статусыг нуух</string>
+    <string name="hide_developer_status_summary">Сонгосон аппуудад хөгжүүлэгчийн тохиргоо болон USB дебаг унтраалттай гэж мэдэгдэх</string>
+    <string name="hide_developer_status_none">"Ямар ч аппыг сонгоогүй"</string>
+    <string name="hide_developer_status_empty">Хөгжүүлэгчийн тохиргоо эсвэл USB дебаг асаалттай үед ажиллахаас татгалздаг аппуудыг сонгоно уу</string>
+    <string name="hide_developer_status_clear">Цэвэрлэх</string>
 </resources>

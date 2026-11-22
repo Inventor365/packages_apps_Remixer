@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Chagua wasifu wa kuiga kifaa</string>
     <string name="user_selectable_app_spoofing_summary">Jifanye kuwa sifa za kifaa kwa programu na michezo mahususi</string>
     <string name="user_selectable_app_spoofing_title">Uigaji wa programu &amp; michezo</string>
+    <string name="hide_developer_status_title">Ficha hali ya msanidi</string>
+    <string name="hide_developer_status_summary">Waambie programu zilizochaguliwa kuwa chaguo za msanidi na utatuzi wa USB zimezimwa</string>
+    <string name="hide_developer_status_none">"Hujachagua programu yoyote"</string>
+    <string name="hide_developer_status_empty">Chagua programu zinazokataa kufanya kazi wakati chaguo za msanidi au utatuzi wa USB zimewashwa</string>
+    <string name="hide_developer_status_clear">Futa</string>
 </resources>

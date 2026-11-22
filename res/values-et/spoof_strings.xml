@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Vali võltsimisprofiil</string>
     <string name="user_selectable_app_spoofing_summary">Võltsi seadme omadused kindlate rakenduste ja mängude jaoks</string>
     <string name="user_selectable_app_spoofing_title">Rakenduste ja mängude võltsimine</string>
+    <string name="hide_developer_status_title">Peida arendaja staatus</string>
+    <string name="hide_developer_status_summary">Ütle valitud rakendustele, et arendajaseaded ja USB-silumine on välja lülitatud</string>
+    <string name="hide_developer_status_none">"Rakendusi pole valitud"</string>
+    <string name="hide_developer_status_empty">Vali rakendused, mis ei tööta, kui arendajaseaded või USB-silumine on sisse lülitatud</string>
+    <string name="hide_developer_status_clear">Tühjenda</string>
 </resources>

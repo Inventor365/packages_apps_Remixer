@@ -4,4 +4,8 @@
         <item quantity="one">เพิ่มแอป %d แอปลงในเป้าหมายแล้ว</item>
         <item quantity="other">เพิ่มแอป %d แอปลงในเป้าหมายแล้ว</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">ซ่อนจาก %d แอป</item>
+        <item quantity="other">ซ่อนจาก %d แอป</item>
+    </plurals>
 </resources>

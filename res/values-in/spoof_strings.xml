@@ -180,4 +180,9 @@
     <string name="ts_target_list_imported">Daftar target diimpor</string>
     <string name="ts_untrusted_root_message">Keybox ini memiliki rantai sertifikat yang berakar pada otoritas yang tidak dikenali Resurrected Remix. Keybox ini mungkin tetap lolos Strong Integrity di sejumlah perangkat. Tetap pasang atau ganti dengan keybox resmi?</string>
     <string name="ts_verification_leaf_count">%1$d leaf</string>
+    <string name="hide_developer_status_title">Sembunyikan status pengembang</string>
+    <string name="hide_developer_status_summary">Beri tahu aplikasi terpilih bahwa opsi pengembang dan USB debugging nonaktif</string>
+    <string name="hide_developer_status_none">"Tidak ada aplikasi yang dipilih"</string>
+    <string name="hide_developer_status_empty">Pilih aplikasi yang tidak bisa berfungsi saat opsi pengembang atau USB debugging aktif</string>
+    <string name="hide_developer_status_clear">Hapus</string>
 </resources>

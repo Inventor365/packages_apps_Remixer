@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Sélectionner le profil d\'usurpation</string>
     <string name="user_selectable_app_spoofing_summary">Usurper les propriétés de l\'appareil pour certaines applications et certains jeux</string>
     <string name="user_selectable_app_spoofing_title">Usurpation pour applications et jeux</string>
+    <string name="hide_developer_status_title">Masquer l\'état développeur</string>
+    <string name="hide_developer_status_summary">Indiquer aux applications sélectionnées que les options pour les développeurs et le débogage USB sont désactivés</string>
+    <string name="hide_developer_status_none">"Aucune application sélectionnée"</string>
+    <string name="hide_developer_status_empty">Choisir les applications qui refusent de fonctionner lorsque les options pour les développeurs ou le débogage USB sont activés</string>
+    <string name="hide_developer_status_clear">Effacer</string>
 </resources>

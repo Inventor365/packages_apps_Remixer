@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Vyberte profil spoofingu</string>
     <string name="user_selectable_app_spoofing_summary">Spoofovat vlastnosti zařízení pro konkrétní aplikace a hry</string>
     <string name="user_selectable_app_spoofing_title">Spoofing aplikací a her</string>
+    <string name="hide_developer_status_title">Skrýt stav vývojáře</string>
+    <string name="hide_developer_status_summary">Řekne vybraným aplikacím, že možnosti pro vývojáře a ladění USB jsou vypnuté</string>
+    <string name="hide_developer_status_none">"Nebyly vybrány žádné aplikace"</string>
+    <string name="hide_developer_status_empty">Vyberte aplikace, které odmítají fungovat, když jsou zapnuté možnosti pro vývojáře nebo ladění USB</string>
+    <string name="hide_developer_status_clear">Vymazat</string>
 </resources>

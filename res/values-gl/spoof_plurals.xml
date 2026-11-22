@@ -7,4 +7,12 @@
         <item quantity="many">Engadironse %d aplicacións aos destinos</item>
         <item quantity="other">Engadironse %d aplicacións aos destinos</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Oculto para %d aplicación</item>
+        <item quantity="two">Oculto para %d aplicacións</item>
+        <item quantity="few">Oculto para %d aplicacións</item>
+        <item quantity="many">Oculto para %d aplicacións</item>
+        <item quantity="zero">Oculto para %d aplicacións</item>
+        <item quantity="other">Oculto para %d aplicacións</item>
+    </plurals>
 </resources>

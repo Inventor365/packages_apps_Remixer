@@ -4,4 +4,8 @@
         <item quantity="one">បានបន្ថែមកម្មវិធី %d ទៅគោលដៅ</item>
         <item quantity="other">បានបន្ថែមកម្មវិធី %d ទៅគោលដៅ</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">លាក់ពី‌កម្មវិធី %d</item>
+        <item quantity="other">លាក់ពីកម្មវិធី %d</item>
+    </plurals>
 </resources>

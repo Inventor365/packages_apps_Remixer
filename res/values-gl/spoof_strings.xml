@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Selecciona un perfil de falsificación</string>
     <string name="user_selectable_app_spoofing_summary">Falsificar as propiedades do dispositivo para aplicacións e xogos concretos</string>
     <string name="user_selectable_app_spoofing_title">Falsificación de aplicacións e xogos</string>
+    <string name="hide_developer_status_title">Ocultar estado de programador</string>
+    <string name="hide_developer_status_summary">Indicarlles ás aplicacións seleccionadas que as opcións de programador e a depuración USB están desactivadas</string>
+    <string name="hide_developer_status_none">"Non hai ningunha aplicación seleccionada"</string>
+    <string name="hide_developer_status_empty">Escolle as aplicacións que non funcionan mentres as opcións de programador ou a depuración USB están activadas</string>
+    <string name="hide_developer_status_clear">Limpar</string>
 </resources>

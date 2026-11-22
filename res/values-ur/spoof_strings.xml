@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">اسپوفنگ پروفائل منتخب کریں</string>
     <string name="user_selectable_app_spoofing_summary">مخصوص ایپس اور گیمز کے لیے آلے کی خصوصیات اسپوف کریں</string>
     <string name="user_selectable_app_spoofing_title">ایپ اور گیم اسپوفنگ</string>
+    <string name="hide_developer_status_title">ڈیولپر اسٹیٹس چھپائیں</string>
+    <string name="hide_developer_status_summary">منتخب ایپس کو بتائیں کہ ڈیولپر آپشنز اور USB ڈی بگنگ بند ہیں</string>
+    <string name="hide_developer_status_none">"کوئی ایپ منتخب نہیں ہے"</string>
+    <string name="hide_developer_status_empty">وہ ایپس منتخب کریں جو ڈیولپر آپشنز یا USB ڈی بگنگ آن ہونے پر کام کرنے سے انکار کرتی ہیں</string>
+    <string name="hide_developer_status_clear">صاف کریں</string>
 </resources>

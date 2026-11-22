@@ -177,4 +177,9 @@
     <string name="ts_keybox_installed">Keybox yüklendi</string>
     <string name="ts_target_list_imported">Hedef listesi içe aktarıldı</string>
     <string name="ts_untrusted_root_message">Bu keybox\'ın sertifika zinciri, Resurrected Remix\'in tanımadığı bir otoriteye dayanıyor. Yine de bazı cihazlarda Strong Integrity\'yi geçebilir. Yüklü tutulsun mu, yoksa resmi keybox ile mi değiştirilsin?</string>
+    <string name="hide_developer_status_title">Geliştirici durumunu gizle</string>
+    <string name="hide_developer_status_summary">Seçili uygulamalara geliştirici seçenekleri ve USB hata ayıklamanın kapalı olduğunu bildir</string>
+    <string name="hide_developer_status_none">"Hiçbir uygulama seçilmedi"</string>
+    <string name="hide_developer_status_empty">Geliştirici seçenekleri veya USB hata ayıklama açıkken çalışmayı reddeden uygulamaları seç</string>
+    <string name="hide_developer_status_clear">Temizle</string>
 </resources>

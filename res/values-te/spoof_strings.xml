@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">స్పూఫింగ్ ప్రొఫైల్‌ను ఎంచుకోండి</string>
     <string name="user_selectable_app_spoofing_summary">నిర్దిష్ట యాప్‌లు మరియు గేమ్‌ల కోసం పరికర లక్షణాలను స్పూఫ్ చేయండి</string>
     <string name="user_selectable_app_spoofing_title">యాప్ &amp; గేమ్ స్పూఫింగ్</string>
+    <string name="hide_developer_status_title">డెవలపర్ స్టేటస్‌ను దాచండి</string>
+    <string name="hide_developer_status_summary">డెవలపర్ ఆప్షన్‌లు, USB డీబగ్గింగ్ ఆఫ్‌లో ఉన్నాయని ఎంచుకున్న యాప్‌లకు తెలియజేయండి</string>
+    <string name="hide_developer_status_none">"యాప్‌లు ఏవీ ఎంచుకోబడలేదు"</string>
+    <string name="hide_developer_status_empty">డెవలపర్ ఆప్షన్‌లు లేదా USB డీబగ్గింగ్ ఆన్‌లో ఉన్నప్పుడు పని చేయని యాప్‌లను ఎంచుకోండి</string>
+    <string name="hide_developer_status_clear">క్లియర్</string>
 </resources>

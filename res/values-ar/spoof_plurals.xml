@@ -6,4 +6,9 @@
         <item quantity="many">تمت إضافة %d تطبيقاً إلى الأهداف</item>
         <item quantity="other">تمت إضافة %d تطبيق إلى الأهداف</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="few">مخفي من %d تطبيقات</item>
+        <item quantity="many">مخفي من %d تطبيقًا</item>
+        <item quantity="other">مخفي من %d تطبيق</item>
+    </plurals>
 </resources>

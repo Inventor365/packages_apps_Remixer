@@ -7,4 +7,9 @@
         <item quantity="many">Au fost adăugate %d de aplicații la ținte</item>
         <item quantity="other">Au fost adăugate %d aplicații la ținte</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Ascuns de la %d aplicație</item>
+        <item quantity="few">Ascuns de la %d aplicații</item>
+        <item quantity="other">Ascuns de la %d de aplicații</item>
+    </plurals>
 </resources>

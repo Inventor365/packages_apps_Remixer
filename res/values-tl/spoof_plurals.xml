@@ -4,4 +4,8 @@
         <item quantity="one">Idinagdag ang %d na app sa mga target</item>
         <item quantity="other">Idinagdag ang %d (na) app sa mga target</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Nakatago sa %d app</item>
+        <item quantity="other">Nakatago sa %d na app</item>
+    </plurals>
 </resources>

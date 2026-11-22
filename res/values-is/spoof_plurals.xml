@@ -4,4 +4,12 @@
         <item quantity="one">Bætti %d forriti við markforrit</item>
         <item quantity="other">Bætti %d forritum við markforrit</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Falið fyrir %d forriti</item>
+        <item quantity="two">Falið fyrir %d forritum</item>
+        <item quantity="few">Falið fyrir %d forritum</item>
+        <item quantity="many">Falið fyrir %d forritum</item>
+        <item quantity="zero">Falið fyrir %d forritum</item>
+        <item quantity="other">Falið fyrir %d forritum</item>
+    </plurals>
 </resources>

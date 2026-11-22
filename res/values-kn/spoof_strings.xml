@@ -178,4 +178,9 @@
     <string name="user_select_spoofing_profile_title">ಸ್ಪೂಫಿಂಗ್ ಪ್ರೊಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ</string>
     <string name="user_selectable_app_spoofing_summary">ನಿರ್ದಿಷ್ಟ ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಆಟಗಳಿಗೆ ಸಾಧನದ ಗುಣಲಕ್ಷಣಗಳನ್ನು ಸ್ಪೂಫ್ ಮಾಡಿ</string>
     <string name="user_selectable_app_spoofing_title">ಆ್ಯಪ್ &amp; ಆಟ ಸ್ಪೂಫಿಂಗ್</string>
+    <string name="hide_developer_status_title">ಡೆವಲಪರ್ ಸ್ಥಿತಿಯನ್ನು ಮರೆಮಾಡಿ</string>
+    <string name="hide_developer_status_summary">ಆಯ್ಕೆಮಾಡಿದ ಆ್ಯಪ್‌ಗಳಿಗೆ ಡೆವಲಪರ್ ಆಯ್ಕೆಗಳು ಮತ್ತು USB ಡಿಬಗ್ಗಿಂಗ್ ಆಫ್ ಆಗಿವೆ ಎಂದು ತಿಳಿಸಿ</string>
+    <string name="hide_developer_status_none">"ಯಾವುದೇ ಆ್ಯಪ್‌ಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಲಾಗಿಲ್ಲ"</string>
+    <string name="hide_developer_status_empty">ಡೆವಲಪರ್ ಆಯ್ಕೆಗಳು ಅಥವಾ USB ಡಿಬಗ್ಗಿಂಗ್ ಆನ್ ಆಗಿದ್ದಾಗ ಕೆಲಸ ಮಾಡದ ಆ್ಯಪ್‌ಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
+    <string name="hide_developer_status_clear">ತೆರವುಗೊಳಿಸಿ</string>
 </resources>

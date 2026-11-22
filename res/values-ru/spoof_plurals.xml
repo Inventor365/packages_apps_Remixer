@@ -6,4 +6,10 @@
         <item quantity="many">Добавлено %d приложений в цели</item>
         <item quantity="other">Добавлено %d приложения в цели</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Скрыто в %d приложении</item>
+        <item quantity="few">Скрыто в %d приложениях</item>
+        <item quantity="many">Скрыто в %d приложениях</item>
+        <item quantity="other">Скрыто в %d приложениях</item>
+    </plurals>
 </resources>

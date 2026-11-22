@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Izberi profil lažne predstavitve</string>
     <string name="user_selectable_app_spoofing_summary">Lažno predstavljanje lastnosti naprave za določene aplikacije in igre</string>
     <string name="user_selectable_app_spoofing_title">Lažno predstavljanje za aplikacije in igre</string>
+    <string name="hide_developer_status_title">Skrij stanje razvijalca</string>
+    <string name="hide_developer_status_summary">Izbranim aplikacijam sporoči, da so možnosti za razvijalce in odpravljanje napak prek USB izklopljene</string>
+    <string name="hide_developer_status_none">"Ni izbranih aplikacij"</string>
+    <string name="hide_developer_status_empty">Izberi aplikacije, ki ne delujejo, dokler so možnosti za razvijalce ali odpravljanje napak prek USB vklopljene</string>
+    <string name="hide_developer_status_clear">Počisti</string>
 </resources>

@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">ව්‍යාජ පැතිකඩ තෝරන්න</string>
     <string name="user_selectable_app_spoofing_summary">නිශ්චිත යෙදුම් සහ ක්‍රීඩා සඳහා උපාංග ගුණාංග ව්‍යාජ කරන්න</string>
     <string name="user_selectable_app_spoofing_title">යෙදුම් සහ ක්‍රීඩා ව්‍යාජ කිරීම</string>
+    <string name="hide_developer_status_title">සංවර්ධක තත්ත්වය සඟවන්න</string>
+    <string name="hide_developer_status_summary">සංවර්ධක විකල්ප සහ USB දෝෂ නිවැරදි කිරීම අක්‍රිය බව තෝරාගත් යෙදුම් වලට දන්වන්න</string>
+    <string name="hide_developer_status_none">"යෙදුම් කිසිවක් තෝරා නැත"</string>
+    <string name="hide_developer_status_empty">සංවර්ධක විකල්ප හෝ USB දෝෂ නිවැරදි කිරීම සක්‍රිය විට ක්‍රියා කිරීමට ප්‍රතික්ෂේප කරන යෙදුම් තෝරන්න</string>
+    <string name="hide_developer_status_clear">හිස් කරන්න</string>
 </resources>

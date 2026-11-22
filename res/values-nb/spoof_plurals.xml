@@ -4,4 +4,12 @@
         <item quantity="one">%d app lagt til i målene</item>
         <item quantity="other">%d apper lagt til i målene</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Skjult for %d app</item>
+        <item quantity="two">Skjult for %d apper</item>
+        <item quantity="few">Skjult for %d apper</item>
+        <item quantity="many">Skjult for %d apper</item>
+        <item quantity="zero">Skjult for %d apper</item>
+        <item quantity="other">Skjult for %d apper</item>
+    </plurals>
 </resources>

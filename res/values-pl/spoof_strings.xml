@@ -180,4 +180,9 @@
     <string name="ts_mode_skip">Pomiń</string>
     <string name="ts_target_list_imported">Zaimportowano listę celów</string>
     <string name="ts_untrusted_root_message">Ten keybox ma łańcuch certyfikatów oparty na urzędzie, którego Resurrected Remix nie rozpoznaje. Na niektórych urządzeniach może nadal przejść Strong Integrity. Zachować go zainstalowanego czy zastąpić oficjalnym keyboxem?</string>
+    <string name="hide_developer_status_title">Skryj status dewelopera</string>
+    <string name="hide_developer_status_summary">Informuj wybrane aplikacje, że opcje dewelopera i debugowanie USB są wyłączone</string>
+    <string name="hide_developer_status_none">"Brak wybranych aplikacji"</string>
+    <string name="hide_developer_status_empty">Wybierz aplikacje, które nie działają, gdy opcje dewelopera lub debugowanie USB są włączone</string>
+    <string name="hide_developer_status_clear">Wyczyść</string>
 </resources>

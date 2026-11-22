@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Oculto em %d app</item>
+        <item quantity="two">Oculto em %d apps</item>
+        <item quantity="few">Oculto em %d apps</item>
+        <item quantity="many">Oculto em %d apps</item>
+        <item quantity="other">Oculto em %d apps</item>
+        <item quantity="zero">Oculto em %d apps</item>
+    </plurals>
+</resources>

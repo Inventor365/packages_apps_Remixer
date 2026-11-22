@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Kies nabootsingsprofiel</string>
     <string name="user_selectable_app_spoofing_summary">Naboots toesteleienskappe vir spesifieke programme en speletjies</string>
     <string name="user_selectable_app_spoofing_title">Program- &amp; speletjie-nabootsing</string>
+    <string name="hide_developer_status_title">Verberg ontwikkelaarstatus</string>
+    <string name="hide_developer_status_summary">Vertel geselekteerde programme dat ontwikkelaarsopsies en USB-ontfouting af is</string>
+    <string name="hide_developer_status_none">"Geen apps gekies nie"</string>
+    <string name="hide_developer_status_empty">Kies die programme wat weier om te werk terwyl ontwikkelaarsopsies of USB-ontfouting aan is</string>
+    <string name="hide_developer_status_clear">Maak skoon</string>
 </resources>

@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Επιλογή προφίλ προσομοίωσης</string>
     <string name="user_selectable_app_spoofing_summary">Προσομοίωση ιδιοτήτων συσκευής για συγκεκριμένες εφαρμογές και παιχνίδια</string>
     <string name="user_selectable_app_spoofing_title">Προσομοίωση για εφαρμογές &amp; παιχνίδια</string>
+    <string name="hide_developer_status_title">Απόκρυψη κατάστασης προγραμματιστή</string>
+    <string name="hide_developer_status_summary">Ενημέρωση επιλεγμένων εφαρμογών ότι οι επιλογές προγραμματιστή και ο εντοπισμός σφαλμάτων USB είναι απενεργοποιημένα</string>
+    <string name="hide_developer_status_none">"Δεν επιλέχτηκαν εφαρμογές"</string>
+    <string name="hide_developer_status_empty">Επιλέξτε τις εφαρμογές που αρνούνται να λειτουργήσουν όταν είναι ενεργοποιημένες οι επιλογές προγραμματιστή ή ο εντοπισμός σφαλμάτων USB</string>
+    <string name="hide_developer_status_clear">Εκκαθάριση</string>
 </resources>

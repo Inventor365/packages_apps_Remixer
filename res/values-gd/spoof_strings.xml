@@ -17,4 +17,5 @@
     <string name="ts_untrusted_root_keep">Cùm</string>
     <string name="ts_untrusted_root_replace">Cuir ’na àite</string>
     <string name="ts_verification_mode_auto">Fèin-obrachail</string>
+    <string name="hide_developer_status_none">Cha deach aplacaid a thaghadh</string>
 </resources>

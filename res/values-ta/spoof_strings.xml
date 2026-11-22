@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">spoofing சுயவிவரத்தைத் தேர்ந்தெடு</string>
     <string name="user_selectable_app_spoofing_summary">குறிப்பிட்ட ஆப்ஸ்கள் மற்றும் கேம்களுக்கான சாதனப் பண்புகளை போலியாக்கு</string>
     <string name="user_selectable_app_spoofing_title">ஆப்ஸ் &amp; கேம் spoofing</string>
+    <string name="hide_developer_status_title">மேம்பாட்டாளர் நிலையை மறை</string>
+    <string name="hide_developer_status_summary">மேம்பாட்டாளர் விருப்பங்கள் மற்றும் USB பிழைதிருத்தம் முடக்கப்பட்டுள்ளதாக தேர்ந்தெடுக்கப்பட்ட ஆப்ஸுக்குத் தெரிவி</string>
+    <string name="hide_developer_status_none">"ஆப்ஸ் எதுவும் தேர்ந்தெடுக்கப்படவில்லை"</string>
+    <string name="hide_developer_status_empty">மேம்பாட்டாளர் விருப்பங்கள் அல்லது USB பிழைதிருத்தம் இயக்கத்தில் இருக்கும்போது செயல்பட மறுக்கும் ஆப்ஸைத் தேர்ந்தெடு</string>
+    <string name="hide_developer_status_clear">அழி</string>
 </resources>

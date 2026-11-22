@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Vælg spoof-profil</string>
     <string name="user_selectable_app_spoofing_summary">Spoof enhedsegenskaber for bestemte apps og spil</string>
     <string name="user_selectable_app_spoofing_title">App- og spilspoofing</string>
+    <string name="hide_developer_status_title">Skjul udviklerstatus</string>
+    <string name="hide_developer_status_summary">Fortæl udvalgte apps, at udviklerindstillinger og USB-fejlretning er slået fra</string>
+    <string name="hide_developer_status_none">"Ingen apps er valgt"</string>
+    <string name="hide_developer_status_empty">Vælg de apps, der nægter at virke, mens udviklerindstillinger eller USB-fejlretning er slået til</string>
+    <string name="hide_developer_status_clear">Ryd</string>
 </resources>

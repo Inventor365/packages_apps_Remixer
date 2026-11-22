@@ -178,4 +178,9 @@
     <string name="user_select_spoofing_profile_title">Izaberite profil lažiranja</string>
     <string name="user_selectable_app_spoofing_summary">Lažirajte svojstva uređaja za određene aplikacije i igre</string>
     <string name="user_selectable_app_spoofing_title">Lažiranje za aplikacije i igre</string>
+    <string name="hide_developer_status_title">Sakrij status programera</string>
+    <string name="hide_developer_status_summary">Obavesti izabrane aplikacije da su opcije programera i USB otklanjanje grešaka isključeni</string>
+    <string name="hide_developer_status_none">"Nema izabranih aplikacija"</string>
+    <string name="hide_developer_status_empty">Izaberite aplikacije koje ne rade dok su opcije programera ili USB otklanjanje grešaka uključeni</string>
+    <string name="hide_developer_status_clear">Obriši</string>
 </resources>

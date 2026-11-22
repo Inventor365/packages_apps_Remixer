@@ -180,4 +180,9 @@
     <string name="ts_target_list_imported">対象リストをインポートしました</string>
     <string name="ts_untrusted_root_message">この keybox の証明書チェーンは、Resurrected Remix が認識しない認証局をルートとしています。一部の端末では引き続き Strong Integrity に合格する場合があります。インストールしたままにしますか、それとも公式 keybox に置き換えますか？</string>
     <string name="ts_verification_leaf_count">末端証明書 %1$d 件</string>
+    <string name="hide_developer_status_title">開発者ステータスを非表示</string>
+    <string name="hide_developer_status_summary">開発者オプションとUSB デバッグがオフであることを選択したアプリに伝える</string>
+    <string name="hide_developer_status_none">"アプリが選択されていません"</string>
+    <string name="hide_developer_status_empty">開発者オプションまたはUSB デバッグがオンの間は動作しないアプリを選択</string>
+    <string name="hide_developer_status_clear">クリア</string>
 </resources>

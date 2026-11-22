@@ -177,4 +177,9 @@
     <string name="ts_untrusted_root_message">Keybox này có chuỗi chứng chỉ bắt nguồn từ một cơ quan mà Resurrected Remix không nhận diện. Keybox vẫn có thể vượt qua Strong Integrity trên một số thiết bị. Bạn muốn giữ keybox này hay thay bằng keybox chính thức?</string>
     <string name="ts_untrusted_root_title">Gốc keybox không xác định</string>
     <string name="ts_verification_leaf_count">%1$d lá</string>
+    <string name="hide_developer_status_title">Ẩn trạng thái nhà phát triển</string>
+    <string name="hide_developer_status_summary">Cho biết với các ứng dụng đã chọn rằng tùy chọn nhà phát triển và gỡ lỗi USB đang tắt</string>
+    <string name="hide_developer_status_none">"Chưa chọn ứng dụng nào"</string>
+    <string name="hide_developer_status_empty">Chọn các ứng dụng không hoạt động khi tùy chọn nhà phát triển hoặc gỡ lỗi USB đang bật</string>
+    <string name="hide_developer_status_clear">Xoá</string>
 </resources>

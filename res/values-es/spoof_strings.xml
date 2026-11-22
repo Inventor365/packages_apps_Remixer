@@ -179,4 +179,9 @@
     <string name="ts_verification_auto_count">%1$d auto</string>
     <string name="ts_verification_cert_count">%1$d cert</string>
     <string name="ts_verification_leaf_count">%1$d leaf</string>
+    <string name="hide_developer_status_title">Ocultar estado de desarrollador</string>
+    <string name="hide_developer_status_summary">Indicar a las aplicaciones seleccionadas que las opciones de desarrollador y la depuración por USB están desactivadas</string>
+    <string name="hide_developer_status_none">"Ninguna aplicación seleccionada"</string>
+    <string name="hide_developer_status_empty">Elige las aplicaciones que no funcionan mientras las opciones de desarrollador o la depuración por USB están activadas</string>
+    <string name="hide_developer_status_clear">Borrar</string>
 </resources>

@@ -4,4 +4,8 @@
         <item quantity="one">Lisati %d rakendus sihtmärkidesse</item>
         <item quantity="other">Lisati %d rakendust sihtmärkidesse</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Peidetud %d rakenduse eest</item>
+        <item quantity="other">Peidetud %d rakenduse eest</item>
+    </plurals>
 </resources>

@@ -179,4 +179,9 @@
     <string name="ts_target_apps_empty_description">검색 또는 설정과 일치하는 앱이 없습니다</string>
     <string name="ts_target_list_imported">대상 목록을 가져왔습니다</string>
     <string name="ts_untrusted_root_message">이 키박스의 인증서 체인은 Resurrected Remix가 인식하지 못하는 인증 기관에서 시작됩니다. 일부 기기에서는 여전히 Strong Integrity를 통과할 수 있습니다. 설치된 상태로 유지할까요, 아니면 공식 키박스로 교체할까요?</string>
+    <string name="hide_developer_status_title">개발자 상태 숨기기</string>
+    <string name="hide_developer_status_summary">개발자 옵션과 USB 디버깅이 꺼져 있다고 선택한 앱에 알림</string>
+    <string name="hide_developer_status_none">"선택된 앱 없음"</string>
+    <string name="hide_developer_status_empty">개발자 옵션이나 USB 디버깅이 켜져 있으면 작동하지 않는 앱 선택</string>
+    <string name="hide_developer_status_clear">지우기</string>
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Sakriveno u %d aplikaciji</item>
+        <item quantity="few">Sakriveno u %d aplikacije</item>
+        <item quantity="other">Sakriveno u %d aplikacija</item>
+    </plurals>
+</resources>

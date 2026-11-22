@@ -178,4 +178,9 @@
     <string name="user_select_spoofing_profile_title">Khetha iphrofayela yokufaka amanga</string>
     <string name="user_selectable_app_spoofing_summary">Faka amanga ezakhiwo zedivayisi zezinhlelo zokusebenza nemidlalo ethile</string>
     <string name="user_selectable_app_spoofing_title">Ukufaka amanga kwezinhlelo zokusebenza nemidlalo</string>
+    <string name="hide_developer_status_title">Fihla istatus wesishothi</string>
+    <string name="hide_developer_status_summary">Tshela ezinhlelweni ezikhethiwe ukuthi izinketho zesishothi nokulungisa kwe-USB kuvaliwe</string>
+    <string name="hide_developer_status_none">"Awekho ama-app akhethiwe"</string>
+    <string name="hide_developer_status_empty">Khetha izinhlelo zokusebenza ezenqaba ukusebenza uma izinketho zesishothi noma ukulungisa kwe-USB kuvulekile</string>
+    <string name="hide_developer_status_clear">Sula</string>
 </resources>

@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Спуфинг профилин тандаңыз</string>
     <string name="user_selectable_app_spoofing_summary">Белгилүү колдонмолор жана оюндар үчүн түзмөктүн касиеттөрүн жасалма көрсөтүү</string>
     <string name="user_selectable_app_spoofing_title">Колдонмо жана оюн спуфинги</string>
+    <string name="hide_developer_status_title">Иштеп жаткан тиркемелер үчүн иштеп чыгуучунун статусун жашыруу</string>
+    <string name="hide_developer_status_summary">Тандалган тиркемелерге иштеп чыгуучунун параметрлери жана USB жөнүндөгү мүчүлүштүктөрдү оңдоо өчүк экенин билдирүү</string>
+    <string name="hide_developer_status_none">"Бир да колдонмо тандалган жок"</string>
+    <string name="hide_developer_status_empty">Иштеп чыгуучунун параметрлери же USB мүчүлүштүктөрдү оңдоо күйүк болгондо иштебей турган тиркемелерди тандоо</string>
+    <string name="hide_developer_status_clear">Тазалоо</string>
 </resources>

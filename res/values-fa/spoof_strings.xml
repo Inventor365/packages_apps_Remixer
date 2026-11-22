@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">انتخاب پروفایل جعل</string>
     <string name="user_selectable_app_spoofing_summary">جعل ویژگی‌های دستگاه برای برنامه‌ها و بازی‌های خاص</string>
     <string name="user_selectable_app_spoofing_title">جعل برنامه و بازی</string>
+    <string name="hide_developer_status_title">پنهان کردن وضعیت توسعه‌دهنده</string>
+    <string name="hide_developer_status_summary">به برنامه‌های انتخ��ابی بگو که گزینه‌های توسعه‌دهنده و اشکال‌زدایی USB خاموش هستند</string>
+    <string name="hide_developer_status_none">"برنامه‌ای انتخاب نشده است"</string>
+    <string name="hide_developer_status_empty">برنامه‌هایی را انتخاب کن که هنگام روشن بودن گزینه‌های توسعه‌دهنده یا اشکال‌زدایی USB کار نمی‌کنند</string>
+    <string name="hide_developer_status_clear">پاک کردن</string>
 </resources>

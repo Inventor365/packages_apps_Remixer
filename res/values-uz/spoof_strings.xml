@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Soxtalashtirish profilini tanlang</string>
     <string name="user_selectable_app_spoofing_summary">Muayyan ilova va o‘yinlar uchun qurilma xususiyatlarini soxtalashtirish</string>
     <string name="user_selectable_app_spoofing_title">Ilova va o‘yin soxtalashtirish</string>
+    <string name="hide_developer_status_title">Developer status’ni yashirish</string>
+    <string name="hide_developer_status_summary">Tanlangan ilovalarga dasturchi sozlamalari va USB disk raskadrovkasi o‘chirilganligini bildirish</string>
+    <string name="hide_developer_status_none">"Hech qanday ilova tanlanmagan"</string>
+    <string name="hide_developer_status_empty">Dasturchi sozlamalari yoki USB disk raskadrovkasi yoqilganda ishlamaydigan ilovalarni tanlang</string>
+    <string name="hide_developer_status_clear">Tozalash</string>
 </resources>

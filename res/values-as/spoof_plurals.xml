@@ -3,4 +3,12 @@
     <plurals name="ts_added_installed_count">
         <item quantity="other">%d টা এপ লক্ষ্যত যোগ হ\'ল</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">%d টা এপ্‌ৰ পৰা লুকুওৱা</item>
+        <item quantity="two">%d টা এপ্‌ৰ পৰা লুকুওৱা</item>
+        <item quantity="few">%d টা এপ্‌ৰ পৰা লুকুওৱা</item>
+        <item quantity="many">%d টা এপ্‌ৰ পৰা লুকুওৱা</item>
+        <item quantity="zero">%d টা এপ্‌ৰ পৰা লুকুওৱা</item>
+        <item quantity="other">%d টা এপ্‌ৰ পৰা লুকুওৱা</item>
+    </plurals>
 </resources>

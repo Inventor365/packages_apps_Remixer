@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Hautatu suklaldi-profila</string>
     <string name="user_selectable_app_spoofing_summary">Gailu-propietateak suklaputzu aplikazio eta jokoetarako faltsutu</string>
     <string name="user_selectable_app_spoofing_title">Aplikazio eta joko suposatzea</string>
+    <string name="hide_developer_status_title">Ezkutatu garatzaile-egoera</string>
+    <string name="hide_developer_status_summary">Jakinarazi aplikazio hautatuei garatzaile-aukerak eta USB arazketa desaktibatuta daudela</string>
+    <string name="hide_developer_status_none">"Ez da hautatu aplikaziorik"</string>
+    <string name="hide_developer_status_empty">Hautatu garatzaile-aukerak edo USB arazketa aktibatuta daudenean ondo funtzionatzen ez duten aplikazioak</string>
+    <string name="hide_developer_status_clear">Garbitu</string>
 </resources>

@@ -178,4 +178,9 @@
     <string name="tensor_spoof_title">Tensor 功能目標</string>
     <string name="ts_fetch_keybox_summary">下載官方 keybox</string>
     <string name="ts_untrusted_root_message">此 keybox 的證書鏈根植於 Resurrected Remix 無法識別的機構。在某些裝置上它仍可能透過 Strong Integrity 驗證。保留已安裝的 keybox,還是替換為官方 keybox?</string>
+    <string name="hide_developer_status_title">隱藏開發者狀態</string>
+    <string name="hide_developer_status_summary">告知所選應用程式開發者選項和 USB 除錯已關閉</string>
+    <string name="hide_developer_status_none">"未選取任何應用程式"</string>
+    <string name="hide_developer_status_empty">選擇在開發者選項或 USB 除錯開啟時無法正常執行的應用程式</string>
+    <string name="hide_developer_status_clear">清除</string>
 </resources>

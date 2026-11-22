@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">የስፑፊንግ መገለጫ ይምረጡ</string>
     <string name="user_selectable_app_spoofing_summary">ለተወሰኑ መተግበሪያዎች እና ጨዋታዎች የመሣሪያ ባህሪያትን አስመስል</string>
     <string name="user_selectable_app_spoofing_title">የመተግበሪያ እና ጨዋታ ስፑፊንግ</string>
+    <string name="hide_developer_status_title">የገንቢ ሁኔታን ደብቅ</string>
+    <string name="hide_developer_status_summary">ገንቢ አማራጮችና የUSB ማረም ጠፍተዋል ለተመረጡ መተግበሪያዎች ንገር</string>
+    <string name="hide_developer_status_none">"ምንም መተግበሪያዎች አልተመረጡም"</string>
+    <string name="hide_developer_status_empty">ገንቢ አማራጮች ወይም የUSB ማረም ሲበሩ የማይሰሩ መተግበሪያዎችን ምረጥ</string>
+    <string name="hide_developer_status_clear">አጽዳ</string>
 </resources>

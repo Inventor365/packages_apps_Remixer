@@ -4,4 +4,12 @@
         <item quantity="one">%d program by teikens gevoeg</item>
         <item quantity="other">%d programme by teikens gevoeg</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Verberg vir %d program</item>
+        <item quantity="two">Verberg vir %d programme</item>
+        <item quantity="few">Verberg vir %d programme</item>
+        <item quantity="many">Verberg vir %d programme</item>
+        <item quantity="other">Verberg vir %d programme</item>
+        <item quantity="zero">Verberg vir %d programme</item>
+    </plurals>
 </resources>

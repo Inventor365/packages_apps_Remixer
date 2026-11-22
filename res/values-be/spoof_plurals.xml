@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Схавана ад %d праграмы</item>
+        <item quantity="few">Схавана ад %d праграм</item>
+        <item quantity="many">Схавана ад %d праграм</item>
+        <item quantity="other">Схавана ад %d праграм</item>
+    </plurals>
+</resources>

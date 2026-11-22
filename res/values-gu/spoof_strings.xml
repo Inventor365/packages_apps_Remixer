@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">સ્પૂફિંગ પ્રોફાઇલ પસંદ કરો</string>
     <string name="user_selectable_app_spoofing_summary">ચોક્કસ ઍપ અને ગેમ્સ માટે ડિવાઇસ ગુણધર્મો સ્પૂફ કરો</string>
     <string name="user_selectable_app_spoofing_title">ઍપ અને ગેમ સ્પૂફિંગ</string>
+    <string name="hide_developer_status_title">છુપાવો ડેવલપર સ્ટેટસ</string>
+    <string name="hide_developer_status_summary">પસંદ કરેલી ઍપ્સને જણાવો કે ડેવલપર વિકલ્પો અને USB ડિબગિંગ બંધ છે</string>
+    <string name="hide_developer_status_none">"કોઈ ઍપ પસંદ કરેલી નથી"</string>
+    <string name="hide_developer_status_empty">એવી ઍપ્સ પસંદ કરો જે ડેવલપર વિકલ્પો અથવા USB ડિબગિંગ ચાલુ હોય ત્યારે કામ કરવાનો ઇનકાર કરે છે</string>
+    <string name="hide_developer_status_clear">સાફ કરો</string>
 </resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Paslėpta %d programoje</item>
+        <item quantity="few">Paslėpta %d programose</item>
+        <item quantity="many">Paslėpta %d programos</item>
+        <item quantity="other">Paslėpta %d programų</item>
+        <item quantity="zero">Paslėpta %d programų</item>
+    </plurals>
+</resources>

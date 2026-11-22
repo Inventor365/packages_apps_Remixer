@@ -16,4 +16,5 @@
     <string name="ts_untrusted_root_keep">Cadw</string>
     <string name="ts_untrusted_root_replace">Disodli</string>
     <string name="ts_verification_mode_auto">Awto</string>
+    <string name="hide_developer_status_none">Dim apiau wedi\u2019u dewis</string>
 </resources>

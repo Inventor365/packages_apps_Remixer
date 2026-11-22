@@ -179,4 +179,9 @@
     <string name="ts_target_list_imported">تم استيراد قائمة الأهداف</string>
     <string name="ts_untrusted_root_message">سلسلة شهادات هذا keybox تستند إلى جهة مصدقة لا يتعرف عليها Resurrected Remix. قد يظل يجتاز السلامة القوية على بعض الأجهزة. هل تُبقيه مثبتاً أم تستبدله بـ keybox الرسمي؟</string>
     <string name="user_selectable_app_spoofing_title">انتحال التطبيقات &amp; الألعاب</string>
+    <string name="hide_developer_status_title">إخفاء حالة المطوّر</string>
+    <string name="hide_developer_status_summary">إخبار التطبيقات المحددة بأن خيارات المطوّر وتصحيح USB متوقفة</string>
+    <string name="hide_developer_status_none">"لم يتم اختيار أي تطبيقات"</string>
+    <string name="hide_developer_status_empty">اختر التطبيقات التي ترفض العمل عند تفعيل خيارات المطوّر أو تصحيح USB</string>
+    <string name="hide_developer_status_clear">مسح</string>
 </resources>

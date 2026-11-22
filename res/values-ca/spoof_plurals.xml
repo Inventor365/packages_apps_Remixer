@@ -4,4 +4,11 @@
         <item quantity="one">S\'ha afegit %d aplicació als objectius</item>
         <item quantity="other">S\'han afegit %d aplicacions als objectius</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Amagat de %d aplicació</item>
+        <item quantity="two">Amagat de %d aplicacions</item>
+        <item quantity="few">Amagat de %d aplicacions</item>
+        <item quantity="many">Amagat de %d aplicacions</item>
+        <item quantity="other">Amagat de %d aplicacions</item>
+    </plurals>
 </resources>

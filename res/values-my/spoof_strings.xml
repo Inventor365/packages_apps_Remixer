@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">လှည့်ဖြားမှု ပရိုဖိုင်ကို ရွေးရန်</string>
     <string name="user_selectable_app_spoofing_summary">အထူးအက်ပ်များနှင့် ဂိမ်းများအတွက် စက်ဂုဏ်သတ္တိများကို လှည့်ဖြားရန်</string>
     <string name="user_selectable_app_spoofing_title">အက်ပ် &amp; ဂိမ်း လှည့်ဖြားခြင်း</string>
+    <string name="hide_developer_status_title">အမှတ်အသားကို ဖျောက်ထားရန်</string>
+    <string name="hide_developer_status_summary">ဆာဗာဆက်တင်များ ပိတ်ထားကြောင်း ရွေးထားသော အက်ပ်များသို့ ပြောပြရန်</string>
+    <string name="hide_developer_status_none">"မည်သည့်အက်ပ်မျှ ရွေးချယ်ထားခြင်းမရှိပါ"</string>
+    <string name="hide_developer_status_empty">developer options သို့မဟုတ် USB debugging ဖွင့်ထားချိန်တွင် အလုပ်မလုပ်သော အက်ပ်များကို ရွေးချယ်ပါ</string>
+    <string name="hide_developer_status_clear">ရှင်းရန်</string>
 </resources>

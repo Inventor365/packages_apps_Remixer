@@ -7,4 +7,10 @@
         <item quantity="many">Dodano %d aplikacija u mete</item>
         <item quantity="other">Dodano %d aplikacija u mete</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Skriveno za %d aplikaciju</item>
+        <item quantity="few">Skriveno za %d aplikacije</item>
+        <item quantity="many">Skriveno za %d aplikacija</item>
+        <item quantity="other">Skriveno za %d aplikacija</item>
+    </plurals>
 </resources>

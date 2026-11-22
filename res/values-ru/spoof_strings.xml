@@ -180,4 +180,9 @@
     <string name="user_select_spoofing_profile_title">Выберите профиль подмены</string>
     <string name="user_selectable_app_spoofing_summary">Подмена свойств устройства для отдельных приложений и игр</string>
     <string name="user_selectable_app_spoofing_title">Подмена для приложений и игр</string>
+    <string name="hide_developer_status_title">Скрывать статус разработчика</string>
+    <string name="hide_developer_status_summary">Сообщать выбранным приложениям, что параметры разработчика и отладка по USB отключены</string>
+    <string name="hide_developer_status_none">"Приложения не выбраны"</string>
+    <string name="hide_developer_status_empty">Выберите приложения, которые не работают, пока включены параметры разработчика или отладка по USB</string>
+    <string name="hide_developer_status_clear">Очистить</string>
 </resources>

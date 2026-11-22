@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">ସ୍ପୁଫିଂ ପ୍ରୋଫାଇଲ ଚୟନ କରନ୍ତୁ</string>
     <string name="user_selectable_app_spoofing_summary">ନିର୍ଦ୍ଦିଷ୍ଟ ଆପ ଓ ଗେମ ପାଇଁ ଡିଭାଇସ ଗୁଣ ସ୍ପୁଫ କରନ୍ତୁ</string>
     <string name="user_selectable_app_spoofing_title">ଆପ ଓ ଗେମ ସ୍ପୁଫିଂ</string>
+    <string name="hide_developer_status_title">ଡେଭଲପର ସ୍ଥିତି ଲୁଚାନ୍ତୁ</string>
+    <string name="hide_developer_status_summary">ଚୟନିତ ଆପ୍‌ଗୁଡ଼ିକୁ ଜଣାନ୍ତୁ ଯେ ଡେଭଲପର ଅପ୍ସନ ଏବଂ USB ଡିବଗିଂ ବନ୍ଦ ଅଛି</string>
+    <string name="hide_developer_status_none">"କୌଣସି ଆପ ଚୟନ କରାଯାଇନାହିଁ"</string>
+    <string name="hide_developer_status_empty">ଏମିତି ଆପ୍‌ଗୁଡ଼ିକ ବାଛନ୍ତୁ ଯେଉଁଗୁଡ଼ିକ ଡେଭଲପର ଅପ୍ସନ କିମ୍ବା USB ଡିବଗିଂ ଚାଲୁ ଥିଲେ କାମ କରେ ନାହିଁ</string>
+    <string name="hide_developer_status_clear">ସଫା କରନ୍ତୁ</string>
 </resources>

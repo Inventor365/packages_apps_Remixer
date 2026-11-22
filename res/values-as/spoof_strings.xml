@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">স্পুফিং প্ৰ\'ফাইল বাছক</string>
     <string name="user_selectable_app_spoofing_summary">নিৰ্দিষ্ট এপ আৰু গেমৰ বাবে ডিভাইচৰ বৈশিষ্ট্য স্পুফ কৰক</string>
     <string name="user_selectable_app_spoofing_title">এপ আৰু গেম স্পুফিং</string>
+    <string name="hide_developer_status_title">ডেভেলপাৰ স্থিতি লুকুৱাওক</string>
+    <string name="hide_developer_status_summary">নিৰ্বাচিত এপ্‌সমূহক জনাওক যে ডেভেলপাৰ বিকল্প আৰু USB ডিবাগিং বন্ধ আছে</string>
+    <string name="hide_developer_status_none">"কোনো এপ্‌ বাছনি কৰা হোৱা নাই"</string>
+    <string name="hide_developer_status_empty">ডেভেলপাৰ বিকল্প বা USB ডিবাগিং অন থাকিলে কাম নকৰা এপ্‌সমূহ বাছনি কৰক</string>
+    <string name="hide_developer_status_clear">পৰিষ্কাৰ কৰক</string>
 </resources>

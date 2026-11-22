@@ -4,4 +4,12 @@
         <item quantity="one">Προστέθηκε %d εφαρμογή στους στόχους</item>
         <item quantity="other">Προστέθηκαν %d εφαρμογές στους στόχους</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Κρυφό σε %d εφαρμογή</item>
+        <item quantity="two">Κρυφό σε %d εφαρμογές</item>
+        <item quantity="few">Κρυφό σε %d εφαρμογές</item>
+        <item quantity="many">Κρυφό σε %d εφαρμογές</item>
+        <item quantity="zero">Κρυφό σε %d εφαρμογές</item>
+        <item quantity="other">Κρυφό σε %d εφαρμογές</item>
+    </plurals>
 </resources>

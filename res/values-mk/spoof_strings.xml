@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Изберете профил за лажирање</string>
     <string name="user_selectable_app_spoofing_summary">Лажирај ги својствата на уредот за одредени апликации и игри</string>
     <string name="user_selectable_app_spoofing_title">Лажирање за апликации и игри</string>
+    <string name="hide_developer_status_title">Сокриј статус на програмер</string>
+    <string name="hide_developer_status_summary">Кажи им на избрани апликации дека опциите за програмери и USB дебагирањето се исклучени</string>
+    <string name="hide_developer_status_none">"Не се избрани апликации"</string>
+    <string name="hide_developer_status_empty">Одберете апликации што одбиваат да работат додека опциите за програмери или USB дебагирањето се вклучени</string>
+    <string name="hide_developer_status_clear">Исчисти</string>
 </resources>

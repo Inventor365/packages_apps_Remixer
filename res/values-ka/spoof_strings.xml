@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">აირჩიეთ ყალბი იდენტობის პროფილი</string>
     <string name="user_selectable_app_spoofing_summary">მოწყობილობის თვისებების ყალბად წარმოჩენა კონკრეტული აპებისა და თამაშებისთვის</string>
     <string name="user_selectable_app_spoofing_title">აპებისა და თამაშების ყალბი იდენტობა</string>
+    <string name="hide_developer_status_title">დეველოპერის სტატუსის დამალვა</string>
+    <string name="hide_developer_status_summary">ატყობინებს არჩეულ აპებს, რომ დეველოპერის პარამეტრები და USB გამართვა გამორთულია</string>
+    <string name="hide_developer_status_none">"აპები არჩეული არ არის"</string>
+    <string name="hide_developer_status_empty">აირჩიეთ აპები, რომლებიც არ მუშაობენ დეველოპერის პარამეტრების ან USB გამართვის ჩართულობისას</string>
+    <string name="hide_developer_status_clear">გასუფთავება</string>
 </resources>

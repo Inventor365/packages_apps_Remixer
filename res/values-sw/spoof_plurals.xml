@@ -4,4 +4,8 @@
         <item quantity="one">Programu %d imeongezwa kwenye malengo</item>
         <item quantity="other">Programu %d zimeongezwa kwenye malengo</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Imefichwa kutoka programu %d</item>
+        <item quantity="other">Imefichwa kutoka programu %d</item>
+    </plurals>
 </resources>

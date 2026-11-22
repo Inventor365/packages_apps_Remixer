@@ -180,4 +180,9 @@
     <string name="user_select_spoofing_profile_title">Vybrať profil predstierania</string>
     <string name="user_selectable_app_spoofing_summary">Predstierať vlastnosti zariadenia pre konkrétne aplikácie a hry</string>
     <string name="user_selectable_app_spoofing_title">Predstieranie pre aplikácie a hry</string>
+    <string name="hide_developer_status_title">Skryť stav vývojára</string>
+    <string name="hide_developer_status_summary">Vybraným aplikáciám oznámiť, že možnosti pre vývojárov a ladenie cez USB sú vypnuté</string>
+    <string name="hide_developer_status_none">"Žiadne vybrané aplikácie"</string>
+    <string name="hide_developer_status_empty">Vyberte aplikácie, ktoré odmietajú fungovať, keď sú zapnuté možnosti pre vývojárov alebo ladenie cez USB</string>
+    <string name="hide_developer_status_clear">Vymazať</string>
 </resources>

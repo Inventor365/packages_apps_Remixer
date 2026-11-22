@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Selectează profilul de falsificare</string>
     <string name="user_selectable_app_spoofing_summary">Falsifică proprietățile dispozitivului pentru anumite aplicații și jocuri</string>
     <string name="user_selectable_app_spoofing_title">Falsificare pentru aplicații și jocuri</string>
+    <string name="hide_developer_status_title">Ascunde starea dezvoltatorului</string>
+    <string name="hide_developer_status_summary">Spune aplicațiilor selectate că opțiunile pentru dezvoltatori și depanarea USB sunt dezactivate</string>
+    <string name="hide_developer_status_none">"Nicio aplicație selectată"</string>
+    <string name="hide_developer_status_empty">Alege aplicațiile care refuză să funcționeze când opțiunile pentru dezvoltatori sau depanarea USB sunt activate</string>
+    <string name="hide_developer_status_clear">Golește</string>
 </resources>

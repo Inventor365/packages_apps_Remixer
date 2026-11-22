@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Құрылғы профилін таңдау</string>
     <string name="user_selectable_app_spoofing_summary">Нақты қолданбалар мен ойындар үшін құрылғы сипаттарын жасыру</string>
     <string name="user_selectable_app_spoofing_title">Қолданба және ойын жасыру</string>
+    <string name="hide_developer_status_title">Әзірлеуші күйін жасыру</string>
+    <string name="hide_developer_status_summary">Таңдалған қолданбаларға әзірлеуші опциялары мен USB жөндеуі өшірулі екенін хабарлау</string>
+    <string name="hide_developer_status_none">"Ешқандай қолданба таңдалмады"</string>
+    <string name="hide_developer_status_empty">Әзірлеуші опциялары немесе USB жөндеуі қосулы кезде жұмыс істемейтін қолданбаларды таңдаңыз</string>
+    <string name="hide_developer_status_clear">Тазарту</string>
 </resources>

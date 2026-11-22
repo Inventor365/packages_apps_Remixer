@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Ընտրել սարքի կեղծման պրոֆիլը</string>
     <string name="user_selectable_app_spoofing_summary">Կեղծել սարքի հատկությունները կոնկրետ հավելվածների և խաղերի համար</string>
     <string name="user_selectable_app_spoofing_title">Հավելվածների և խաղերի կեղծում</string>
+    <string name="hide_developer_status_title">Թաքցնել մշակողի կարգավիճակը</string>
+    <string name="hide_developer_status_summary">Տեղեկացնել ընտրված հավելվածներին, որ մշակողի ընտրանքները և USB վրավրիչումը անջատված են</string>
+    <string name="hide_developer_status_none">"Ոչ մի հավելված չի ընտրվել"</string>
+    <string name="hide_developer_status_empty">Ընտրեք այն հավելվածները, որոնք չեն աշխատում, երբ մշակողի ընտրանքները կամ USB վրիպազերծումը միացված են</string>
+    <string name="hide_developer_status_clear">Մաքրել</string>
 </resources>

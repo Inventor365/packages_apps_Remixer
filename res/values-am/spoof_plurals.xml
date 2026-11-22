@@ -6,4 +6,12 @@
         <item quantity="zero">ለዒላማዎች %d መተግበሪያዎች ታክለዋል</item>
         <item quantity="other">ለዒላማዎች %d መተግበሪያዎች ታክለዋል</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">ከ%d መተግበሪያ ተደብቋል</item>
+        <item quantity="two">ከ%d መተግበሪያዎች ተደብቋል</item>
+        <item quantity="few">ከ%d መተግበሪያዎች ተደብቋል</item>
+        <item quantity="many">ከ%d መተግበሪያዎች ተደብቋል</item>
+        <item quantity="zero">ከ%d መተግበሪያዎች ተደብቋል</item>
+        <item quantity="other">ከ%d መተግበሪያዎች ተደብቋል</item>
+    </plurals>
 </resources>

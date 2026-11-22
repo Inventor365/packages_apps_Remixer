@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Pilih profil penyamaran</string>
     <string name="user_selectable_app_spoofing_summary">Samar sifat peranti untuk aplikasi dan permainan tertentu</string>
     <string name="user_selectable_app_spoofing_title">Penyamaran aplikasi &amp; permainan</string>
+    <string name="hide_developer_status_title">Sembunyikan status pembangun</string>
+    <string name="hide_developer_status_summary">Beritahu apl terpilih bahawa pilihan pembangun dan nyahpepijat USB dimatikan</string>
+    <string name="hide_developer_status_none">"Tiada apl yang dipilih"</string>
+    <string name="hide_developer_status_empty">Pilih apl yang enggan berfungsi semasa pilihan pembangun atau nyahpepijat USB dihidupkan</string>
+    <string name="hide_developer_status_clear">Kosongkan</string>
 </resources>

@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Spoofing प्रोफाइल चयन गर्नुहोस्</string>
     <string name="user_selectable_app_spoofing_summary">विशेष एप र खेलहरूका लागि उपकरण गुणहरू spoof गर्नुहोस्</string>
     <string name="user_selectable_app_spoofing_title">एप र खेल spoofing</string>
+    <string name="hide_developer_status_title">विकासकर्ता स्थिति लुकाउनुहोस्</string>
+    <string name="hide_developer_status_summary">चयन गरिएका एपहरूलाई विकासकर्ता विकल्प र USB डिबगिङ बन्द छन् भन्ने जानकारी दिनुहोस्</string>
+    <string name="hide_developer_status_none">"कुनै पनि एप चयन गरिएको छैन"</string>
+    <string name="hide_developer_status_empty">विकासकर्ता विकल्प वा USB डिबगिङ सक्रिय हुँदा काम नगर्ने एपहरू छान्नुहोस्</string>
+    <string name="hide_developer_status_clear">खाली गर्नुहोस्</string>
 </resources>

@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Saxta profil seçin</string>
     <string name="user_selectable_app_spoofing_summary">Konkret tətbiq və oyunlar üçün cihaz xüsusiyyətlərini saxtalaşdırın</string>
     <string name="user_selectable_app_spoofing_title">Tətbiq və oyun saxtalaşdırması</string>
+    <string name="hide_developer_status_title">Inkişaf statusunu gizlət</string>
+    <string name="hide_developer_status_summary">Seçilmiş tətbiqlərə inkişaf seçimlərinin və USB sazlamasının söndürüldüyünü bildirin</string>
+    <string name="hide_developer_status_none">"Tətbiq seçilməyib"</string>
+    <string name="hide_developer_status_empty">Inkişaf seçimləri və ya USB sazlaması aktiv olduqda işləməkdən imtina edən tətbiqləri seçin</string>
+    <string name="hide_developer_status_clear">Təmizlə</string>
 </resources>

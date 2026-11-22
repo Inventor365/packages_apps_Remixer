@@ -179,4 +179,9 @@
     <string name="user_select_spoofing_profile_title">Избери профил за подмяна</string>
     <string name="user_selectable_app_spoofing_summary">Подменя свойствата на устройството за определени приложения и игри</string>
     <string name="user_selectable_app_spoofing_title">Подмяна за приложения и игри</string>
+    <string name="hide_developer_status_title">Скриване на статуса на разработчик</string>
+    <string name="hide_developer_status_summary">Казва на избраните приложения, че опциите за разработчици и USB отстраняването на грешки са изключени</string>
+    <string name="hide_developer_status_none">"Няма избрани приложения"</string>
+    <string name="hide_developer_status_empty">Избери приложенията, които отказват да работят, когато опциите за разработчици или USB отстраняването на грешки са включени</string>
+    <string name="hide_developer_status_clear">Изчистване</string>
 </resources>

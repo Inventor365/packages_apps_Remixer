@@ -3,4 +3,8 @@
     <plurals name="ts_added_installed_count">
         <item quantity="other">Ditambah %d aplikasi ke sasaran</item>
     </plurals>
+    <plurals name="hide_developer_status_count">
+        <item quantity="one">Disembunyikan daripada %d apl</item>
+        <item quantity="other">Disembunyikan daripada %d apl</item>
+    </plurals>
 </resources>

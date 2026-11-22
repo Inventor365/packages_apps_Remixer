@@ -178,4 +178,9 @@
     <string name="ts_untrusted_root_message">Denna keybox har en certifikatkedja med en utfärdare som Resurrected Remix inte känner igen. Den kan fortfarande klara Strong Integrity på vissa enheter. Behåll den installerade eller ersätt den med den officiella keyboxen?</string>
     <string name="ts_verification_auto_count">%1$d auto</string>
     <string name="ts_verification_mode_auto">Auto</string>
+    <string name="hide_developer_status_title">Dölj utvecklarstatus</string>
+    <string name="hide_developer_status_summary">Berätta för valda appar att utvecklaralternativ och USB-felsökning är avstängda</string>
+    <string name="hide_developer_status_none">"Inga appar har valts"</string>
+    <string name="hide_developer_status_empty">Välj de appar som inte fungerar när utvecklaralternativ eller USB-felsökning är på</string>
+    <string name="hide_developer_status_clear">Rensa</string>
 </resources>
