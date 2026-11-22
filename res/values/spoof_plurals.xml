@@ -8,4 +8,8 @@
         <item quantity="one">Added %d app to targets</item>
         <item quantity="other">Added %d apps to targets</item>
     </plurals>
+<plurals name="hide_developer_status_count">
+    <item quantity="one">Hidden from %d app</item>
+    <item quantity="other">Hidden from %d apps</item>
+</plurals>
 </resources>

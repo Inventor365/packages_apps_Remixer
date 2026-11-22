@@ -95,4 +95,16 @@
             android:defaultValue="false" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="misc_developer"
+        android:title="@string/development_settings_title">
+
+        <Preference
+            android:key="hide_developer_status"
+            android:icon="@drawable/ic_misc_developer"
+            android:title="@string/hide_developer_status_title"
+            android:summary="@string/hide_developer_status_summary"
+            android:fragment="com.resurrection.settings.spoof.fragments.miscellaneous.HideDeveloperStatusSettings" />
+    </PreferenceCategory>
+
 </PreferenceScreen>

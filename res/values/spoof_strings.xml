@@ -377,4 +377,14 @@
 <string name="user_selectable_app_spoofing_summary">Spoof device properties for specific apps and games</string>
 
 <string name="user_selectable_app_spoofing_title">App &amp; game spoofing</string>
+
+<string name="hide_developer_status_title">Hide developer status</string>
+
+<string name="hide_developer_status_summary">Tell selected apps that developer options and USB debugging are off</string>
+
+<string name="hide_developer_status_none">No apps selected</string>
+
+<string name="hide_developer_status_empty">Pick the apps that refuse to work while developer options or USB debugging are on</string>
+
+<string name="hide_developer_status_clear">Clear</string>
 </resources>
