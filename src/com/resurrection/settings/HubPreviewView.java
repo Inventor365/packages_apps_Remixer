@@ -12,6 +12,7 @@ import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.os.BatteryManager;
+import android.os.SystemClock;
 import android.text.format.DateFormat;
 import android.util.AttributeSet;
 import android.view.View;
@@ -35,6 +36,7 @@ public class HubPreviewView extends View {
     public static final int MISC = 6;
 
     /** Pulse bar heights in dp, left to right. */
+    private static final long FRAME_MS = 16;
     private static final float[] BARS = {14, 26, 38, 22, 44, 30, 18, 34, 42, 24, 12, 28, 16};
     /** The RR mark in a 100 x 73.1 box. */
     private static final String MARK = "M60.2 0 98.3 0 99.9 2.3 97.8 7.4 94.9 12.4 92 15.2 88.8 16.5 "
@@ -65,6 +67,7 @@ public class HubPreviewView extends View {
     private int mBattery = -1;
     private float mPhase = 0.25f;
     private ValueAnimator mAnimator;
+    private long mLastFrame;
     private boolean mBackdrop = true;
 
     public HubPreviewView(Context context, AttributeSet attrs) {
@@ -111,10 +114,25 @@ public class HubPreviewView extends View {
             mAnimator.setRepeatCount(ValueAnimator.INFINITE);
             mAnimator.setInterpolator(new LinearInterpolator());
             mAnimator.addUpdateListener(a -> {
+                long now = SystemClock.uptimeMillis();
+                if (now - mLastFrame < FRAME_MS) return;
+                mLastFrame = now;
                 mPhase = (float) a.getAnimatedValue();
                 invalidate();
             });
             mAnimator.start();
+            if (!isShown() || getWindowVisibility() != VISIBLE) mAnimator.pause();
+        }
+    }
+
+    @Override
+    public void onVisibilityAggregated(boolean isVisible) {
+        super.onVisibilityAggregated(isVisible);
+        if (mAnimator == null) return;
+        if (isVisible) {
+            mAnimator.resume();
+        } else {
+            mAnimator.pause();
         }
     }
 
