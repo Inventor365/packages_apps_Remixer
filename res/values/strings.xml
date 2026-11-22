@@ -176,6 +176,9 @@
     <string name="accent_shade_lighter_value">Lighter \u00b7 %1$d</string>
     <string name="accent_saturation">Saturation</string>
     <string name="accent_saturation_value"><xliff:g id="percent" example="80">%1$d</xliff:g>%%</string>
+    <string name="accent_wallpaper_follow">Wallpaper follows accent color</string>
+    <string name="accent_wallpaper_follow_summary">Works on the default wallpaper, plus the neon RR logo and grey Resurrection Remix wallpapers in Wallpapers. Photos and your own wallpapers keep their colors</string>
+    <string name="accent_wallpaper_follow_hint">Pick an accent color below to use this</string>
     <string name="remixer_qs_style">QS style</string>
     <string name="remixer_qs_style_section">Style</string>
     <string name="remixer_qs_style_preview">Preview \u00b7 %1$s</string>

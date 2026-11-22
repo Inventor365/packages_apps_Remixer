@@ -75,6 +75,8 @@ public class AccentActivity extends CollapsingToolbarBaseActivity {
     /** Saturation baked into this activity's theme colors. */
     private int mThemeSaturation;
     private int mPreviewSaturation;
+    private MaterialSwitch mFollow;
+    private TextView mFollowHint;
     private boolean mTracking;
     private int mPrimary;
     private int mOnPrimary;
@@ -115,6 +117,28 @@ public class AccentActivity extends CollapsingToolbarBaseActivity {
         updatePreview();
         setupShade();
         setupSaturation();
+        setupWallpaperFollow();
+    }
+
+    private void setupWallpaperFollow() {
+        mFollow = findViewById(R.id.accent_wallpaper_follow);
+        mFollowHint = findViewById(R.id.accent_wallpaper_follow_hint);
+        mFollow.setChecked(mAccents.wallpaperFollows());
+        mFollow.setOnCheckedChangeListener((view, checked) -> {
+            try {
+                mAccents.setWallpaperFollows(checked);
+            } catch (SecurityException e) {
+                Toast.makeText(this, R.string.accent_failed, Toast.LENGTH_SHORT).show();
+            }
+            updateWallpaperFollow();
+        });
+        updateWallpaperFollow();
+    }
+
+    private void updateWallpaperFollow() {
+        boolean fromWallpaper = mAccents.current() == null;
+        mFollow.setEnabled(!fromWallpaper || mFollow.isChecked());
+        mFollowHint.setVisibility(fromWallpaper ? View.VISIBLE : View.GONE);
     }
 
     private void setupShade() {
@@ -436,6 +460,7 @@ public class AccentActivity extends CollapsingToolbarBaseActivity {
         }
         mAdapter.notifyItemChanged(position);
         updatePreview();
+        updateWallpaperFollow();
         Toast.makeText(this, R.string.accent_applied, Toast.LENGTH_SHORT).show();
     }
 
@@ -454,6 +479,7 @@ public class AccentActivity extends CollapsingToolbarBaseActivity {
         }
         mAdapter.notifyItemChanged(CUSTOM_POSITION);
         updatePreview();
+        updateWallpaperFollow();
         Toast.makeText(this, R.string.accent_applied, Toast.LENGTH_SHORT).show();
     }
 
