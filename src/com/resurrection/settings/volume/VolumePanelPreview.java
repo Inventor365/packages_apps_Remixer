@@ -98,6 +98,16 @@ public class VolumePanelPreview extends View {
         mLoop.cancel();
     }
 
+    @Override
+    public void onVisibilityAggregated(boolean isVisible) {
+        super.onVisibilityAggregated(isVisible);
+        if (isVisible) {
+            mLoop.resume();
+        } else {
+            mLoop.pause();
+        }
+    }
+
     private void sync() {
         if (mRunning && isAttachedToWindow()) {
             if (!mLoop.isStarted()) {

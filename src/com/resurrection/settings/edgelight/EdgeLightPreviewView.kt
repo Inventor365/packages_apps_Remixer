@@ -109,6 +109,13 @@ class EdgeLightPreviewView @JvmOverloads constructor(
         post { readSettingsAndStart() }
     }
 
+    override fun onVisibilityAggregated(isVisible: Boolean) {
+        super.onVisibilityAggregated(isVisible)
+        for (animator in arrayOf(effectAnimator, pulseAnimator, rainbowAnimator)) {
+            if (isVisible) animator?.resume() else animator?.pause()
+        }
+    }
+
     override fun onDetachedFromWindow() {
         unregisterSettingsObserver()
         stopRainbowAnimation()
