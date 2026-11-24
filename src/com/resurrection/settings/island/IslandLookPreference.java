@@ -1,0 +1,222 @@
+/*
+ * SPDX-FileCopyrightText: The Resurrected Remix Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package com.resurrection.settings.island;
+
+import android.content.ContentResolver;
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
+import android.os.UserHandle;
+import android.provider.Settings;
+import android.util.AttributeSet;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import androidx.preference.Preference;
+import androidx.preference.PreferenceViewHolder;
+
+import com.android.settings.R;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/**
+ * The Look tile: the four looks drawn by the island's renderer, the rim colours and Apply. Picks
+ * only play on the stage until Apply writes them.
+ */
+public class IslandLookPreference extends Preference {
+    private static final int COUNT = 4;
+
+    private final CharSequence[] mLooks;
+    private final CharSequence[] mRims;
+    private final List<View> mLookViews = new ArrayList<>();
+    private final List<View> mRimViews = new ArrayList<>();
+    private TextView mApply;
+    private Runnable mOnPicked;
+    private int mLook;
+    private int mRim;
+    private int mAppliedLook;
+    private int mAppliedRim;
+
+    public IslandLookPreference(Context context, AttributeSet attrs) {
+        super(context, attrs);
+        setLayoutResource(R.layout.remixer_island_look);
+        setSelectable(false);
+        setPersistent(false);
+        mLooks = context.getResources().getTextArray(R.array.island_looks);
+        mRims = context.getResources().getTextArray(R.array.island_rims);
+        readApplied();
+        mLook = mAppliedLook;
+        mRim = mAppliedRim;
+    }
+
+    int getLook() {
+        return mLook;
+    }
+
+    int getRim() {
+        return mRim;
+    }
+
+    /** Runs after a pick, so the stage can play it. */
+    void setOnPicked(Runnable onPicked) {
+        mOnPicked = onPicked;
+    }
+
+    /** Another look and rim at random; Apply keeps them. */
+    void remix(Random random) {
+        int look;
+        int rim;
+        do {
+            look = random.nextInt(COUNT);
+            rim = random.nextInt(COUNT);
+        } while (look == mLook && rim == mRim);
+        pick(look, rim);
+    }
+
+    /** The settings changed: picks nobody touched follow them. */
+    void refresh() {
+        final boolean untouched = mLook == mAppliedLook && mRim == mAppliedRim;
+        readApplied();
+        if (untouched) {
+            mLook = mAppliedLook;
+            mRim = mAppliedRim;
+        }
+        update();
+    }
+
+    private void readApplied() {
+        final ContentResolver resolver = getContext().getContentResolver();
+        mAppliedLook = valid(Settings.System.getIntForUser(resolver, IslandSettings.LOOK, 0,
+                UserHandle.USER_CURRENT));
+        mAppliedRim = valid(Settings.System.getIntForUser(resolver, IslandSettings.RIM, 0,
+                UserHandle.USER_CURRENT));
+    }
+
+    private static int valid(int value) {
+        return value >= 0 && value < COUNT ? value : 0;
+    }
+
+    private void pick(int look, int rim) {
+        mLook = look;
+        mRim = rim;
+        update();
+        if (mOnPicked != null) {
+            mOnPicked.run();
+        }
+    }
+
+    private void apply() {
+        final ContentResolver resolver = getContext().getContentResolver();
+        Settings.System.putIntForUser(resolver, IslandSettings.LOOK, mLook,
+                UserHandle.USER_CURRENT);
+        Settings.System.putIntForUser(resolver, IslandSettings.RIM, mRim, UserHandle.USER_CURRENT);
+        mAppliedLook = mLook;
+        mAppliedRim = mRim;
+        update();
+    }
+
+    @Override
+    public void onBindViewHolder(PreferenceViewHolder holder) {
+        super.onBindViewHolder(holder);
+        final Context context = getContext();
+        final IslandUi ui = new IslandUi(context);
+        final boolean enabled = isEnabled();
+        // The accent the island itself uses, so Neon's tile is the real outline.
+        final int accent = context.getColor(android.R.color.system_accent1_400);
+
+        final ViewGroup looks = (ViewGroup) holder.findViewById(R.id.island_looks);
+        looks.removeAllViews();
+        mLookViews.clear();
+        for (int i = 0; i < COUNT; i++) {
+            final View look = lookColumn(context, ui, i, accent);
+            look.setEnabled(enabled);
+            look.setAlpha(enabled ? 1f : 0.5f);
+            looks.addView(look);
+            mLookViews.add(look);
+        }
+
+        final ViewGroup rims = (ViewGroup) holder.findViewById(R.id.island_rims);
+        rims.removeAllViews();
+        mRimViews.clear();
+        for (int i = 0; i < COUNT; i++) {
+            final int rim = i;
+            final TextView chip = ui.choiceChip(context, mRims[i]);
+            chip.setOnClickListener(v -> pick(mLook, rim));
+            chip.setEnabled(enabled);
+            chip.setAlpha(enabled ? 1f : 0.5f);
+            rims.addView(chip);
+            mRimViews.add(chip);
+        }
+
+        mApply = (TextView) holder.findViewById(R.id.island_apply);
+        mApply.setTypeface(Typeface.create(Typeface.DEFAULT, 700, false));
+        mApply.setTextColor(IslandUi.enabled(ui.onAccent, ui.text & 0x61FFFFFF));
+        ui.setPillBackground(mApply, IslandUi.enabled(ui.accent, ui.text & 0x1FFFFFFF), null, 48,
+                ui.ripple);
+        mApply.setOnClickListener(v -> apply());
+        mApply.setAlpha(enabled ? 1f : 0.5f);
+        update();
+    }
+
+    /** A look's tile and name; the whole column is the button. */
+    private View lookColumn(Context context, IslandUi ui, int look, int accent) {
+        final float d = ui.density;
+        final LinearLayout column = new LinearLayout(context);
+        column.setOrientation(LinearLayout.VERTICAL);
+        column.setGravity(Gravity.CENTER_HORIZONTAL);
+        final LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        lp.setMarginStart(look == 0 ? 0 : Math.round(4 * d));
+        column.setLayoutParams(lp);
+        final GradientDrawable mask = new GradientDrawable();
+        mask.setColor(Color.WHITE);
+        mask.setCornerRadius(18 * d);
+        column.setBackground(new RippleDrawable(ColorStateList.valueOf(ui.ripple), null, mask));
+        column.addView(new IslandLookView(context, ui, look, accent),
+                new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                        Math.round(62 * d)));
+        final TextView name = new TextView(context);
+        name.setText(mLooks[look]);
+        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        name.setTypeface(Typeface.create(Typeface.DEFAULT, 600, false));
+        name.setTextColor(ui.text);
+        name.setSingleLine(true);
+        name.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        final LinearLayout.LayoutParams nameLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        nameLp.topMargin = Math.round(4 * d);
+        nameLp.bottomMargin = Math.round(4 * d);
+        column.addView(name, nameLp);
+        column.setContentDescription(mLooks[look]);
+        column.setAccessibilityDelegate(IslandUi.RADIO);
+        column.setOnClickListener(v -> pick(look, mRim));
+        return column;
+    }
+
+    /** Marks the picks and Apply in place; no view is rebuilt for a pick. */
+    private void update() {
+        // A column passes its state on, so its tile draws the ring.
+        for (int i = 0; i < mLookViews.size(); i++) {
+            mLookViews.get(i).setSelected(i == mLook);
+        }
+        for (int i = 0; i < mRimViews.size(); i++) {
+            mRimViews.get(i).setSelected(i == mRim);
+        }
+        if (mApply != null) {
+            final boolean pending = mLook != mAppliedLook || mRim != mAppliedRim;
+            mApply.setEnabled(pending && isEnabled());
+            mApply.setText(pending ? R.string.island_apply : R.string.island_applied);
+        }
+    }
+}

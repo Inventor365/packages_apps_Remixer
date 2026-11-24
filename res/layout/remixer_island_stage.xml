@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Pinned above the options: the real island on a mock status bar, and the stage's two pills. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="16dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="12dp">
+    <FrameLayout
+        android:id="@+id/island_stage"
+        android:layout_width="match_parent"
+        android:layout_height="200dp">
+        <com.android.systemui.rr.island.render.IslandPreviewView
+            android:id="@+id/island_preview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingTop="13dp"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/island_remix"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:text="@string/remixer_remix"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/island_sample"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:textColor="#FFF0DEE0"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -93,7 +93,9 @@ public final class RemixBackup {
     private static final String[] SECURE_KEYS = {THEME, "rr_accent_shade", "rr_accent_saturation"};
     /** The clock face page's settings. */
     private static final String SECURE_PREFIX = "lock_screen_custom_clock_";
-    private static final Set<String> NEVER = Set.of("charge_report_history", "rr_ember_unlocked");
+    /** Not choices: history, and what System UI writes for Launcher3 while the island shows. */
+    private static final Set<String> NEVER = Set.of("charge_report_history", "rr_ember_unlocked",
+            "rr_island_owner", "rr_island_bounds");
     private static final String NEVER_PREFIX = "rr_backup_";
 
     private static final String WEEKLY_PREFIX = "rr-remix-weekly-";
@@ -135,7 +137,9 @@ public final class RemixBackup {
     }
 
     private static int groupForPage(String file) {
-        if (file.contains("statusbar")) return R.string.backup_group_status_bar;
+        if (file.contains("statusbar") || file.contains("island")) {
+            return R.string.backup_group_status_bar;
+        }
         if (file.contains("lockscreen") || file.contains("now_bar") || file.contains("weather")) {
             return R.string.backup_group_lock_screen;
         }
@@ -158,7 +162,7 @@ public final class RemixBackup {
         }
         if (key.startsWith("status_bar_") || key.startsWith("statusbar_")
                 || key.startsWith("network_traffic") || key.startsWith("clock_")
-                || key.startsWith("screen_on_time")) {
+                || key.startsWith("screen_on_time") || key.startsWith("rr_island")) {
             return R.string.backup_group_status_bar;
         }
         if (key.startsWith("lockscreen_") || key.startsWith("lock_screen_")

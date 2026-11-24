@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/island_title">
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_island"
+        android:title="@string/island_show"
+        android:summary="@string/island_summary"
+        android:defaultValue="true" />
+
+    <PreferenceCategory
+        android:key="island_look_category"
+        android:title="@string/island_look"
+        android:dependency="rr_island">
+        <com.resurrection.settings.island.IslandLookPreference
+            android:key="island_look" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="island_motion_category"
+        android:title="@string/island_motion"
+        android:dependency="rr_island">
+        <com.resurrection.settings.island.IslandMotionPreference
+            android:key="rr_island_motion"
+            android:summary="@string/island_motion_summary" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_duo"
+            android:title="@string/island_duo"
+            android:summary="@string/island_duo_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="island_shows_category"
+        android:title="@string/island_shows"
+        android:dependency="rr_island">
+        <com.resurrection.settings.island.IslandShowsPreference
+            android:key="rr_island_hidden" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="island_calls_category"
+        android:title="@string/island_calls_messages"
+        android:dependency="rr_island">
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_photo_first"
+            android:title="@string/island_photo_first"
+            android:summary="@string/island_photo_first_summary"
+            android:defaultValue="true" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_messages_popup"
+            android:title="@string/island_messages_popup"
+            android:summary="@string/island_messages_popup_summary"
+            android:defaultValue="true" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_message_preview"
+            android:title="@string/island_message_preview"
+            android:summary="@string/island_message_preview_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="island_battery_category"
+        android:title="@string/island_battery"
+        android:dependency="rr_island">
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_calm_bars"
+            android:title="@string/island_calm_bars"
+            android:summary="@string/island_calm_bars_summary"
+            android:defaultValue="false" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_hide_fullscreen"
+            android:title="@string/island_hide_fullscreen"
+            android:summary="@string/island_hide_fullscreen_summary"
+            android:defaultValue="true" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_hide_landscape"
+            android:title="@string/island_hide_landscape"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="island_footer"
+        android:title="@string/island_footer"
+        android:selectable="false" />
+</PreferenceScreen>

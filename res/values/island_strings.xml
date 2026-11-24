@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="island_title">Island</string>
+    <string name="island_summary">Live activities around the camera</string>
+    <string name="island_show">Show the island</string>
+    <string name="island_preview">Preview: <xliff:g id="sample" example="Music">%1$s</xliff:g></string>
+    <string name="island_preview_all">All</string>
+    <string name="island_look">Look</string>
+    <string name="island_rim">Rim colour</string>
+    <string name="island_apply">Apply</string>
+    <string name="island_applied">Applied</string>
+    <string name="island_motion">Motion</string>
+    <string name="island_motion_summary">When you go home from its app</string>
+    <string name="island_duo">Duo</string>
+    <string name="island_duo_summary">A second activity splits off as a bubble</string>
+    <string name="island_shows">What shows</string>
+    <string name="island_calls_messages">Calls and messages</string>
+    <string name="island_photo_first">Photo first</string>
+    <string name="island_photo_first_summary">A caller\'s or sender\'s photo for 3 s, then the app icon</string>
+    <string name="island_messages_popup">Messages instead of pop-ups</string>
+    <string name="island_messages_popup_summary">Conversations show in the island, not as a heads-up</string>
+    <string name="island_message_preview">Message preview</string>
+    <string name="island_message_preview_summary">Show what the message says, not just who sent it</string>
+    <string name="island_battery">Battery</string>
+    <string name="island_calm_bars">Calm bars</string>
+    <string name="island_calm_bars_summary">Music bars hold still in the album colour</string>
+    <string name="island_hide_fullscreen">Hide in fullscreen apps</string>
+    <string name="island_hide_fullscreen_summary">Games and video keep the whole screen</string>
+    <string name="island_hide_landscape">Hide in landscape</string>
+    <string name="island_footer">Nothing draws while nothing changes. Timers tick once a second, and only while you can see them.</string>
+
+    <!-- Settings.System rr_island_look 0 to 3 -->
+    <string-array name="island_looks">
+        <item>Halo</item>
+        <item>Glass</item>
+        <item>Neon</item>
+        <item>Ghost</item>
+    </string-array>
+    <!-- rr_island_rim 0 to 3 -->
+    <string-array name="island_rims">
+        <item>Activity</item>
+        <item>Accent</item>
+        <item>Grey</item>
+        <item>Off</item>
+    </string-array>
+    <!-- rr_island_motion 0 to 3: how an app goes into the island when you go home -->
+    <string-array name="island_motions">
+        <item>Fly-in</item>
+        <item>Lift</item>
+        <item>Absorb</item>
+        <item>Off</item>
+    </string-array>
+    <!-- The stage's samples, in the order of IslandPreviewView's SAMPLE_ constants -->
+    <string-array name="island_samples">
+        <item>Music</item>
+        <item>Message</item>
+        <item>Timer</item>
+        <item>Call</item>
+        <item>Charging</item>
+        <item>Score</item>
+        <item>Unlock</item>
+        <item>Duo</item>
+    </string-array>
+    <!-- In the order of IslandShowsPreference's ids -->
+    <string-array name="island_shows_entries">
+        <item>Music</item>
+        <item>Messages</item>
+        <item>Calls</item>
+        <item>Timers</item>
+        <item>Charging</item>
+        <item>Scores</item>
+        <item>Navigation</item>
+        <item>Live Updates</item>
+        <item>Recording</item>
+        <item>Unlock</item>
+        <item>Alert slider</item>
+        <item>Flashlight</item>
+        <item>Downloads</item>
+    </string-array>
+</resources>
