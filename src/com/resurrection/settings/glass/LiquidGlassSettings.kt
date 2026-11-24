@@ -399,8 +399,8 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         const val KEY_BEND = "tab_edges_bend"
         const val KEY_EDGES_NOTE = "tab_edges_note"
 
-        // Top rows that never wait: what turns glass on, notes, and the Glass clock, which is
-        // glass whether or not glass is on elsewhere
+        // Top rows that never wait: what turns glass on, notes, the Glass clock, which is glass
+        // whether or not glass is on elsewhere, and folder cards' opacity, which plain cards use
         val ALWAYS_ON =
             setOf(
                 KEY_NEEDS_BLUR,
@@ -410,6 +410,7 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
                 "tab_touch_note",
                 "tab_motion_note",
                 "tab_places_clock",
+                "tab_places_folder_cards",
                 "tab_places_note",
             )
 

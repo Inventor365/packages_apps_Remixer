@@ -462,6 +462,29 @@
             android:title="@string/liquid_glass_folders_title"
             android:summary="@string/liquid_glass_folders_summary"
             android:defaultValue="true" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_glass_folder_cards"
+            android:title="@string/liquid_glass_folder_cards_title"
+            android:summary="@string/liquid_glass_folder_cards_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="tab_places_folder_cards"
+        android:title="@string/liquid_glass_folder_cards_category">
+
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_glass_folder_card_opacity"
+            android:title="@string/liquid_glass_folder_card_opacity_title"
+            android:summary="@string/liquid_glass_folder_card_opacity_summary"
+            android:defaultValue="20"
+            android:max="100"
+            app:min="0"
+            app:seekBarIncrement="5"
+            app:textStart="@string/glass_tint_clear"
+            app:textEnd="@string/glass_tint_solid"
+            app:updatesContinuously="true" />
     </PreferenceCategory>
 
     <PreferenceCategory
