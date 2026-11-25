@@ -55,6 +55,12 @@
         android:title="@string/ts_target_configuration"
         android:dependency="spoof_trickystore_enabled">
 
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="spoof_trickystore_auto_target"
+            android:title="@string/ts_auto_target"
+            android:summary="@string/ts_auto_target_summary"
+            android:defaultValue="true" />
+
         <Preference
             android:key="ts_manage_targets"
             android:title="@string/ts_manage_target_apps"
