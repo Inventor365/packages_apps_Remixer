@@ -166,6 +166,8 @@ public class ChargingEffectsActivity extends CollapsingToolbarBaseActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         MaterialSwitch toggle = new MaterialSwitch(mThemed);
+        // appcompat defaults showText on; with no on/off text set, onMeasure NPEs. A master switch shows none.
+        toggle.setShowText(false);
         toggle.setContentDescription(getString(R.string.charging_effects_switch));
         toggle.setChecked(value(KEY_ENABLED) != 0);
         toggle.setOnCheckedChangeListener((button, checked) -> set(KEY_ENABLED, checked ? 1 : 0));

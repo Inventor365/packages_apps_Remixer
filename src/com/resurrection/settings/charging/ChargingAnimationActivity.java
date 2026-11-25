@@ -232,6 +232,8 @@ public class ChargingAnimationActivity extends CollapsingToolbarBaseActivity {
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         mSwitch = new MaterialSwitch(mThemed);
+        // appcompat defaults showText on; with no on/off text set, onMeasure NPEs. A master switch shows none.
+        mSwitch.setShowText(false);
         mSwitch.setContentDescription(getString(R.string.charging_animation_switch));
         mSwitch.setChecked(!NONE.equals(mStyle));
         mSwitch.setOnCheckedChangeListener((button, checked) -> {
