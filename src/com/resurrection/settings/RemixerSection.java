@@ -152,6 +152,11 @@ public class RemixerSection extends SettingsPreferenceFragment {
         if (qsStyle != null) {
             qsStyle.setSummary(QsStyleActivity.currentName(getContext()));
         }
+        final Preference qsMotion = findPreference("remixer_qs_motion");
+        if (qsMotion != null) {
+            qsMotion.setSummary(com.resurrection.settings.qsmotion.QsMotionActivity
+                    .currentName(getContext()));
+        }
         final Preference bootAnimation = findPreference("remixer_boot_animation");
         if (bootAnimation != null) {
             bootAnimation.setSummary(BootAnimationActivity.currentName(getContext()));
@@ -264,6 +269,9 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 return new Intent(getContext(), SettingsStyleActivity.class);
             case "remixer_qs_style":
                 return new Intent(getContext(), QsStyleActivity.class);
+            case "remixer_qs_motion":
+                return new Intent(getContext(),
+                        com.resurrection.settings.qsmotion.QsMotionActivity.class);
             case "remixer_lock_media_style":
                 return QsStyleActivity.lockMediaIntent(getContext());
             case "remixer_signal_icon":

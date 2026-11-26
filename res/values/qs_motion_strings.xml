@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="qs_motion_title">QS motion</string>
+    <string name="qs_motion_summary_two"><xliff:g id="motion" example="Wobbly">%1$s</xliff:g> · <xliff:g id="extra" example="Cube pages">%2$s</xliff:g></string>
+    <string name="qs_motion_open">Open and expand</string>
+    <string name="qs_motion_pages">Page turn</string>
+    <string name="qs_motion_touch">Touch</string>
+    <string name="qs_motion_feel">Feel</string>
+    <string name="qs_motion_bounce">Bounce</string>
+    <string name="qs_motion_speed">Speed</string>
+    <string name="qs_motion_mix_section">Mix your own</string>
+    <string name="qs_motion_shape">Shape</string>
+    <string name="qs_motion_order">Order</string>
+    <string name="qs_motion_spring">Feel</string>
+    <string name="qs_motion_pull">Start where I pull</string>
+    <string name="qs_motion_pull_summary">The motion begins under your finger</string>
+
+    <string name="qs_motion_stock">Stock</string>
+    <string name="qs_motion_wobbly">Wobbly</string>
+    <string name="qs_motion_fling">Fling</string>
+    <string name="qs_motion_elastic">Elastic</string>
+    <string name="qs_motion_cascade">Cascade</string>
+    <string name="qs_motion_eq">Equalizer</string>
+    <string name="qs_motion_deal">Deal</string>
+    <string name="qs_motion_flap">Flap board</string>
+    <string name="qs_motion_pulse">Pulse</string>
+    <string name="qs_motion_mix">Your mix</string>
+    <string name="qs_motion_mix_summary">Pick a shape, an order and a feel below</string>
+
+    <string name="qs_motion_stock_tag">The panel as Android moves it</string>
+    <string name="qs_motion_wobbly_tag">A sheet of jelly</string>
+    <string name="qs_motion_fling_tag">Keeps your speed</string>
+    <string name="qs_motion_elastic_tag">Soft, rows trail</string>
+    <string name="qs_motion_cascade_tag">Rows unfold in turn</string>
+    <string name="qs_motion_eq_tag">Columns rise like bars</string>
+    <string name="qs_motion_deal_tag">Dealt from a deck</string>
+    <string name="qs_motion_flap_tag">Flips like a board</string>
+    <string name="qs_motion_pulse_tag">Lands with a heartbeat</string>
+
+    <string name="qs_motion_pages_slide">Slide</string>
+    <string name="qs_motion_pages_depth">Depth</string>
+    <string name="qs_motion_pages_cube">Cube</string>
+    <string name="qs_motion_pages_stack">Stack</string>
+    <string name="qs_motion_pages_tilt">Tilt</string>
+    <string name="qs_motion_pages_jelly">Jelly</string>
+
+    <string name="qs_motion_touch_stock">Stock</string>
+    <string name="qs_motion_touch_sink">Sink</string>
+    <string name="qs_motion_touch_jelly">Jelly</string>
+    <string name="qs_motion_touch_pop">Pop</string>
+
+    <string name="qs_motion_shape_fade">Fade</string>
+    <string name="qs_motion_shape_slide">Slide</string>
+    <string name="qs_motion_shape_drop">Drop</string>
+    <string name="qs_motion_shape_zoom">Zoom</string>
+    <string name="qs_motion_shape_unfold">Unfold</string>
+    <string name="qs_motion_shape_rise">Rise</string>
+    <string name="qs_motion_shape_flip">Flip</string>
+    <string name="qs_motion_shape_deal">Deal</string>
+
+    <string name="qs_motion_order_together">Together</string>
+    <string name="qs_motion_order_rows">Rows</string>
+    <string name="qs_motion_order_cols">Columns</string>
+    <string name="qs_motion_order_diag">Diagonal</string>
+    <string name="qs_motion_order_deal">One by one</string>
+    <string name="qs_motion_order_finger">From finger</string>
+    <string name="qs_motion_order_bars">Bars</string>
+
+    <string name="qs_motion_feel_smooth">Smooth</string>
+    <string name="qs_motion_feel_springy">Springy</string>
+    <string name="qs_motion_feel_trail">Trail</string>
+    <string name="qs_motion_feel_wobbly">Wobbly</string>
+    <string name="qs_motion_feel_whip">Whip</string>
+    <string name="qs_motion_feel_bars">Bars</string>
+</resources>
