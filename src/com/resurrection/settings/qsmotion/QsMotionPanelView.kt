@@ -114,8 +114,18 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
             pagePosition = 0f
             engine.reset(2f)
         }
-        engine.step(if (moving) dt else 0f, demo.open, demo.expand, false, pagePosition, 0f)
+        val pulling = moving && demo.pulling && engine.spec.stretch
+        engine.step(
+            if (moving) dt else 0f,
+            demo.open,
+            demo.expand,
+            pulling,
+            pagePosition,
+            if (moving) demo.over else 0f,
+        )
 
+        val sheet = canvas.save()
+        canvas.scale(1f, engine.sheetScaleY, 0f, 0f)
         val slider = engine.sliderIndex
         if (slider >= 0) {
             paint.color = onColor
@@ -143,6 +153,7 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
             }
             canvas.restoreToCount(save)
         }
+        canvas.restoreToCount(sheet)
         if (moving) postInvalidateOnAnimation()
     }
 
