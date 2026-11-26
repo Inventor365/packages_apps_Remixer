@@ -458,6 +458,12 @@
             android:defaultValue="true" />
 
         <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_glass_island"
+            android:title="@string/liquid_glass_island_title"
+            android:summary="@string/liquid_glass_island_summary"
+            android:defaultValue="true" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
             android:key="rr_glass_folders"
             android:title="@string/liquid_glass_folders_title"
             android:summary="@string/liquid_glass_folders_summary"
