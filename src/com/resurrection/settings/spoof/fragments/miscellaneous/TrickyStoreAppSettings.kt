@@ -208,6 +208,26 @@ class TrickyStoreAppSettings : SettingsPreferenceFragment() {
 // Internal model that pairs AppListEntry (isSelected = isInTarget) with a TargetMode.
 // We keep a parallel mutableStateList for targetModes so that changing a mode
 // does not recreate the full AppListEntry list.
+private fun isInstalled(pm: PackageManager, pkg: String): Boolean = try {
+    pm.getPackageInfo(pkg, 0)
+    true
+} catch (_: PackageManager.NameNotFoundException) {
+    false
+}
+
+private fun safeKillTargets(
+    activityManager: ActivityManager?,
+    selfPkg: String,
+    packages: Set<String>,
+) {
+    val stoppable = packages.filterTo(mutableSetOf()) { pkg ->
+        pkg != "android" && pkg != "com.android.systemui" && pkg != selfPkg
+    }
+    if (stoppable.isNotEmpty()) {
+        killPackages(activityManager, stoppable)
+    }
+}
+
 private data class TrickyAppState(
     val entry: AppListEntry,
     val mode: TargetMode,
@@ -224,6 +244,7 @@ private fun TrickyStoreAppSettingsContent(
 
     var searchQuery by remember { mutableStateOf("") }
     var showSystemApps by remember { mutableStateOf(false) }
+    var reloadCount by remember { mutableStateOf(0) }
     var isLoading by remember { mutableStateOf(true) }
     val allApps = remember { mutableStateListOf<TrickyAppState>() }
 
@@ -235,9 +256,22 @@ private fun TrickyStoreAppSettingsContent(
         )
 
     fun saveTargets() {
-        val lines = allApps
-            .filter { it.entry.isSelected }
-            .map { it.entry.packageName + it.mode.symbol }
+        val pm = context.packageManager
+        val loadedPackages = allApps.map { it.entry.packageName }.toSet()
+        val merged = LinkedHashMap<String, TargetMode>()
+        allApps.forEach { state ->
+            if (state.entry.isSelected) {
+                merged[state.entry.packageName] = state.mode
+            }
+        }
+        loadTargetMap().forEach { (pkg, mode) ->
+            if (pkg !in loadedPackages &&
+                (isInstalled(pm, pkg) || TrickyStoreAppSettings.isDefaultTarget(pkg))
+            ) {
+                merged[pkg] = mode
+            }
+        }
+        val lines = merged.map { (pkg, mode) -> pkg + mode.symbol }
         Settings.Secure.putString(
             context.contentResolver,
             TrickyStoreAppSettings.TARGET_KEY,
@@ -245,7 +279,7 @@ private fun TrickyStoreAppSettingsContent(
         )
     }
 
-    LaunchedEffect(showSystemApps) {
+    LaunchedEffect(showSystemApps, reloadCount) {
         isLoading = true
         withContext(Dispatchers.IO) {
             // Seed defaults on first run if key is empty
@@ -269,7 +303,10 @@ private fun TrickyStoreAppSettingsContent(
                 targeted = targeted,
                 extraFilter = { app ->
                     val isSystem = app.flags and ApplicationInfo.FLAG_SYSTEM != 0
-                    val isSuffixExcluded = EXCLUDED_SUFFIXES.any { app.packageName.contains(it) }
+                    val isProtected = app.packageName in targeted ||
+                        TrickyStoreAppSettings.isDefaultTarget(app.packageName)
+                    val isSuffixExcluded = !isProtected &&
+                        EXCLUDED_SUFFIXES.any { app.packageName.contains(it) }
                     // Xposed managers are always skipped by the framework (attesting through a
                     // hooked process breaks STRONG), so don't offer them as targets.
                     val isXposed = app.packageName in TrickyStoreService.XPOSED_PACKAGES
@@ -277,10 +314,9 @@ private fun TrickyStoreAppSettingsContent(
                 },
             )
 
-            // Prune stale entries (uninstalled apps), keeping protected defaults
-            val installedPackages = installed.map { it.packageName }.toSet()
+            // Prune stale entries (uninstalled apps), keeping all protected defaults
             val cleanedTargetMap = targetMap.filterKeys {
-                it in installedPackages || it in TrickyStoreAppSettings.DEFAULT_TARGETS
+                isInstalled(pm, it) || TrickyStoreAppSettings.isDefaultTarget(it)
             }
             if (cleanedTargetMap.size != targetMap.size) {
                 val lines = cleanedTargetMap.map { (pkg, mode) -> pkg + mode.symbol }
@@ -380,35 +416,22 @@ private fun TrickyStoreAppSettingsContent(
                 )
                 TextButton(
                     onClick = {
-                        val previouslySelected = allApps
-                            .filter { it.entry.isSelected }
-                            .map { it.entry.packageName }
-                            .toSet()
-
-                        allApps.indices.forEach { i ->
-                            val pkg = allApps[i].entry.packageName
-                            allApps[i] = allApps[i].copy(
-                                entry = allApps[i].entry.copy(
-                                    isSelected = pkg in TrickyStoreAppSettings.DEFAULT_TARGETS ||
-                                            pkg in TrickyStoreAppSettings.DEFAULT_TARGET_MODES,
-                                ),
-                                mode = TrickyStoreAppSettings.DEFAULT_TARGET_MODES[pkg]
-                                    ?: TargetMode.AUTO,
-                            )
-                        }
-
-                        val newSelected = allApps
-                            .filter { it.entry.isSelected }
-                            .map { it.entry.packageName }
-                            .toSet()
-
-                        // Kill anything that was added or removed by the reset
-                        val toKill = (previouslySelected + newSelected) -
-                            previouslySelected.intersect(newSelected)
-
                         scope.launch(Dispatchers.IO) {
-                            saveTargets()
-                            killPackages(activityManager, toKill)
+                            val previousMap = loadTargetMap()
+                            val defaultSeed = TrickyStoreAppSettings.buildDefaultTargetSeed()
+                            val defaultMap = TrickyStoreAppSettings.parseTargetList(defaultSeed)
+                            Settings.Secure.putString(
+                                context.contentResolver,
+                                TrickyStoreAppSettings.TARGET_KEY,
+                                defaultSeed,
+                            )
+                            val changed = (previousMap.keys + defaultMap.keys)
+                                .filter { pkg -> previousMap[pkg] != defaultMap[pkg] }
+                                .toSet()
+                            safeKillTargets(activityManager, context.packageName, changed)
+                            withContext(Dispatchers.Main) {
+                                reloadCount++
+                            }
                         }
                     },
                 ) {
@@ -530,6 +553,9 @@ private fun TrickyStoreAppSettingsContent(
                                     }.getOrDefault(false)
                                     val defaultMode = when {
                                         !nowEnabled -> allApps[i].mode
+                                        TrickyStoreAppSettings.DEFAULT_TARGET_MODES
+                                            .containsKey(state.entry.packageName) ->
+                                            TrickyStoreAppSettings.DEFAULT_TARGET_MODES[state.entry.packageName]!!
                                         teeBroken -> TargetMode.LEAF_HACK
                                         else -> allApps[i].mode
                                     }
@@ -539,12 +565,11 @@ private fun TrickyStoreAppSettingsContent(
                                     )
                                     scope.launch(Dispatchers.IO) {
                                         saveTargets()
-                                        if (!nowEnabled) {
-                                            killPackages(
-                                                activityManager,
-                                                setOf(state.entry.packageName),
-                                            )
-                                        }
+                                        safeKillTargets(
+                                            activityManager,
+                                            context.packageName,
+                                            setOf(state.entry.packageName),
+                                        )
                                     }
                                 }
                             },
@@ -572,11 +597,17 @@ private fun TrickyStoreAppSettingsContent(
                                                             val i = allApps.indexOfFirst {
                                                                 it.entry.packageName ==
                                                                     state.entry.packageName }
-                                                            if (i >= 0) {
+                                                            if (i >= 0 && allApps[i].mode != mode) {
                                                                 allApps[i] = allApps[i].copy(
                                                                     mode = mode)
                                                                 scope.launch(Dispatchers.IO) {
-                                                                    saveTargets() }
+                                                                    saveTargets()
+                                                                    safeKillTargets(
+                                                                        activityManager,
+                                                                        context.packageName,
+                                                                        setOf(state.entry.packageName),
+                                                                    )
+                                                                }
                                                             }
                                                         },
                                                         shape = SegmentedButtonDefaults.itemShape(

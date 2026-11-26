@@ -248,9 +248,12 @@ class TrickyStore : SettingsPreferenceFragment() {
         result.data?.data?.let { uri ->
             try {
                 val text = requireContext().contentResolver.openInputStream(uri)
-                    ?.use { it.readBytes().toString(StandardCharsets.UTF_8) } ?: ""
+                    ?.use { it.readBytes().toString(StandardCharsets.UTF_8) }
+                    ?.removePrefix("\uFEFF")
+                    ?.trim() ?: ""
                 Settings.Secure.putString(
                     requireContext().contentResolver, TARGET_KEY, text)
+                killGms()
                 toast(getString(R.string.ts_target_list_imported))
                 refreshStatus()
             } catch (e: Exception) {
@@ -370,7 +373,8 @@ class TrickyStore : SettingsPreferenceFragment() {
                 getString(R.string.ts_no_patch)
             }
 
-        findPreference<Preference>("ts_verification_mode")?.summary = buildVerificationSummary()
+        findPreference<Preference>("ts_verification_mode")?.summary =
+            buildVerificationSummary(targets)
 
         applyRevocationUi(currentRevocationStatus, currentRevocationReason)
         updateFetchButtonState(keyboxExists)
