@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="SystemSettingSeekBarPreference">
+        <!-- Formats the value under the title and on the drag label, e.g. "%1$d dp". -->
+        <attr name="valueFormat" format="string" />
+    </declare-styleable>
+</resources>

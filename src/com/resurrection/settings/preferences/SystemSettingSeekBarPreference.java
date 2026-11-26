@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.os.UserHandle;
 import android.provider.Settings;
+import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.preference.PreferenceDataStore;
 import androidx.preference.PreferenceViewHolder;
 
+import com.android.settings.R;
 import com.android.settingslib.widget.SliderPreference;
 import com.google.android.material.slider.Slider;
 import com.resurrection.settings.SliderReset;
@@ -28,6 +30,10 @@ public class SystemSettingSeekBarPreference extends SliderPreference {
 
     @Nullable
     private Integer mDefault;
+
+    /** Formats the value under the title and on the drag label, e.g. "%1$d dp". */
+    @Nullable
+    private final String mValueFormat;
 
     public SystemSettingSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -47,6 +53,20 @@ public class SystemSettingSeekBarPreference extends SliderPreference {
                         UserHandle.USER_CURRENT));
             }
         });
+        TypedArray a = context.obtainStyledAttributes(attrs,
+                R.styleable.SystemSettingSeekBarPreference);
+        mValueFormat = a.getString(R.styleable.SystemSettingSeekBarPreference_valueFormat);
+        a.recycle();
+        if (mValueFormat != null) {
+            setLabelFormater(value -> formatValue(Math.round(value)));
+            if (TextUtils.isEmpty(getSummary())) {
+                setSummaryProvider(preference -> formatValue(getValue()));
+            }
+        }
+    }
+
+    private String formatValue(int value) {
+        return String.format(mValueFormat, value);
     }
 
     /**
@@ -72,6 +92,15 @@ public class SystemSettingSeekBarPreference extends SliderPreference {
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
+        if (mValueFormat != null && getSummaryProvider() != null) {
+            TextView summary = (TextView) holder.findViewById(android.R.id.summary);
+            Slider slider = getSlider();
+            if (summary != null && slider != null) {
+                // The value is saved on release, so follow the drag here.
+                slider.addOnChangeListener((s, value, fromUser) ->
+                        summary.setText(formatValue(Math.round(value))));
+            }
+        }
         TextView title = (TextView) holder.findViewById(android.R.id.title);
         if (title == null || !(title.getParent() instanceof RelativeLayout)) {
             return;
