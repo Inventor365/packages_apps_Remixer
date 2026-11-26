@@ -4,9 +4,11 @@
  */
 package com.resurrection.settings.qsmotion
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.os.PowerManager
 import android.os.UserHandle
 import android.provider.Settings
 import android.view.LayoutInflater
@@ -236,7 +238,10 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
         val mixed = spec.id == QsMotionSpec.MIX
         val preset = QsMotionSpec.PRESETS.indexOfFirst { it.id == spec.id }
         name.setText(if (mixed) R.string.qs_motion_mix else NAMES[preset.coerceAtLeast(0)])
-        if (mixed) {
+        val paused = paused()
+        if (paused != 0) {
+            tag.setText(paused)
+        } else if (mixed) {
             tag.text =
                 listOf(
                         getString(SHAPES[QsMotionShape.MIXABLE.indexOf(shape)]),
@@ -274,6 +279,19 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
         val pending = state() != applied
         apply.isEnabled = pending
         apply.setText(if (pending) R.string.charging_apply else R.string.charging_applied)
+    }
+
+    private fun paused(): Int =
+        when {
+            getSystemService(PowerManager::class.java).isPowerSaveMode ->
+                R.string.qs_motion_paused_saver
+            !ValueAnimator.areAnimatorsEnabled() -> R.string.qs_motion_paused_animations
+            else -> 0
+        }
+
+    override fun onResume() {
+        super.onResume()
+        update(false)
     }
 
     private fun state() =
