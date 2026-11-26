@@ -228,6 +228,9 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
                 x = o * pitch * .9f
                 turn = 30f * o
                 scale = 1f - abs(o) * .1f
+                // As on the phone: a page beside the open one fades over the last of its turn,
+                // as tilted in it reaches past the pager's edge.
+                fade = ((1f - abs(o)) / TILT_FADE).coerceAtMost(1f)
             }
             else -> {}
         }
@@ -289,6 +292,8 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
         const val PAGE_GAP = 16f
         const val CAMERA = 700f
         const val PAGE_CAMERA = 900f
+        /** How much of a Tilt turn the page beside the open one takes to fade in or out. */
+        private const val TILT_FADE = .15f
         const val FINGER = .72f
         const val COLUMNS = 4
         const val ROWS = 4
