@@ -21,6 +21,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.internal.util.rr.PixelDeviceRepository
+import com.android.internal.util.rr.PixelPropsUtils
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import java.nio.charset.StandardCharsets
@@ -178,15 +179,11 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
     }
 
     private fun autoFetchIfStale() {
-        if (!isPifEnabled) return
+        if (!isPifEnabled || PixelPropsUtils.isMainlinePixelDevice()) return
         val content = Settings.Secure.getString(
             requireContext().contentResolver, PIF_CONFIG_KEY
         )
-        val isManuallyImported = try {
-            !content.isNullOrEmpty() && JSONObject(content).optBoolean("manually_imported", false)
-        } catch (_: Exception) { false }
-
-        if (isManuallyImported) return
+        if (isManuallyImportedConfig(content)) return
 
         val localMonth = try {
             if (!content.isNullOrEmpty()) JSONObject(content).optString("_canary_month", "") else ""
@@ -238,7 +235,12 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
     }
 
     private fun refreshStatus() {
-        val content = Settings.Secure.getString(requireContext().contentResolver, PIF_CONFIG_KEY)
+        val stored = Settings.Secure.getString(requireContext().contentResolver, PIF_CONFIG_KEY)
+        val content = if (PixelPropsUtils.isMainlinePixelDevice() && !isManuallyImportedConfig(stored)) {
+            runCatching { ActivityManager.getService()?.spoofPifConfig }.getOrNull() ?: stored
+        } else {
+            stored
+        }
         activeConfigData = if (!content.isNullOrEmpty()) readConfigData(content) else emptyMap()
         val exists = activeConfigData.isNotEmpty()
 
@@ -263,7 +265,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
             activePref?.summary = getString(R.string.pif_no_config)
         }
 
-        findPreference<Preference>("pif_delete_config")?.isEnabled = exists
+        findPreference<Preference>("pif_delete_config")?.isEnabled = !stored.isNullOrEmpty()
 
         populateConfigDetails(activeConfigData)
 
@@ -522,7 +524,14 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
     private fun updateConfigValue(key: String, value: String, manualEdit: Boolean = false) {
         try {
             val existing = Settings.Secure.getString(requireContext().contentResolver, PIF_CONFIG_KEY)
-            val json = try { JSONObject(existing ?: "") } catch (e: Exception) { JSONObject() }
+            val seed = if (manualEdit && PixelPropsUtils.isMainlinePixelDevice()
+                && !isManuallyImportedConfig(existing)
+            ) {
+                runCatching { ActivityManager.getService()?.spoofPifConfig }.getOrNull() ?: existing
+            } else {
+                existing
+            }
+            val json = try { JSONObject(seed ?: "") } catch (e: Exception) { JSONObject() }
             json.put(key, value)
             if (key == "FINGERPRINT") {
                 // These describe the old fingerprint. Drop them so the framework derives them
@@ -657,10 +666,21 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                 put("DEVICE", profile.device)
                 put("FINGERPRINT", profile.fingerprint)
                 put("SECURITY_PATCH", profile.securityPatch)
-                put("DEVICE_INITIAL_SDK_INT", "32")
+                put("DEVICE_INITIAL_SDK_INT", PixelDeviceRepository.getInitialSdkInt(profile.device))
                 if (profile.isCanary && canaryMonth.length == 7) put("_canary_month", canaryMonth)
                 if (profile.isCanary) profile.releaseDate?.let { put("_canary_release_date", it) }
-                put("manually_imported", false)
+                put("manually_imported", PixelPropsUtils.isMainlinePixelDevice())
+            }
+        }
+
+        private fun isManuallyImportedConfig(raw: String?): Boolean {
+            val trimmed = raw?.trim().orEmpty()
+            if (trimmed.isEmpty()) return false
+            if (!trimmed.startsWith("{")) return true
+            return try {
+                JSONObject(trimmed).optBoolean("manually_imported", false)
+            } catch (_: Exception) {
+                false
             }
         }
 
