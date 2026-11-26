@@ -314,6 +314,9 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
                 int qs = look.optInt("qs_style");
                 text.append(QsStyleActivity.isStyle(qs)
                         ? getString(QsStyleActivity.NAMES[qs]) : String.valueOf(qs));
+                if (look.optJSONObject("qs_motion") != null) {
+                    join(text, getString(R.string.qs_motion_title));
+                }
                 break;
             }
             case P_FACE:
@@ -459,6 +462,13 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             look.put("saturation", new AccentController(this).saturation());
             look.put("qs_style", Settings.System.getIntForUser(getContentResolver(), QS_STYLE, 0,
                     UserHandle.USER_CURRENT));
+            JSONObject motion = new JSONObject();
+            for (String key : Looks.QS_MOTION) {
+                String value = Settings.System.getStringForUser(getContentResolver(), key,
+                        UserHandle.USER_CURRENT);
+                if (value != null) motion.put(key, value);
+            }
+            if (motion.length() > 0) look.put("qs_motion", motion);
             int face = Settings.Secure.getIntForUser(getContentResolver(), CLOCK_FACE, 0,
                     UserHandle.USER_CURRENT);
             String[] names = getResources().getStringArray(R.array.clock_face_names);

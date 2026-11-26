@@ -14,6 +14,7 @@ import android.provider.Settings;
 
 import com.android.internal.util.rr.Utils;
 import com.android.settings.R;
+import com.android.systemui.rr.qsmotion.QsMotionSettings;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -31,6 +32,10 @@ public final class Looks {
     static final String PREFIX = "rrlook:";
     static final String LOOKS_DIR = "/product/etc/rr_looks";
     static final String QS_STYLE = "rr_qs_style";
+    static final String[] QS_MOTION = {
+        QsMotionSettings.MOTION, QsMotionSettings.MIX, QsMotionSettings.PAGES,
+        QsMotionSettings.TOUCH, QsMotionSettings.TUNE, QsMotionSettings.PULL,
+    };
     static final String CLOCK_LOOK = "status_bar_clock_rr_style";
     static final String CLOCK_CHIP = "statusbar_clock_chip";
     static final String CLOCK_FACE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE;
@@ -144,6 +149,15 @@ public final class Looks {
             }
             if (parts[P_QS] && look.has("qs_style")) {
                 putSystem(context, QS_STYLE, look.getInt("qs_style"));
+            }
+            if (parts[P_QS] && look.optJSONObject("qs_motion") != null) {
+                JSONObject motion = look.getJSONObject("qs_motion");
+                for (String key : QS_MOTION) {
+                    if (motion.has(key)) {
+                        Settings.System.putStringForUser(context.getContentResolver(), key,
+                                motion.getString(key), UserHandle.USER_CURRENT);
+                    }
+                }
             }
             if (parts[P_FACE] && look.has("clock_face")) {
                 int face = faceIndex(context, look.getString("clock_face"));
