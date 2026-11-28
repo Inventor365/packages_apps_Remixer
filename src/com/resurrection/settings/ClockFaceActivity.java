@@ -7,6 +7,7 @@ package com.resurrection.settings;
 
 import android.animation.ValueAnimator;
 import android.app.AlertDialog;
+import android.app.DatePickerDialog;
 import android.app.WallpaperManager;
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -22,6 +23,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.UserHandle;
 import android.provider.Settings;
+import android.text.InputFilter;
 import android.util.LruCache;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -29,6 +31,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -38,6 +41,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.graphics.ColorUtils;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -53,6 +57,10 @@ import com.google.android.material.color.MaterialColors;
 import com.google.android.material.materialswitch.MaterialSwitch;
 import com.google.android.material.slider.Slider;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.FormatStyle;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
@@ -99,19 +107,42 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
             Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GRADIENT_COLOR_START;
     private static final String KEY_GRADIENT_END =
             Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GRADIENT_COLOR_END;
+    private static final String KEY_HUE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_HUE;
+    private static final String KEY_HUE_BRIGHTNESS =
+            Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_HUE_BRIGHTNESS;
+    private static final String KEY_WEIGHT = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_WEIGHT;
+    private static final String KEY_INFO = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_INFO_MODE;
+    private static final String KEY_INFO_TEXT = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_INFO_TEXT;
+    private static final String KEY_INFO_LABEL =
+            Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_INFO_LABEL;
+    private static final String KEY_INFO_DATE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_INFO_DATE;
 
     // ClockStyle's color modes.
     private static final String MODE_DEFAULT = "default";
     private static final String MODE_ACCENT = "accent";
     private static final String MODE_CUSTOM = "custom";
+    private static final String MODE_HUE = "hue";
 
     private static final int COLOR_DEFAULT = 0;
     private static final int COLOR_ACCENT = 1;
     private static final int COLOR_CUSTOM = 2;
     private static final int COLOR_ALBUM = 3;
     private static final int COLOR_GRADIENT = 4;
+    private static final int COLOR_HUE = 5;
     private static final int[] COLOR_CHIPS = {R.id.clock_color_default, R.id.clock_color_accent,
-            R.id.clock_color_custom, R.id.clock_color_album, R.id.clock_color_gradient};
+            R.id.clock_color_custom, R.id.clock_color_album, R.id.clock_color_gradient,
+            R.id.clock_color_hue};
+
+    private static final int[] HUES = {360, 330, 300, 270, 240, 210, 180, 150, 120, 90, 60, 30};
+    private static final int DEFAULT_HUE = 210;
+    private static final int DEFAULT_BRIGHTNESS = 50;
+
+    private static final int INFO_OFF = 0;
+    private static final int INFO_OWN = 1;
+    private static final int INFO_COUNTDOWN = 2;
+    private static final int[] INFO_CHIPS = {R.id.clock_info_off, R.id.clock_info_own,
+            R.id.clock_info_countdown};
+    private static final int INFO_MAX_LENGTH = 40;
 
     private static final int[] SWATCHES = {0xFFE02437, 0xFFFF7A1A, 0xFF3DDC84, 0xFF1EC8C8,
             0xFF3D8BFF, 0xFF8C5CFF, 0xFFFF4FA3, 0xFFFFFFFF};
@@ -166,11 +197,18 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private ChipGroup mColorGroup;
     private TextView mColorHint;
     private LinearLayout mSwatches;
+    private View mHue;
+    private LinearLayout[] mHueRows;
+    private TextView mBrightnessLabel;
+    private TextView mWeightLabel;
     private TextView mSizeLabel;
     private TextView mTopLabel;
     private TextView mStartLabel;
     private TextView mOpacityLabel;
     private Slider mStartSlider;
+    private View mInfoTextRow;
+    private View mInfoLabelRow;
+    private View mInfoDateRow;
 
     /** Name of the applied face, for the Remixer entry summary. */
     public static String currentName(Context context) {
@@ -208,11 +246,19 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         mColorGroup = findViewById(R.id.clock_color_mode);
         mColorHint = findViewById(R.id.clock_color_hint);
         mSwatches = findViewById(R.id.clock_swatches);
+        mHue = findViewById(R.id.clock_hue);
+        mHueRows = new LinearLayout[] {findViewById(R.id.clock_hue_swatches),
+                findViewById(R.id.clock_hue_swatches_more)};
+        mBrightnessLabel = findViewById(R.id.clock_brightness_label);
+        mWeightLabel = findViewById(R.id.clock_weight_label);
         mSizeLabel = findViewById(R.id.clock_size_label);
         mTopLabel = findViewById(R.id.clock_top_label);
         mStartLabel = findViewById(R.id.clock_start_label);
         mOpacityLabel = findViewById(R.id.clock_opacity_label);
         mStartSlider = findViewById(R.id.clock_start);
+        mInfoTextRow = findViewById(R.id.clock_info_text_row);
+        mInfoLabelRow = findViewById(R.id.clock_info_label_row);
+        mInfoDateRow = findViewById(R.id.clock_info_date_row);
 
         // The stage keeps the lock screen's proportions.
         mStageCard.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
@@ -271,6 +317,34 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         resetTo(mTopLabel, findViewById(R.id.clock_top), KEY_TOP, 15);
         resetTo(mStartLabel, mStartSlider, KEY_START, 0);
         resetTo(mOpacityLabel, findViewById(R.id.clock_opacity), KEY_OPACITY, 100);
+        bindSlider(findViewById(R.id.clock_brightness), KEY_HUE_BRIGHTNESS,
+                getInt(KEY_HUE_BRIGHTNESS, DEFAULT_BRIGHTNESS),
+                value -> mBrightnessLabel.setText(getString(R.string.clock_faces_brightness_value,
+                        value)));
+        resetTo(mBrightnessLabel, findViewById(R.id.clock_brightness), KEY_HUE_BRIGHTNESS,
+                DEFAULT_BRIGHTNESS);
+        bindSlider(findViewById(R.id.clock_weight), KEY_WEIGHT, getInt(KEY_WEIGHT, 0),
+                this::updateWeightLabel);
+        resetTo(mWeightLabel, findViewById(R.id.clock_weight), KEY_WEIGHT, 0);
+
+        ChipGroup infoGroup = findViewById(R.id.clock_info_mode);
+        infoGroup.check(INFO_CHIPS[readInfoMode()]);
+        infoGroup.setOnCheckedStateChangeListener((group, ids) -> {
+            if (ids.isEmpty()) {
+                return;
+            }
+            int mode = indexOf(INFO_CHIPS, ids.get(0));
+            if (mode != readInfoMode() && putInt(KEY_INFO, mode)) {
+                lookChanged();
+            }
+            updateInfoViews();
+        });
+        bindValueRow(mInfoTextRow, R.string.clock_faces_info_text,
+                () -> editInfo(KEY_INFO_TEXT, R.string.clock_faces_info_text));
+        bindValueRow(mInfoLabelRow, R.string.clock_faces_info_label,
+                () -> editInfo(KEY_INFO_LABEL, R.string.clock_faces_info_label));
+        bindValueRow(mInfoDateRow, R.string.clock_faces_info_date, this::pickDate);
+        updateInfoViews();
 
         bindSwitchRow(findViewById(R.id.clock_wobble_row), R.string.clock_faces_wobble,
                 R.string.clock_faces_wobble_summary, KEY_WOBBLE);
@@ -366,6 +440,9 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         if (MODE_ACCENT.equals(mode)) {
             return COLOR_ACCENT;
         }
+        if (MODE_HUE.equals(mode)) {
+            return COLOR_HUE;
+        }
         return MODE_CUSTOM.equals(mode) ? COLOR_CUSTOM : COLOR_DEFAULT;
     }
 
@@ -376,6 +453,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
             case COLOR_DEFAULT -> putString(KEY_COLOR_MODE, MODE_DEFAULT);
             case COLOR_ACCENT -> putString(KEY_COLOR_MODE, MODE_ACCENT);
             case COLOR_CUSTOM -> putString(KEY_COLOR_MODE, MODE_CUSTOM);
+            case COLOR_HUE -> putString(KEY_COLOR_MODE, MODE_HUE);
             default -> { }
         }
     }
@@ -392,12 +470,15 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
             mColorHint.setVisibility(View.GONE);
         }
         mSwatches.removeAllViews();
+        for (LinearLayout row : mHueRows) {
+            row.removeAllViews();
+        }
         if (choice == COLOR_CUSTOM) {
             String[] names = getResources().getStringArray(R.array.pulse_swatch_names);
             int current = getInt(KEY_CUSTOM_COLOR, Color.WHITE) | 0xFF000000;
             for (int i = 0; i < SWATCHES.length; i++) {
                 final int color = SWATCHES[i];
-                addSwatch(new int[] {color, color}, names[i], color == current, () -> {
+                addSwatch(mSwatches, new int[] {color, color}, names[i], color == current, () -> {
                     putInt(KEY_CUSTOM_COLOR, color);
                     updateColorViews();
                     lookChanged();
@@ -409,21 +490,36 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
             int end = getInt(KEY_GRADIENT_END, GRADIENTS[0][1]) | 0xFF000000;
             for (int i = 0; i < GRADIENTS.length; i++) {
                 final int[] pair = GRADIENTS[i];
-                addSwatch(pair, names[i], pair[0] == start && pair[1] == end, () -> {
+                addSwatch(mSwatches, pair, names[i], pair[0] == start && pair[1] == end, () -> {
                     putInt(KEY_GRADIENT_START, pair[0]);
                     putInt(KEY_GRADIENT_END, pair[1]);
                     updateColorViews();
                     lookChanged();
                 });
             }
+        } else if (choice == COLOR_HUE) {
+            String[] names = getResources().getStringArray(R.array.clock_faces_hue_names);
+            int current = getInt(KEY_HUE, DEFAULT_HUE);
+            for (int i = 0; i < HUES.length; i++) {
+                final int hue = HUES[i];
+                int color = ColorUtils.HSLToColor(new float[] {hue, 1f, 0.75f});
+                addSwatch(mHueRows[i * mHueRows.length / HUES.length], new int[] {color, color},
+                        names[i], hue == current, () -> {
+                            putInt(KEY_HUE, hue);
+                            updateColorViews();
+                            lookChanged();
+                        });
+            }
         }
         mSwatches.setVisibility(mSwatches.getChildCount() > 0 ? View.VISIBLE : View.GONE);
+        mHue.setVisibility(choice == COLOR_HUE ? View.VISIBLE : View.GONE);
     }
 
-    private void addSwatch(int[] colors, String name, boolean selected, Runnable onClick) {
+    private void addSwatch(LinearLayout row, int[] colors, String name, boolean selected,
+            Runnable onClick) {
         int size = dp(40);
-        FrameLayout cell = new FrameLayout(mSwatches.getContext());
-        ImageView dot = new ImageView(mSwatches.getContext());
+        FrameLayout cell = new FrameLayout(row.getContext());
+        ImageView dot = new ImageView(row.getContext());
         GradientDrawable fill = new GradientDrawable(GradientDrawable.Orientation.TL_BR, colors);
         fill.setShape(GradientDrawable.OVAL);
         dot.setBackground(fill);
@@ -438,7 +534,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         dot.setContentDescription(name);
         dot.setOnClickListener(v -> onClick.run());
         cell.addView(dot, new FrameLayout.LayoutParams(size, size, Gravity.CENTER));
-        mSwatches.addView(cell, new LinearLayout.LayoutParams(0, dp(48), 1f));
+        row.addView(cell, new LinearLayout.LayoutParams(0, dp(48), 1f));
     }
 
     // Size, position and motion
@@ -452,6 +548,11 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
             mStartLabel.setText(getString(value > 0 ? R.string.clock_faces_horizontal_right
                     : R.string.clock_faces_horizontal_left, Math.abs(value)));
         }
+    }
+
+    private void updateWeightLabel(int value) {
+        mWeightLabel.setText(value == 0 ? getString(R.string.clock_faces_weight_face)
+                : getString(R.string.clock_faces_weight_value, value));
     }
 
     private void resetTo(TextView label, Slider slider, String key, int def) {
@@ -513,6 +614,85 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
                 info.setChecked(toggle.isChecked());
             }
         });
+    }
+
+    private void bindValueRow(View row, int title, Runnable onClick) {
+        ((TextView) row.findViewById(R.id.clock_row_title)).setText(title);
+        row.setOnClickListener(v -> onClick.run());
+    }
+
+    private int readInfoMode() {
+        int mode = getInt(KEY_INFO, INFO_OFF);
+        return mode >= INFO_OFF && mode <= INFO_COUNTDOWN ? mode : INFO_OFF;
+    }
+
+    private void updateInfoViews() {
+        int mode = readInfoMode();
+        mInfoTextRow.setVisibility(mode == INFO_OWN ? View.VISIBLE : View.GONE);
+        mInfoLabelRow.setVisibility(mode == INFO_COUNTDOWN ? View.VISIBLE : View.GONE);
+        mInfoDateRow.setVisibility(mode == INFO_COUNTDOWN ? View.VISIBLE : View.GONE);
+        setSummary(mInfoTextRow, readString(KEY_INFO_TEXT), R.string.clock_faces_info_text_empty);
+        setSummary(mInfoLabelRow, readString(KEY_INFO_LABEL),
+                R.string.clock_faces_info_label_empty);
+        LocalDate date = readDate();
+        setSummary(mInfoDateRow, date != null
+                ? date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)) : null,
+                R.string.clock_faces_info_date_empty);
+    }
+
+    private void setSummary(View row, String value, int empty) {
+        ((TextView) row.findViewById(R.id.clock_row_summary)).setText(
+                value == null || value.trim().isEmpty() ? getString(empty) : value.trim());
+    }
+
+    private void editInfo(String key, int title) {
+        EditText field = new EditText(this);
+        field.setSingleLine(true);
+        field.setFilters(new InputFilter[] {new InputFilter.LengthFilter(INFO_MAX_LENGTH)});
+        String value = readString(key);
+        if (value != null) {
+            field.setText(value);
+            field.setSelection(field.length());
+        }
+        FrameLayout box = new FrameLayout(this);
+        box.setPadding(dp(24), dp(8), dp(24), 0);
+        box.addView(field);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(title)
+                .setView(box)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    if (putString(key, field.getText().toString().trim())) {
+                        updateInfoViews();
+                        lookChanged();
+                    }
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .create();
+        dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        dialog.show();
+    }
+
+    private void pickDate() {
+        LocalDate date = readDate();
+        LocalDate shown = date != null ? date : LocalDate.now();
+        new DatePickerDialog(this, (picker, year, month, day) -> {
+            if (putString(KEY_INFO_DATE, LocalDate.of(year, month + 1, day).toString())) {
+                updateInfoViews();
+                lookChanged();
+            }
+        }, shown.getYear(), shown.getMonthValue() - 1, shown.getDayOfMonth()).show();
+    }
+
+    private LocalDate readDate() {
+        String value = readString(KEY_INFO_DATE);
+        if (value == null) {
+            return null;
+        }
+        try {
+            return LocalDate.parse(value.trim());
+        } catch (DateTimeParseException e) {
+            return null;
+        }
     }
 
     // Previews

@@ -161,6 +161,13 @@
                     android:text="@string/clock_faces_color_custom" />
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/clock_color_hue"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clock_faces_color_hue" />
+
+                <com.google.android.material.chip.Chip
                     android:id="@+id/clock_color_album"
                     style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
@@ -190,6 +197,62 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:orientation="horizontal" />
+
+            <LinearLayout
+                android:id="@+id/clock_hue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/clock_hue_swatches"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal" />
+
+                <LinearLayout
+                    android:id="@+id/clock_hue_swatches_more"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:id="@+id/clock_brightness_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/clock_brightness"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/clock_faces_brightness"
+                    android:stepSize="1"
+                    android:valueFrom="0"
+                    android:valueTo="100" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/RemixerHeaderSectionTitle"
+                android:text="@string/clock_faces_text" />
+
+            <TextView
+                android:id="@+id/clock_weight_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/clock_weight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/clock_faces_weight"
+                android:stepSize="100"
+                android:valueFrom="0"
+                android:valueTo="900" />
 
             <TextView
                 style="@style/RemixerHeaderSectionTitle"
@@ -257,6 +320,54 @@
                 android:stepSize="5"
                 android:valueFrom="10"
                 android:valueTo="100" />
+
+            <TextView
+                style="@style/RemixerHeaderSectionTitle"
+                android:text="@string/clock_faces_info" />
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/clock_info_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/clock_info_off"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clock_faces_info_off" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/clock_info_own"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clock_faces_info_own" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/clock_info_countdown"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clock_faces_info_countdown" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <include
+                android:id="@+id/clock_info_text_row"
+                layout="@layout/remixer_clock_value_row"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/clock_info_label_row"
+                layout="@layout/remixer_clock_value_row"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/clock_info_date_row"
+                layout="@layout/remixer_clock_value_row"
+                android:visibility="gone" />
 
             <TextView
                 style="@style/RemixerHeaderSectionTitle"

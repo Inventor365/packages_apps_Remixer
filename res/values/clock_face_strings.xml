@@ -15,8 +15,16 @@
     <string name="clock_faces_color_custom">Custom</string>
     <string name="clock_faces_color_album">Album art</string>
     <string name="clock_faces_color_gradient">Gradient</string>
+    <string name="clock_faces_color_hue">Hue</string>
     <string name="clock_faces_own_colors">This face keeps its own colors.</string>
     <string name="clock_faces_album_hint">Takes its color from the album art while music plays.</string>
+    <string name="clock_faces_brightness">Brightness</string>
+    <string name="clock_faces_brightness_value">Brightness · <xliff:g id="percent" example="50">%1$d</xliff:g>%%</string>
+
+    <string name="clock_faces_text">Text</string>
+    <string name="clock_faces_weight">Weight</string>
+    <string name="clock_faces_weight_value">Weight · <xliff:g id="weight" example="500">%1$d</xliff:g></string>
+    <string name="clock_faces_weight_face">Weight · The face\'s own</string>
 
     <string name="clock_faces_size_position">Size and position</string>
     <string name="clock_faces_size">Size</string>
@@ -30,6 +38,17 @@
     <string name="clock_faces_horizontal_fixed">This face stays centered.</string>
     <string name="clock_faces_opacity">Opacity</string>
     <string name="clock_faces_opacity_value">Opacity · <xliff:g id="percent" example="90">%1$d</xliff:g>%%</string>
+
+    <string name="clock_faces_info">Info line</string>
+    <string name="clock_faces_info_off">Off</string>
+    <string name="clock_faces_info_own">Your text</string>
+    <string name="clock_faces_info_countdown">Countdown</string>
+    <string name="clock_faces_info_text">Text</string>
+    <string name="clock_faces_info_text_empty">Tap to write a line under the clock</string>
+    <string name="clock_faces_info_label">Label</string>
+    <string name="clock_faces_info_label_empty">None</string>
+    <string name="clock_faces_info_date">Date</string>
+    <string name="clock_faces_info_date_empty">Pick the day to count to</string>
 
     <string name="clock_faces_motion">Motion</string>
     <string name="clock_faces_wobble">Wobble while charging</string>
@@ -49,6 +68,21 @@
         <item>Ocean</item>
         <item>Mint</item>
         <item>Silver</item>
+    </string-array>
+
+    <string-array name="clock_faces_hue_names" translatable="false">
+        <item>Red</item>
+        <item>Rose</item>
+        <item>Magenta</item>
+        <item>Violet</item>
+        <item>Blue</item>
+        <item>Azure</item>
+        <item>Cyan</item>
+        <item>Spring green</item>
+        <item>Green</item>
+        <item>Chartreuse</item>
+        <item>Yellow</item>
+        <item>Orange</item>
     </string-array>
 
     <!-- Indexed by Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE; SystemUI's ClockStyle has the layouts. -->
