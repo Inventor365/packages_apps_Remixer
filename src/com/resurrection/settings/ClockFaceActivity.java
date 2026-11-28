@@ -218,6 +218,16 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         return style >= 0 && style < names.length ? names[style] : names[0];
     }
 
+    static int hueColor(Context context) {
+        int hue = Settings.Secure.getIntForUser(context.getContentResolver(), KEY_HUE,
+                DEFAULT_HUE, UserHandle.USER_CURRENT);
+        int brightness = Settings.Secure.getIntForUser(context.getContentResolver(),
+                KEY_HUE_BRIGHTNESS, DEFAULT_BRIGHTNESS, UserHandle.USER_CURRENT);
+        float lightness = Math.max(0, Math.min(100, brightness)) / 100f;
+        return ColorUtils.HSLToColor(new float[] {Math.max(0, Math.min(360, hue)),
+                0.7f + 0.3f * lightness, lightness});
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);

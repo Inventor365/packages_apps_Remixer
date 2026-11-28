@@ -479,6 +479,9 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
                 look.put("clock_color", String.format("#%06X", Settings.Secure.getIntForUser(
                         getContentResolver(), CLOCK_CUSTOM_COLOR, Color.WHITE,
                         UserHandle.USER_CURRENT) & 0xFFFFFF));
+            } else if ("hue".equals(mode)) {
+                look.put("clock_color", String.format("#%06X",
+                        ClockFaceActivity.hueColor(this) & 0xFFFFFF));
             } else {
                 look.put("clock_color", mode != null ? mode : "default");
             }
