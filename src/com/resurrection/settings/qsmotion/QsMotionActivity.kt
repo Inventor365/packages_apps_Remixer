@@ -226,7 +226,7 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
 
     private fun choose(spec: QsMotionSpec) {
         this.spec = spec
-        if (spec.id != QsMotionSpec.MIX) {
+        if (spec.id != QsMotionSpec.MIX && spec.shape in QsMotionShape.MIXABLE) {
             shape = spec.shape
             order = spec.order
             feel = spec.feel
@@ -319,7 +319,7 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
             QsMotionShape.of(parts.getOrNull(0))?.takeIf { it in QsMotionShape.MIXABLE } ?: shape
         order = QsMotionOrder.of(parts.getOrNull(1)) ?: order
         feel = QsMotionFeel.of(parts.getOrNull(2)) ?: feel
-        if (spec.id != QsMotionSpec.MIX && !spec.stock) {
+        if (spec.id != QsMotionSpec.MIX && !spec.stock && spec.shape in QsMotionShape.MIXABLE) {
             shape = spec.shape
             order = spec.order
             feel = spec.feel
@@ -354,6 +354,7 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
                 R.string.qs_motion_deal,
                 R.string.qs_motion_flap,
                 R.string.qs_motion_pulse,
+                R.string.qs_motion_origin,
             )
         private val TAGS =
             intArrayOf(
@@ -366,6 +367,7 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
                 R.string.qs_motion_deal_tag,
                 R.string.qs_motion_flap_tag,
                 R.string.qs_motion_pulse_tag,
+                R.string.qs_motion_origin_tag,
             )
         private val PAGES =
             intArrayOf(

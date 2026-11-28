@@ -26,6 +26,7 @@
     <string name="qs_motion_deal">Deal</string>
     <string name="qs_motion_flap">Flap board</string>
     <string name="qs_motion_pulse">Pulse</string>
+    <string name="qs_motion_origin">Origin</string>
     <string name="qs_motion_mix">Your mix</string>
     <string name="qs_motion_mix_summary">Pick a shape, an order and a feel below</string>
 
@@ -38,6 +39,7 @@
     <string name="qs_motion_deal_tag">Dealt from a deck</string>
     <string name="qs_motion_flap_tag">Flips like a board</string>
     <string name="qs_motion_pulse_tag">Lands with a heartbeat</string>
+    <string name="qs_motion_origin_tag">Grows in, swells to a touch</string>
 
     <string name="qs_motion_pages_slide">Slide</string>
     <string name="qs_motion_pages_depth">Depth</string>
