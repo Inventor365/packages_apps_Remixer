@@ -15,4 +15,10 @@
         android:title="@string/remixer_headers"
         android:summary="@string/remixer_headers_summary" />
 
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_qs_half_pulldown"
+        android:title="@string/remixer_qs_half_pulldown"
+        android:summary="@string/remixer_qs_half_pulldown_summary"
+        android:defaultValue="false" />
+
 </PreferenceScreen>

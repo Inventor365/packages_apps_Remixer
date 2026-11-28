@@ -109,6 +109,12 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 "statusbar_clock_chip_gradient_end_color",
                 "statusbar_clock_chip_gradient_angle",
                 "statusbar_clock_chip_gradient_mask_text");
+
+        final Preference halfPulldown = findPreference("rr_qs_half_pulldown");
+        if (halfPulldown != null && context.getResources().getConfiguration()
+                .getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
+            halfPulldown.setSummary(R.string.remixer_qs_half_pulldown_summary_rtl);
+        }
     }
 
     /** Shows the dependent entries only while the list's value passes the test. */

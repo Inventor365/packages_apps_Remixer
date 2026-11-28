@@ -249,6 +249,9 @@
     </string-array>
     <string name="remixer_headers">Header image</string>
     <string name="remixer_headers_summary">Select a background image for quick settings</string>
+    <string name="remixer_qs_half_pulldown">Split pull-down</string>
+    <string name="remixer_qs_half_pulldown_summary">Right half opens quick settings, left half notifications</string>
+    <string name="remixer_qs_half_pulldown_summary_rtl">Left half opens quick settings, right half notifications</string>
     <string name="header_switch">Use header image</string>
     <string name="header_switch_summary">Show a picture behind quick settings</string>
     <string name="header_preview_none">No image selected</string>
