@@ -11,15 +11,19 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.om.OverlayInfo;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemProperties;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Base64;
+import android.util.LruCache;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -58,6 +62,8 @@ import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Remix Looks: accent, QS style, clock face, font, status bar clock, edge lighting, wallpaper and
@@ -105,6 +111,8 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             {"edge", "edge_style", "edge_moments"}, {"wallpaper"}, {"boot"},
             {"haptic_patterns", "haptic_assign"}, {"aod_face", "aod_mode", "aod_from", "aod_to"},
             {"shortcut_swipe"}};
+    private static final String AUTHORITY = "com.android.systemui.clockfaces";
+    private static final int FACE_WIDTH = 720;
 
     private Context mThemed;
     private LinearLayout mList;
@@ -113,6 +121,14 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
     private ActivityResultLauncher<Intent> mScanner;
     private ActivityResultLauncher<Intent> mEditor;
     private JSONObject mSaving;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final ExecutorService mExecutor = Executors.newSingleThreadExecutor();
+    private final LruCache<String, Bitmap> mFaces = new LruCache<>(16 * 1024 * 1024) {
+        @Override
+        protected int sizeOf(String key, Bitmap value) {
+            return value.getByteCount();
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -155,6 +171,13 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
                 && Intent.ACTION_VIEW.equals(intent.getAction()) && intent.getData() != null) {
             importFrom(intent.getDataString(), R.string.looks_from_qr);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        mHandler.removeCallbacksAndMessages(null);
+        mExecutor.shutdownNow();
+        super.onDestroy();
     }
 
     private void build() {
@@ -230,6 +253,7 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             if (clockLook == 1) time.setShadowLayer(dp(6), 0, 0, accent);
             if (clockLook == 4) time.setTypeface(Typeface.MONOSPACE);
             preview.addView(time, new FrameLayout.LayoutParams(-2, -2, Gravity.CENTER));
+            if (mine) showFace(look, preview, time);
             box.addView(preview, new LinearLayout.LayoutParams(-1, dp(84)));
             TextView name = new TextView(mThemed);
             name.setText(look.optString("name"));
@@ -253,6 +277,86 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             grid.addView(card, lp);
         }
         mList.addView(grid);
+    }
+
+    private void showFace(JSONObject look, FrameLayout preview, TextView time) {
+        int style = look.has("clock_face") ? Looks.faceIndex(this, look.optString("clock_face"))
+                : -1;
+        if (style <= 0) return;
+        Bundle extras = new Bundle();
+        extras.putInt("style", style);
+        extras.putInt("width", Math.min(FACE_WIDTH,
+                getResources().getDisplayMetrics().widthPixels));
+        extras.putFloat("height_fraction", 1f);
+        String color = look.optString("clock_color");
+        if (color.startsWith("#")) {
+            extras.putString(CLOCK_COLOR_MODE, "custom");
+            extras.putString(CLOCK_CUSTOM_COLOR, String.valueOf(Looks.color(color, Color.WHITE)));
+        } else if (!color.isEmpty()) {
+            extras.putString(CLOCK_COLOR_MODE, color);
+        }
+        JSONObject grid = look.optJSONObject("clock_grid");
+        if (grid != null) extras.putString(Looks.CLOCK_GRID, grid.toString());
+        String key = style + "|" + color + "|" + grid;
+        ImageView face = new ImageView(mThemed);
+        face.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        face.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        face.setPadding(dp(10), dp(8), dp(10), dp(8));
+        preview.addView(face, new FrameLayout.LayoutParams(-1, -1));
+        Bitmap cached = mFaces.get(key);
+        if (cached != null) {
+            face.setImageBitmap(cached);
+            time.setVisibility(View.GONE);
+            return;
+        }
+        mExecutor.execute(() -> {
+            Bitmap bitmap = mFaces.get(key);
+            if (bitmap == null) {
+                bitmap = renderFace(extras);
+                if (bitmap != null) mFaces.put(key, bitmap);
+            }
+            Bitmap done = bitmap;
+            mHandler.post(() -> {
+                if (done == null) return;
+                face.setImageBitmap(done);
+                time.setVisibility(View.GONE);
+            });
+        });
+    }
+
+    private Bitmap renderFace(Bundle extras) {
+        try {
+            Bundle result = getContentResolver().call(AUTHORITY, "render", null, extras);
+            byte[] png = result != null ? result.getByteArray("png") : null;
+            Bitmap bitmap = png != null ? BitmapFactory.decodeByteArray(png, 0, png.length) : null;
+            return bitmap != null ? trim(bitmap) : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
+    private static Bitmap trim(Bitmap bitmap) {
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        int[] row = new int[width];
+        int left = width;
+        int right = -1;
+        int top = -1;
+        int bottom = -1;
+        for (int y = 0; y < height; y++) {
+            bitmap.getPixels(row, 0, width, 0, y, width, 1);
+            for (int x = 0; x < width; x++) {
+                if (row[x] >>> 24 == 0) continue;
+                if (top < 0) top = y;
+                bottom = y;
+                left = Math.min(left, x);
+                right = Math.max(right, x);
+            }
+        }
+        Bitmap trimmed = top < 0 ? null
+                : Bitmap.createBitmap(bitmap, left, top, right - left + 1, bottom - top + 1);
+        if (trimmed != bitmap) bitmap.recycle();
+        return trimmed;
     }
 
     private View button(int label, View.OnClickListener onClick) {
