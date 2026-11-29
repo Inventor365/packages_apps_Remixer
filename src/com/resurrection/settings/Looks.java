@@ -15,6 +15,7 @@ import android.provider.Settings;
 import com.android.internal.util.rr.Utils;
 import com.android.settings.R;
 import com.android.systemui.rr.qsmotion.QsMotionSettings;
+import com.resurrection.settings.aod.AodSettings;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -41,6 +42,11 @@ public final class Looks {
     static final String CLOCK_FACE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE;
     static final String CLOCK_COLOR_MODE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_COLOR_MODE;
     static final String CLOCK_CUSTOM_COLOR = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_CUSTOM_COLOR;
+    static final String CLOCK_GRID = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GRID;
+    static final String GIVE_WAY = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GIVE_WAY;
+    static final String GIVE_WAY_SIZE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GIVE_WAY_SIZE;
+    static final String AOD_FACE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_AOD_STYLE;
+    static final String SHORTCUT_SWIPE = "rr_lockscreen_shortcut_swipe";
     static final String EDGE_MODE = "edge_light_color_mode";
     static final String EDGE_COLOR = "edge_light_custom_color";
     static final String EDGE_STYLE = "edge_light_style";
@@ -64,7 +70,9 @@ public final class Looks {
     static final int P_WALLPAPER = 6;
     static final int P_BOOT = 7;
     static final int P_HAPTICS = 8;
-    static final int PARTS = 9;
+    static final int P_AOD = 9;
+    static final int P_SHORTCUTS = 10;
+    static final int PARTS = 11;
 
     private Looks() {}
 
@@ -159,6 +167,10 @@ public final class Looks {
                     }
                 }
             }
+            if (parts[P_FACE] && look.optJSONObject("clock_grid") != null) {
+                Settings.Secure.putStringForUser(context.getContentResolver(), CLOCK_GRID,
+                        look.getJSONObject("clock_grid").toString(), UserHandle.USER_CURRENT);
+            }
             if (parts[P_FACE] && look.has("clock_face")) {
                 int face = faceIndex(context, look.getString("clock_face"));
                 int old = Settings.Secure.getIntForUser(context.getContentResolver(), CLOCK_FACE,
@@ -178,6 +190,12 @@ public final class Looks {
                     Settings.Secure.putIntForUser(context.getContentResolver(), CLOCK_CUSTOM_COLOR,
                             color(value, Color.WHITE), UserHandle.USER_CURRENT);
                 }
+            }
+            if (parts[P_FACE] && look.has("clock_give_way")) {
+                putSecure(context, GIVE_WAY, look.getInt("clock_give_way"));
+            }
+            if (parts[P_FACE] && look.has("clock_give_way_size")) {
+                putSecure(context, GIVE_WAY_SIZE, look.getInt("clock_give_way_size"));
             }
             if (parts[P_FONT] && look.has("font")) {
                 applyFont(context, look.getString("font"));
@@ -218,6 +236,18 @@ public final class Looks {
                         look.optJSONObject("haptic_assign") != null
                                 ? look.getJSONObject("haptic_assign").toString() : "{}",
                         UserHandle.USER_CURRENT);
+            }
+            if (parts[P_AOD] && look.has("aod_face")) {
+                int face = faceIndex(context, look.getString("aod_face"));
+                if (face >= 0) putSecure(context, AOD_FACE, face);
+            }
+            if (parts[P_AOD] && (look.has("aod_mode") || look.has("aod_from")
+                    || look.has("aod_to"))) {
+                AodSettings.restore(context, look.optInt("aod_mode", -1),
+                        look.optInt("aod_from", -1), look.optInt("aod_to", -1));
+            }
+            if (parts[P_SHORTCUTS] && look.has("shortcut_swipe")) {
+                putSystem(context, SHORTCUT_SWIPE, look.getInt("shortcut_swipe"));
             }
             Settings.System.putStringForUser(context.getContentResolver(), CURRENT,
                     look.optString("name"), UserHandle.USER_CURRENT);
@@ -311,6 +341,11 @@ public final class Looks {
         } catch (Exception e) {
             return fallback;
         }
+    }
+
+    private static void putSecure(Context context, String key, int value) {
+        Settings.Secure.putIntForUser(context.getContentResolver(), key, value,
+                UserHandle.USER_CURRENT);
     }
 
     private static void putSystem(Context context, String key, int value) {

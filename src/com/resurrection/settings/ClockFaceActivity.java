@@ -152,7 +152,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private static final int[] HUES = {360, 330, 300, 270, 240, 210, 180, 150, 120, 90, 60, 30};
     private static final int DEFAULT_HUE = 210;
     private static final int DEFAULT_BRIGHTNESS = 50;
-    private static final int DEFAULT_GIVE_WAY_SIZE = 75;
+    static final int DEFAULT_GIVE_WAY_SIZE = 75;
 
     private static final int INFO_OFF = 0;
     private static final int INFO_OWN = 1;
@@ -732,6 +732,21 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
             }
         }
         return null;
+    }
+
+    static String gridName(Context context, int style, JSONObject looks) {
+        GridFace face = gridFace(style);
+        if (face == null) {
+            return null;
+        }
+        JSONObject look = looks.optJSONObject(face.id());
+        if (look == null) {
+            look = new JSONObject();
+        }
+        String size = gridSize(face, look);
+        String[] names = context.getResources().getStringArray(R.array.clock_faces_grid_typefaces);
+        return context.getString(R.string.clock_faces_grid_size, columnsOf(size), rowsOf(size))
+                + " · " + names[Arrays.asList(TYPEFACES).indexOf(gridTypeface(face, look))];
     }
 
     private void updateGridViews() {

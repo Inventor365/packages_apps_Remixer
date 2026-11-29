@@ -31,6 +31,9 @@
     <string name="looks_part_wallpaper">Wallpaper</string>
     <string name="looks_part_boot">Boot animation</string>
     <string name="looks_part_haptics">Haptic Remix patterns</string>
+    <string name="looks_part_shortcuts">Lock screen shortcuts</string>
+    <string name="looks_shortcuts_swipe">Swipe up or touch &amp; hold to use</string>
+    <string name="looks_shortcuts_hold">Touch &amp; hold to use</string>
     <plurals name="looks_haptic_patterns">
         <item quantity="one">%d pattern and its assignments</item>
         <item quantity="other">%d patterns and their assignments</item>

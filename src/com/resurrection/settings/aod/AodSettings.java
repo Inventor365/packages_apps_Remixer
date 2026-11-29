@@ -32,6 +32,7 @@ public class AodSettings extends SettingsPreferenceFragment {
     private static final String KEY_FACE = "remixer_aod_face";
     private static final int DEFAULT_FROM = 7 * 60;
     private static final int DEFAULT_TO = 23 * 60;
+    private static final int DAY = 24 * 60;
 
     private static final int MODE_SETTINGS = 0;
     private static final int MODE_ALL_DAY = 1;
@@ -54,13 +55,32 @@ public class AodSettings extends SettingsPreferenceFragment {
     }
 
     public static String summary(Context context) {
-        int mode = mode(context);
+        return summary(context, mode(context), from(context), to(context));
+    }
+
+    public static String summary(Context context, int mode, int from, int to) {
         if (mode != MODE_SCHEDULED) {
-            return context.getString(MODE_NAMES[mode]);
+            return context.getString(MODE_NAMES[mode >= 0 && mode < MODE_NAMES.length ? mode
+                    : MODE_SETTINGS]);
         }
         return context.getString(R.string.aod_mode_scheduled_window,
-                NightstandSettings.format(context, from(context)),
-                NightstandSettings.format(context, to(context)));
+                NightstandSettings.format(context, from), NightstandSettings.format(context, to));
+    }
+
+    public static void restore(Context context, int mode, int from, int to) {
+        if (from >= 0 && from < DAY) {
+            Settings.System.putIntForUser(context.getContentResolver(), KEY_FROM, from,
+                    UserHandle.USER_CURRENT);
+        }
+        if (to >= 0 && to < DAY) {
+            Settings.System.putIntForUser(context.getContentResolver(), KEY_TO, to,
+                    UserHandle.USER_CURRENT);
+        }
+        AmbientDisplayConfiguration config = new AmbientDisplayConfiguration(context);
+        if (mode >= 0 && mode < MODE_NAMES.length && supported(config, mode)
+                && mode != mode(context)) {
+            apply(context, config, mode);
+        }
     }
 
     static boolean showsNow(Context context) {
@@ -77,7 +97,7 @@ public class AodSettings extends SettingsPreferenceFragment {
                         UserHandle.USER_CURRENT));
     }
 
-    private static int mode(Context context) {
+    public static int mode(Context context) {
         AmbientDisplayConfiguration config = new AmbientDisplayConfiguration(context);
         int user = UserHandle.USER_CURRENT;
         boolean on = config.alwaysOnEnabled(user);
@@ -103,11 +123,11 @@ public class AodSettings extends SettingsPreferenceFragment {
         };
     }
 
-    private static int from(Context context) {
+    public static int from(Context context) {
         return NightstandSettings.minutes(context, KEY_FROM, DEFAULT_FROM);
     }
 
-    private static int to(Context context) {
+    public static int to(Context context) {
         return NightstandSettings.minutes(context, KEY_TO, DEFAULT_TO);
     }
 
@@ -134,7 +154,7 @@ public class AodSettings extends SettingsPreferenceFragment {
         mMode.setOnPreferenceChangeListener((preference, value) -> {
             int mode = Integer.parseInt((String) value);
             if (mode != mode(getContext())) {
-                apply(mode);
+                apply(getContext(), mConfig, mode);
             }
             showTimes(mode == MODE_SCHEDULED);
             return true;
@@ -168,35 +188,36 @@ public class AodSettings extends SettingsPreferenceFragment {
         mTo.setVisible(shown);
     }
 
-    private void apply(int mode) {
+    private static void apply(Context context, AmbientDisplayConfiguration config, int mode) {
         switch (mode) {
-            case MODE_ALL_DAY -> putSecure(Settings.Secure.DOZE_ALWAYS_ON, 1);
-            case MODE_SCHEDULED -> putSecure(Settings.Secure.DOZE_ALWAYS_ON, 0);
+            case MODE_ALL_DAY -> putSecure(context, Settings.Secure.DOZE_ALWAYS_ON, 1);
+            case MODE_SCHEDULED -> putSecure(context, Settings.Secure.DOZE_ALWAYS_ON, 0);
             case MODE_TAP_LIFT -> {
-                putSecure(Settings.Secure.DOZE_ALWAYS_ON, 0);
-                if (mConfig.tapSensorAvailable()) {
-                    putSecure(Settings.Secure.DOZE_TAP_SCREEN_GESTURE, 1);
-                    putSecure(Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 1);
+                putSecure(context, Settings.Secure.DOZE_ALWAYS_ON, 0);
+                if (config.tapSensorAvailable()) {
+                    putSecure(context, Settings.Secure.DOZE_TAP_SCREEN_GESTURE, 1);
+                    putSecure(context, Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 1);
                 }
-                if (mConfig.dozePickupSensorAvailable()) {
-                    putSecure(Settings.Secure.DOZE_PICK_UP_GESTURE, 1);
-                    putSecure(Settings.Secure.DOZE_PICK_UP_GESTURE_AMBIENT, 1);
+                if (config.dozePickupSensorAvailable()) {
+                    putSecure(context, Settings.Secure.DOZE_PICK_UP_GESTURE, 1);
+                    putSecure(context, Settings.Secure.DOZE_PICK_UP_GESTURE_AMBIENT, 1);
                 }
             }
             case MODE_NOTIFICATIONS -> {
-                putSecure(Settings.Secure.DOZE_ALWAYS_ON, 0);
-                putSecure(Settings.Secure.DOZE_ENABLED, 1);
-                putSecure(Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 0);
-                putSecure(Settings.Secure.DOZE_PICK_UP_GESTURE_AMBIENT, 0);
+                putSecure(context, Settings.Secure.DOZE_ALWAYS_ON, 0);
+                putSecure(context, Settings.Secure.DOZE_ENABLED, 1);
+                putSecure(context, Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 0);
+                putSecure(context, Settings.Secure.DOZE_PICK_UP_GESTURE_AMBIENT, 0);
             }
             default -> { }
         }
-        Settings.System.putIntForUser(getContentResolver(), KEY_MODE, mode,
+        Settings.System.putIntForUser(context.getContentResolver(), KEY_MODE, mode,
                 UserHandle.USER_CURRENT);
     }
 
-    private void putSecure(String key, int value) {
-        Settings.Secure.putIntForUser(getContentResolver(), key, value, UserHandle.USER_CURRENT);
+    private static void putSecure(Context context, String key, int value) {
+        Settings.Secure.putIntForUser(context.getContentResolver(), key, value,
+                UserHandle.USER_CURRENT);
     }
 
     @Override

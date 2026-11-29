@@ -43,8 +43,10 @@ import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 import com.android.settingslib.qrcode.QrCodeGenerator;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.resurrection.settings.aod.AodSettings;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
@@ -89,15 +91,20 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
     private static final int P_WALLPAPER = 6;
     private static final int P_BOOT = 7;
     private static final int P_HAPTICS = 8;
+    private static final int P_AOD = 9;
+    private static final int P_SHORTCUTS = 10;
     private static final int[] PART_LABELS = {R.string.looks_part_accent, R.string.looks_part_qs,
             R.string.looks_part_clock_face, R.string.looks_part_font,
             R.string.looks_part_clock_look, R.string.looks_part_edge,
-            R.string.looks_part_wallpaper, R.string.looks_part_boot, R.string.looks_part_haptics};
+            R.string.looks_part_wallpaper, R.string.looks_part_boot, R.string.looks_part_haptics,
+            R.string.aod_title, R.string.looks_part_shortcuts};
     /** The look keys each part covers. */
     private static final String[][] PART_KEYS = {{"accent", "saturation"}, {"qs_style"},
-            {"clock_face", "clock_color"}, {"font"}, {"clock_look", "clock_chip"},
+            {"clock_face", "clock_color", "clock_grid", "clock_give_way", "clock_give_way_size"},
+            {"font"}, {"clock_look", "clock_chip"},
             {"edge", "edge_style", "edge_moments"}, {"wallpaper"}, {"boot"},
-            {"haptic_patterns", "haptic_assign"}};
+            {"haptic_patterns", "haptic_assign"}, {"aod_face", "aod_mode", "aod_from", "aod_to"},
+            {"shortcut_swipe"}};
 
     private Context mThemed;
     private LinearLayout mList;
@@ -260,7 +267,8 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
         return button;
     }
 
-    private static boolean has(JSONObject look, int part) {
+    private boolean has(JSONObject look, int part) {
+        if (part == P_AOD && !AodSettings.isAvailable(this)) return false;
         for (String key : PART_KEYS[part]) {
             if (look.has(key)) return true;
         }
@@ -319,10 +327,18 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
                 }
                 break;
             }
-            case P_FACE:
+            case P_FACE: {
                 if (look.has("clock_face")) text.append(look.optString("clock_face"));
+                JSONObject grid = look.optJSONObject("clock_grid");
+                String gridName = grid != null ? ClockFaceActivity.gridName(this,
+                        Looks.faceIndex(this, look.optString("clock_face")), grid) : null;
+                if (gridName != null) join(text, gridName);
                 if (look.has("clock_color")) join(text, colorName(look.optString("clock_color")));
+                if (look.optInt("clock_give_way") != 0) {
+                    join(text, getString(R.string.clock_faces_give_way));
+                }
                 break;
+            }
             case P_FONT:
                 text.append(new FontController(this).label(Looks.fontPackage(this, look.optString("font"))));
                 break;
@@ -355,6 +371,22 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
                         count, count));
                 break;
             }
+            case P_AOD:
+                if (look.has("aod_mode")) {
+                    text.append(AodSettings.summary(this, look.optInt("aod_mode"),
+                            look.optInt("aod_from", AodSettings.from(this)),
+                            look.optInt("aod_to", AodSettings.to(this))));
+                }
+                if (look.has("aod_face")) {
+                    String face = look.optString("aod_face");
+                    join(text, Looks.faceIndex(this, face) == 0
+                            ? getString(R.string.clock_faces_aod_same) : face);
+                }
+                break;
+            case P_SHORTCUTS:
+                text.append(getString(look.optInt("shortcut_swipe") != 0
+                        ? R.string.looks_shortcuts_swipe : R.string.looks_shortcuts_hold));
+                break;
         }
         return text.toString();
     }
@@ -441,10 +473,42 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     String label = name.getText().toString().trim();
                     List<JSONObject> looks = mine();
-                    looks.add(current(label.isEmpty() ? getString(R.string.looks_mine) : label));
+                    looks.add(snapshot(label.isEmpty() ? getString(R.string.looks_mine) : label));
                     store(looks);
                 })
                 .show();
+    }
+
+    private JSONObject snapshot(String name) {
+        JSONObject look = current(name);
+        try {
+            JSONObject grid;
+            try {
+                String value = Settings.Secure.getStringForUser(getContentResolver(),
+                        Looks.CLOCK_GRID, UserHandle.USER_CURRENT);
+                grid = new JSONObject(value != null ? value : "{}");
+            } catch (JSONException e) {
+                grid = new JSONObject();
+            }
+            look.put("clock_grid", grid);
+            look.put("clock_give_way", Settings.Secure.getIntForUser(getContentResolver(),
+                    Looks.GIVE_WAY, 0, UserHandle.USER_CURRENT));
+            look.put("clock_give_way_size", Settings.Secure.getIntForUser(getContentResolver(),
+                    Looks.GIVE_WAY_SIZE, ClockFaceActivity.DEFAULT_GIVE_WAY_SIZE,
+                    UserHandle.USER_CURRENT));
+            if (AodSettings.isAvailable(this)) {
+                look.put("aod_face", Looks.faceName(this, Settings.Secure.getIntForUser(
+                        getContentResolver(), Looks.AOD_FACE, 0, UserHandle.USER_CURRENT)));
+                look.put("aod_mode", AodSettings.mode(this));
+                look.put("aod_from", AodSettings.from(this));
+                look.put("aod_to", AodSettings.to(this));
+            }
+            look.put("shortcut_swipe", Settings.System.getIntForUser(getContentResolver(),
+                    Looks.SHORTCUT_SWIPE, 0, UserHandle.USER_CURRENT));
+            return look;
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private JSONObject current(String name) {
@@ -750,7 +814,7 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             Toast.makeText(this, R.string.looks_invalid, Toast.LENGTH_SHORT).show();
             return;
         }
-        JSONObject now = current("");
+        JSONObject now = snapshot("");
         List<String> changes = new ArrayList<>();
         boolean[] parts = new boolean[PART_LABELS.length];
         for (int part = 0; part < PART_LABELS.length; part++) {

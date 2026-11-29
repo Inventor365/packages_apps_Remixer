@@ -71,6 +71,8 @@ public class LookEditorActivity extends CollapsingToolbarBaseActivity {
     private static final String[] KEYS = {"accent", "saturation", "qs_style", "clock_face",
             "clock_color", "font", "clock_look", "clock_chip", "edge", "edge_style", "wallpaper",
             "boot"};
+    private static final String[] FACE_EXTRAS = {"clock_grid", "clock_give_way",
+            "clock_give_way_size"};
     private static final int[] TITLES = {R.string.looks_part_accent,
             R.string.looks_part_saturation, R.string.looks_part_qs, R.string.looks_part_clock_face,
             R.string.looks_part_clock_color, R.string.looks_part_font,
@@ -267,6 +269,9 @@ public class LookEditorActivity extends CollapsingToolbarBaseActivity {
         include.setOnCheckedChangeListener((b, checked) -> {
             if (checked == mLook.has(KEYS[row])) return;
             put(KEYS[row], checked ? current(row) : null);
+            if (row == ROW_FACE && !checked) {
+                for (String key : FACE_EXTRAS) mLook.remove(key);
+            }
             refresh(row);
         });
         box.addView(include);
