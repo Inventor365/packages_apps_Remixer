@@ -467,6 +467,43 @@
             <include
                 android:id="@+id/clock_aod_row"
                 layout="@layout/remixer_clock_switch_row" />
+
+            <include
+                android:id="@+id/clock_give_way_row"
+                layout="@layout/remixer_clock_switch_row" />
+
+            <LinearLayout
+                android:id="@+id/clock_give_way_size_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/clock_give_way_size_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/clock_give_way_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/clock_faces_give_way_size"
+                    android:stepSize="5"
+                    android:valueFrom="50"
+                    android:valueTo="100" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/clock_give_way_grid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/clock_faces_give_way_grid"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView

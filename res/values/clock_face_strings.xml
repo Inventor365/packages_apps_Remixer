@@ -76,6 +76,11 @@
     <string name="clock_faces_wobble_summary">Bounces once when you plug in</string>
     <string name="clock_faces_aod_anim">Always-on display transition</string>
     <string name="clock_faces_aod_anim_summary">Shrinks and fades the clock into the always-on display</string>
+    <string name="clock_faces_give_way">Make room for notifications</string>
+    <string name="clock_faces_give_way_summary">Shrinks while notifications or the media player show, and glides into the always-on display</string>
+    <string name="clock_faces_give_way_size">Size with notifications</string>
+    <string name="clock_faces_give_way_size_value">Size with notifications · <xliff:g id="percent" example="75">%1$d</xliff:g>%%</string>
+    <string name="clock_faces_give_way_grid">Grid clocks step down to their next shorter size, when they have one.</string>
 
     <string name="clock_faces_aod_title">Always-on face</string>
     <string name="clock_faces_aod_same">Same as lock screen</string>

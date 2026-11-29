@@ -87,6 +87,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private static final String EXTRA_WIDTH = "width";
     private static final String EXTRA_HEIGHT_FRACTION = "height_fraction";
     private static final String EXTRA_DOZING = "dozing";
+    private static final String EXTRA_GIVE_WAY = "give_way";
     private static final String EXTRA_PNG = "png";
     private static final String EXTRA_AOD = "aod";
     private static final String STATE_SELECTED = "selected";
@@ -108,6 +109,9 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private static final String KEY_START = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_MARGIN_START;
     private static final String KEY_SIZE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_SIZE;
     private static final String KEY_GRID = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GRID;
+    private static final String KEY_GIVE_WAY = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GIVE_WAY;
+    private static final String KEY_GIVE_WAY_SIZE =
+            Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_GIVE_WAY_SIZE;
     private static final String KEY_AOD_ANIM = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_AOD_ANIM;
     private static final String KEY_ALBUM_ART =
             Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_ALBUM_ART_COLOR;
@@ -148,6 +152,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private static final int[] HUES = {360, 330, 300, 270, 240, 210, 180, 150, 120, 90, 60, 30};
     private static final int DEFAULT_HUE = 210;
     private static final int DEFAULT_BRIGHTNESS = 50;
+    private static final int DEFAULT_GIVE_WAY_SIZE = 75;
 
     private static final int INFO_OFF = 0;
     private static final int INFO_OWN = 1;
@@ -220,6 +225,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private final Set<Integer> mWantedThumbs = new HashSet<>();
     private final Set<Integer> mLoadingThumbs = new HashSet<>();
     private final Runnable mLookChanged = this::onLookChanged;
+    private final Runnable mPreviewGiveWay = this::previewGiveWay;
 
     private String[] mNames;
     private boolean mAod;
@@ -233,6 +239,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private int mThumbGeneration;
     private boolean mGuard;
     private boolean mTracking;
+    private boolean mGiveWayTouched;
     private volatile boolean mPreviewFailed;
     private int mScreenWidth;
     private int mScreenHeight;
@@ -270,6 +277,10 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private TextView mOpacityLabel;
     private Slider mSizeSlider;
     private Slider mStartSlider;
+    private View mGiveWaySizeRow;
+    private TextView mGiveWaySizeLabel;
+    private Slider mGiveWaySize;
+    private View mGiveWayGrid;
     private View mGridTypeface;
     private ChipGroup mGridTypefaces;
     private View mGridSize;
@@ -366,6 +377,10 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         mOpacityLabel = findViewById(R.id.clock_opacity_label);
         mSizeSlider = findViewById(R.id.clock_size);
         mStartSlider = findViewById(R.id.clock_start);
+        mGiveWaySizeRow = findViewById(R.id.clock_give_way_size_row);
+        mGiveWaySizeLabel = findViewById(R.id.clock_give_way_size_label);
+        mGiveWaySize = findViewById(R.id.clock_give_way_size);
+        mGiveWayGrid = findViewById(R.id.clock_give_way_grid);
         mGridTypeface = findViewById(R.id.clock_grid_typeface);
         mGridTypefaces = findViewById(R.id.clock_grid_typefaces);
         mGridSize = findViewById(R.id.clock_grid_size);
@@ -475,9 +490,27 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         updateInfoViews();
 
         bindSwitchRow(findViewById(R.id.clock_wobble_row), R.string.clock_faces_wobble,
-                R.string.clock_faces_wobble_summary, KEY_WOBBLE);
+                R.string.clock_faces_wobble_summary, KEY_WOBBLE, 1, null);
         bindSwitchRow(findViewById(R.id.clock_aod_row), R.string.clock_faces_aod_anim,
-                R.string.clock_faces_aod_anim_summary, KEY_AOD_ANIM);
+                R.string.clock_faces_aod_anim_summary, KEY_AOD_ANIM, 1, null);
+        bindSwitchRow(findViewById(R.id.clock_give_way_row), R.string.clock_faces_give_way,
+                R.string.clock_faces_give_way_summary, KEY_GIVE_WAY, 0, this::updateGiveWayViews);
+        bindSlider(mGiveWaySize, KEY_GIVE_WAY_SIZE,
+                getInt(KEY_GIVE_WAY_SIZE, DEFAULT_GIVE_WAY_SIZE), this::onGiveWaySize);
+        resetTo(mGiveWaySizeLabel, mGiveWaySize, KEY_GIVE_WAY_SIZE, DEFAULT_GIVE_WAY_SIZE);
+        mGiveWaySize.addOnSliderTouchListener(new Slider.OnSliderTouchListener() {
+            @Override
+            public void onStartTrackingTouch(@NonNull Slider s) {
+                mGiveWayTouched = true;
+                previewGiveWay();
+            }
+
+            @Override
+            public void onStopTrackingTouch(@NonNull Slider s) {
+                mGiveWayTouched = false;
+                mHandler.removeCallbacks(mPreviewGiveWay);
+            }
+        });
 
         if (mAod) {
             mLook.setVisibility(View.GONE);
@@ -532,6 +565,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         updateColorViews();
         updateStartLabel(Math.round(mStartSlider.getValue()));
         updateGridViews();
+        updateGiveWayViews();
         renderStage();
     }
 
@@ -873,14 +907,32 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         });
     }
 
-    private void bindSwitchRow(View row, int title, int summary, String key) {
+    private void onGiveWaySize(int value) {
+        mGiveWaySizeLabel.setText(getString(R.string.clock_faces_give_way_size_value, value));
+        if (mGiveWayTouched) {
+            mHandler.removeCallbacks(mPreviewGiveWay);
+            mHandler.postDelayed(mPreviewGiveWay, 100);
+        }
+    }
+
+    private void updateGiveWayViews() {
+        boolean on = getInt(KEY_GIVE_WAY, 0) != 0;
+        boolean grid = gridFace(mSelected) != null;
+        mGiveWaySizeRow.setVisibility(on && !grid ? View.VISIBLE : View.GONE);
+        mGiveWayGrid.setVisibility(on && grid ? View.VISIBLE : View.GONE);
+    }
+
+    private void bindSwitchRow(View row, int title, int summary, String key, int def,
+            Runnable onChange) {
         ((TextView) row.findViewById(R.id.clock_row_title)).setText(title);
         ((TextView) row.findViewById(R.id.clock_row_summary)).setText(summary);
         MaterialSwitch toggle = row.findViewById(R.id.clock_row_switch);
-        toggle.setChecked(getInt(key, 1) != 0);
+        toggle.setChecked(getInt(key, def) != 0);
         toggle.setOnCheckedChangeListener((button, checked) -> {
             if (!putInt(key, checked ? 1 : 0)) {
                 button.setChecked(!checked);
+            } else if (onChange != null) {
+                onChange.run();
             }
         });
         row.setOnClickListener(v -> toggle.toggle());
@@ -1071,7 +1123,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         mStageProgress.setVisibility(View.VISIBLE);
         final int width = Math.max(mStage.getWidth(), dp(320));
         mExecutor.execute(() -> {
-            Bitmap face = render(style, width);
+            Bitmap face = render(style, width, 0);
             mHandler.post(() -> {
                 if (generation != mStageGeneration) {
                     return;
@@ -1088,6 +1140,25 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         });
     }
 
+    private void previewGiveWay() {
+        final int generation = ++mStageGeneration;
+        final int style = stageStyle();
+        if (style == 0) {
+            return;
+        }
+        final int width = Math.max(mStage.getWidth(), dp(320));
+        final int size = Math.round(mGiveWaySize.getValue());
+        mExecutor.execute(() -> {
+            Bitmap face = render(style, width, size);
+            mHandler.post(() -> {
+                if (generation == mStageGeneration && face != null) {
+                    mStageProgress.setVisibility(View.GONE);
+                    mStageFace.setImageBitmap(face);
+                }
+            });
+        });
+    }
+
     private void loadThumb(int style, int width) {
         if (mPreviewFailed || mLoadingThumbs.contains(style)) {
             return;
@@ -1099,7 +1170,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
                 mHandler.post(() -> mLoadingThumbs.remove(style));
                 return;
             }
-            Bitmap face = render(style, width);
+            Bitmap face = render(style, width, 0);
             mHandler.post(() -> {
                 if (generation != mThumbGeneration) {
                     return;
@@ -1146,12 +1217,17 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     }
 
     /** Asks SystemUI to draw a face; runs on the executor. */
-    private Bitmap render(int style, int width) {
+    private Bitmap render(int style, int width, int giveWaySize) {
         Bundle extras = new Bundle();
         extras.putInt(EXTRA_STYLE, style);
         extras.putInt(EXTRA_WIDTH, width);
         extras.putFloat(EXTRA_HEIGHT_FRACTION, gridFace(style) != null ? mGridRegion : REGION);
         extras.putBoolean(EXTRA_DOZING, mAod);
+        if (giveWaySize > 0) {
+            extras.putBoolean(EXTRA_GIVE_WAY, true);
+            extras.putString(KEY_GIVE_WAY, "1");
+            extras.putString(KEY_GIVE_WAY_SIZE, String.valueOf(giveWaySize));
+        }
         try {
             Bundle result = getContentResolver().call(AUTHORITY, METHOD_RENDER, null, extras);
             byte[] png = result != null ? result.getByteArray(EXTRA_PNG) : null;
