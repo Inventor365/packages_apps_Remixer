@@ -19,6 +19,7 @@
     <string name="looks_apply">Apply</string>
     <string name="looks_share">Share</string>
     <string name="looks_delete">Delete</string>
+    <string name="looks_rename">Rename</string>
     <string name="looks_applied"><xliff:g id="name" example="Neon night">%1$s</xliff:g> applied</string>
     <string name="looks_failed">Couldn\'t apply all of it</string>
     <string name="looks_invalid">That isn\'t an RR look</string>

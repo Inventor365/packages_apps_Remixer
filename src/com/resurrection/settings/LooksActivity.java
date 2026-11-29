@@ -265,7 +265,7 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             card.setOnClickListener(v -> open(look, mine));
             if (mine) {
                 card.setOnLongClickListener(v -> {
-                    confirmDelete(look);
+                    manage(look);
                     return true;
                 });
             }
@@ -577,7 +577,8 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     String label = name.getText().toString().trim();
                     List<JSONObject> looks = mine();
-                    looks.add(snapshot(label.isEmpty() ? getString(R.string.looks_mine) : label));
+                    looks.add(snapshot(uniqueName(label.isEmpty() ? getString(R.string.looks_mine)
+                            : label, -1)));
                     store(looks);
                 })
                 .show();
@@ -613,6 +614,64 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    private String uniqueName(String name, int skip) {
+        List<String> taken = new ArrayList<>();
+        List<JSONObject> looks = mine();
+        for (int i = 0; i < looks.size(); i++) {
+            if (i != skip) taken.add(looks.get(i).optString("name"));
+        }
+        for (JSONObject look : builtIn()) taken.add(look.optString("name"));
+        String unique = name;
+        for (int n = 2; taken.contains(unique); n++) unique = name + " " + n;
+        return unique;
+    }
+
+    private void manage(JSONObject look) {
+        new MaterialAlertDialogBuilder(mThemed)
+                .setTitle(look.optString("name"))
+                .setItems(new CharSequence[] {getString(R.string.looks_rename),
+                        getString(R.string.looks_delete)}, (d, which) -> {
+                            if (which == 0) {
+                                rename(look);
+                            } else {
+                                confirmDelete(look);
+                            }
+                        })
+                .show();
+    }
+
+    private void rename(JSONObject look) {
+        EditText name = new EditText(mThemed);
+        name.setHint(R.string.looks_name);
+        name.setSingleLine(true);
+        name.setText(look.optString("name"));
+        name.setSelection(name.length());
+        FrameLayout box = new FrameLayout(mThemed);
+        box.setPadding(dp(24), dp(8), dp(24), 0);
+        box.addView(name);
+        new MaterialAlertDialogBuilder(mThemed)
+                .setTitle(R.string.looks_rename)
+                .setView(box)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, (d, w) -> {
+                    String from = look.optString("name");
+                    String label = name.getText().toString().trim();
+                    int index = indexOf(look);
+                    if (index < 0 || label.isEmpty()) return;
+                    String to = uniqueName(label, index);
+                    if (to.equals(from)) return;
+                    List<JSONObject> looks = mine();
+                    try {
+                        looks.get(index).put("name", to);
+                    } catch (JSONException e) {
+                        return;
+                    }
+                    store(looks);
+                    Looks.renamed(this, from, to);
+                })
+                .show();
     }
 
     private JSONObject current(String name) {
@@ -748,9 +807,13 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             return;
         }
         if (look == null) return;
+        String from = known ? looks.get(index).optString("name") : null;
         if (known) looks.set(index, look);
         else looks.add(look);
         store(looks);
+        if (from != null && !from.equals(look.optString("name"))) {
+            Looks.renamed(this, from, look.optString("name"));
+        }
         if (data.getBooleanExtra(LookEditorActivity.EXTRA_APPLY, false)) {
             boolean[] all = new boolean[PART_LABELS.length];
             java.util.Arrays.fill(all, true);

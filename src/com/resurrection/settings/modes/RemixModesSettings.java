@@ -4,6 +4,7 @@
  */
 package com.resurrection.settings.modes;
 
+import android.content.ContentResolver;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.UserHandle;
@@ -24,6 +25,8 @@ import com.android.settingslib.notification.modes.ZenModesBackend;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.resurrection.settings.Looks;
 
+import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
@@ -54,7 +57,7 @@ public class RemixModesSettings extends SettingsPreferenceFragment {
         PreferenceScreen screen = getPreferenceScreen();
         screen.removeAll();
         Context context = getContext();
-        mMapping = readMapping();
+        mMapping = readMapping(getContentResolver());
         List<String> names = new ArrayList<>();
         for (JSONObject look : Looks.all(context)) names.add(look.optString("name"));
         if (names.isEmpty()) {
@@ -131,9 +134,35 @@ public class RemixModesSettings extends SettingsPreferenceFragment {
                 .show();
     }
 
-    private JSONObject readMapping() {
+    public static void renamed(Context context, String from, String to) {
+        ContentResolver resolver = context.getContentResolver();
+        if (from.equals(Settings.System.getStringForUser(resolver, LookReceiver.KEY_APPLIED,
+                UserHandle.USER_CURRENT))) {
+            Settings.System.putStringForUser(resolver, LookReceiver.KEY_APPLIED, to,
+                    UserHandle.USER_CURRENT);
+        }
+        JSONObject mapping = readMapping(resolver);
+        JSONArray ids = mapping.names();
+        boolean changed = false;
+        for (int i = 0; ids != null && i < ids.length(); i++) {
+            String id = ids.optString(i);
+            if (!from.equals(mapping.optString(id))) continue;
+            try {
+                mapping.put(id, to);
+            } catch (JSONException e) {
+                return;
+            }
+            changed = true;
+        }
+        if (changed) {
+            Settings.System.putStringForUser(resolver, KEY_MAPPING, mapping.toString(),
+                    UserHandle.USER_CURRENT);
+        }
+    }
+
+    private static JSONObject readMapping(ContentResolver resolver) {
         try {
-            String json = Settings.System.getStringForUser(getContentResolver(), KEY_MAPPING,
+            String json = Settings.System.getStringForUser(resolver, KEY_MAPPING,
                     UserHandle.USER_CURRENT);
             return new JSONObject(json != null ? json : "{}");
         } catch (Exception e) {

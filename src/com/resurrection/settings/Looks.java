@@ -16,6 +16,7 @@ import com.android.internal.util.rr.Utils;
 import com.android.settings.R;
 import com.android.systemui.rr.qsmotion.QsMotionSettings;
 import com.resurrection.settings.aod.AodSettings;
+import com.resurrection.settings.modes.RemixModesSettings;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -98,6 +99,15 @@ public final class Looks {
             if (name.equals(look.optString("name"))) return look;
         }
         return null;
+    }
+
+    static void renamed(Context context, String from, String to) {
+        if (from.equals(Settings.System.getStringForUser(context.getContentResolver(), CURRENT,
+                UserHandle.USER_CURRENT))) {
+            Settings.System.putStringForUser(context.getContentResolver(), CURRENT, to,
+                    UserHandle.USER_CURRENT);
+        }
+        RemixModesSettings.renamed(context, from, to);
     }
 
     static List<JSONObject> mine(Context context) {
