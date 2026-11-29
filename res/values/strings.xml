@@ -209,6 +209,8 @@
     <string name="remixer_qs_style_duo_summary">Split tiles. The icon half lights up and toggles</string>
     <string name="remixer_qs_style_soft">Soft</string>
     <string name="remixer_qs_style_soft_summary">Raised tiles that press in when on</string>
+    <string name="remixer_qs_style_origin">Origin</string>
+    <string name="remixer_qs_style_origin_summary">Round toggles that turn white when on, labels under them</string>
     <string name="remixer_lock_media_style">Media player style</string>
     <string name="remixer_lock_media_same">Same as Quick settings</string>
     <string name="remixer_lock_media_same_summary">Follows your QS Media tile, now %1$s</string>
@@ -228,6 +230,7 @@
     <string name="remixer_lock_media_blueprint_summary">Hairline outline, outlined play button</string>
     <string name="remixer_lock_media_duo_summary">Two-tone card, accent play button</string>
     <string name="remixer_lock_media_soft_summary">Raised card with a bevelled rim</string>
+    <string name="remixer_lock_media_origin_summary">See-through card, white play button</string>
     <string name="remixer_lock_preview_device">This phone</string>
     <string name="remixer_lock_preview_title" translatable="false">Nightcall</string>
     <string name="remixer_lock_preview_artist" translatable="false">Kavinsky</string>

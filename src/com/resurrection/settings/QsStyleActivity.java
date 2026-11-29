@@ -53,6 +53,7 @@ public class QsStyleActivity extends CollapsingToolbarBaseActivity {
         R.string.remixer_qs_style_neon, R.string.remixer_qs_style_bento,
         R.string.remixer_qs_style_shapes, R.string.remixer_qs_style_blueprint,
         R.string.remixer_qs_style_duo, R.string.remixer_qs_style_soft,
+        R.string.remixer_qs_style_origin,
     };
     private static final int[] DESCRIPTIONS = {
         R.string.remixer_qs_style_stock_summary, R.string.remixer_qs_style_remix_summary,
@@ -62,6 +63,7 @@ public class QsStyleActivity extends CollapsingToolbarBaseActivity {
         R.string.remixer_qs_style_neon_summary, R.string.remixer_qs_style_bento_summary,
         R.string.remixer_qs_style_shapes_summary, R.string.remixer_qs_style_blueprint_summary,
         R.string.remixer_qs_style_duo_summary, R.string.remixer_qs_style_soft_summary,
+        R.string.remixer_qs_style_origin_summary,
     };
     private static final int[] LOCK_DESCRIPTIONS = {
         R.string.remixer_lock_media_stock_summary, R.string.remixer_lock_media_remix_summary,
@@ -71,6 +73,7 @@ public class QsStyleActivity extends CollapsingToolbarBaseActivity {
         R.string.remixer_lock_media_neon_summary, R.string.remixer_lock_media_bento_summary,
         R.string.remixer_lock_media_shapes_summary, R.string.remixer_lock_media_blueprint_summary,
         R.string.remixer_lock_media_duo_summary, R.string.remixer_lock_media_soft_summary,
+        R.string.remixer_lock_media_origin_summary,
     };
 
     private View[] mRows;

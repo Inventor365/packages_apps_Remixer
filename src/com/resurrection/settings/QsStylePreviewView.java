@@ -45,6 +45,7 @@ public class QsStylePreviewView extends View {
     public static final int BLUEPRINT = 11;
     public static final int DUO = 12;
     public static final int SOFT = 13;
+    public static final int ORIGIN = 14;
 
     private static final float WIDTH = 340f;
     // The big preview keeps this much dp at the bottom clear for its label chip.
@@ -86,6 +87,9 @@ public class QsStylePreviewView extends View {
     private static final int ON_SURFACE = 0xFFEDEEF0;
     private static final int MUTED = 0xFFB4B8BE;
     private static final int SOFT_SURFACE = 0xFF1C1716;
+    private static final int ORIGIN_ON = 0xF2FFFFFF;
+    private static final int ORIGIN_VEIL = 0x40EBEBEB;
+    private static final float ORIGIN_ROW = 128;
     // Lobes an on tile grows in Shapes, and how deep, as SystemUI picks them.
     private static final int[] LOBES = {8, 4, 6, 12, 5};
     private static final float[] DEPTHS = {.07f, .13f, .09f, .045f, .1f};
@@ -110,6 +114,7 @@ public class QsStylePreviewView extends View {
     // The bright accent the newer styles fill with, and the ink on it.
     private final int mVivid;
     private final int mVividInk;
+    private final int mOriginInk;
     private final float mDensity;
     private int mStyle;
     private boolean mMini;
@@ -133,6 +138,7 @@ public class QsStylePreviewView extends View {
         mAccent900 = context.getColor(android.R.color.system_accent1_900);
         mVivid = context.getColor(android.R.color.system_primary_dark);
         mVividInk = context.getColor(android.R.color.system_on_primary_dark);
+        mOriginInk = context.getColor(android.R.color.system_primary_light);
         mLabels = getResources().getStringArray(R.array.remixer_qs_preview_labels);
         mOn = getResources().getString(R.string.remixer_qs_preview_on);
         mOff = getResources().getString(R.string.remixer_qs_preview_off);
@@ -324,9 +330,51 @@ public class QsStylePreviewView extends View {
                 canvas.drawCircle(d(knob), d(15), d(4), mPaint);
                 return 30;
             }
+            case ORIGIN: {
+                final float col = (WIDTH - 60) / 4;
+                final float card = col * 2 + 20;
+                final float mid = card / 2;
+                mPaint.setColor(ORIGIN_VEIL);
+                round(canvas, 0, 0, card, ORIGIN_ROW, 18);
+                mRect.set(d(12), d(12), d(48), d(48));
+                artFill(canvas, d(12));
+                label(canvas, getResources().getString(R.string.remixer_lock_preview_title), 58,
+                        27, card - 68, 13, true, ON_SURFACE, false);
+                label(canvas, getResources().getString(R.string.remixer_lock_preview_artist), 58,
+                        43, card - 68, 11, false, MUTED, false);
+                mPaint.setColor(0x29EDEEF0);
+                round(canvas, 12, 70, card - 12, 74, 2);
+                mPaint.setColor(ORIGIN_ON);
+                round(canvas, 12, 70, 12 + (card - 24) * .4f, 74, 2);
+                canvas.drawCircle(d(mid), d(104), d(16), mPaint);
+                lockIcon(canvas, L_PAUSE, mid, 104, 18, mOriginInk);
+                lockIcon(canvas, L_PREV, mid - 44, 104, 18, ON_SURFACE);
+                lockIcon(canvas, L_NEXT, mid + 44, 104, 18, ON_SURFACE);
+                originPill(canvas, (col + 20) * 2, col, .55f, -1);
+                originPill(canvas, (col + 20) * 3, col, .4f, L_MUSIC);
+                return ORIGIN_ROW;
+            }
             default:
                 pill(canvas, 0, 0, WIDTH, 44, 22, SURFACE, mPrimary);
                 return 44;
+        }
+    }
+
+    private void originPill(Canvas canvas, float x, float width, float level, int icon) {
+        mPaint.setColor(ORIGIN_VEIL);
+        round(canvas, x, 0, x + width, ORIGIN_ROW, 18);
+        mRect.set(d(x), 0, d(x + width), d(ORIGIN_ROW));
+        mPath.reset();
+        mPath.addRoundRect(mRect, d(18), d(18), android.graphics.Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(mPath);
+        mPaint.setColor(ORIGIN_ON);
+        canvas.drawRect(d(x), d(ORIGIN_ROW * (1 - level)), d(x + width), d(ORIGIN_ROW), mPaint);
+        canvas.restore();
+        if (icon < 0) {
+            sun(canvas, x + width / 2, ORIGIN_ROW - 24, mOriginInk);
+        } else {
+            lockIcon(canvas, icon, x + width / 2, ORIGIN_ROW - 24, 22, mOriginInk);
         }
     }
 
@@ -490,6 +538,14 @@ public class QsStylePreviewView extends View {
                     onAccent = mVividInk;
                     play = SOFT_SURFACE;
                     playBorder = 0x14FFFFFF;
+                    break;
+                case ORIGIN:
+                    base = LOCK_BASE;
+                    bg = ORIGIN_VEIL;
+                    radius = 24;
+                    artRadius = 12;
+                    accent = play = ORIGIN_ON;
+                    onAccent = playInk = mOriginInk;
                     break;
                 default:
                     base = LOCK_BASE;
@@ -674,13 +730,15 @@ public class QsStylePreviewView extends View {
     }
 
     private void drawTiles(Canvas canvas, float top, float bottom) {
-        final boolean uniform = mStyle == CLASSIC || mStyle == CARDS || mStyle == SHAPES;
+        final boolean uniform =
+                mStyle == CLASSIC || mStyle == CARDS || mStyle == SHAPES || mStyle == ORIGIN;
         final int cols = (mStyle == CLASSIC || mStyle == SHAPES) ? 5 : mStyle == CARDS ? 3 : 4;
         final float gap;
         switch (mStyle) {
             case CLASSIC: gap = 4; break;
             case SHAPES: gap = 6; break;
             case SOFT: gap = 14; break;
+            case ORIGIN: gap = 20; break;
             case CARDS:
             case GLASS:
             case NEON:
@@ -720,6 +778,7 @@ public class QsStylePreviewView extends View {
             case SHAPES: return 88;
             case BLUEPRINT: return 56;
             case DUO: return 60;
+            case ORIGIN: return 74;
             default: return 72;
         }
     }
@@ -746,6 +805,14 @@ public class QsStylePreviewView extends View {
                     return;
                 }
                 break;
+            case ORIGIN: {
+                final float cx = x + w / 2;
+                mPaint.setColor(on ? ORIGIN_ON : ORIGIN_VEIL);
+                canvas.drawCircle(d(cx), d(y + 28), d(28), mPaint);
+                icon(canvas, i, cx, y + 28, 28, on ? mOriginInk : ON_SURFACE);
+                label(canvas, mLabels[i], cx, y + 70, w, 12, true, ON_SURFACE, true);
+                return;
+            }
             case CARDS: {
                 fill(canvas, on ? mPrimary : SURFACE, 26);
                 mPaint.setColor(on ? alpha(mOnPrimary, .14f) : SURFACE);
