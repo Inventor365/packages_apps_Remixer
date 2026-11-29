@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="aod_title">Always-on display</string>
+    <string name="aod_mode">When it shows</string>
+    <string name="aod_mode_settings">As set in Settings</string>
+    <string name="aod_mode_all_day">All day</string>
+    <string name="aod_mode_scheduled">Scheduled</string>
+    <string name="aod_mode_tap_lift">Tap or lift</string>
+    <string name="aod_mode_notifications">New notifications only</string>
+    <string name="aod_mode_scheduled_window">Scheduled · <xliff:g id="start" example="7:00 AM">%1$s</xliff:g> – <xliff:g id="end" example="11:00 PM">%2$s</xliff:g></string>
+    <string name="aod_from">Starts</string>
+    <string name="aod_to">Ends</string>
+    <string name="aod_face">Face</string>
+    <string name="aod_footer">All day, Tap or lift and New notifications only change the always-on display settings once; you can change them in Settings later. Scheduled turns the always-on display on at the start, from the next time the screen goes off, and off at the end. It waits while Nightstand runs or Battery Saver pauses the always-on display.</string>
+</resources>

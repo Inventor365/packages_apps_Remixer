@@ -30,6 +30,8 @@ import android.util.AttributeSet;
 import android.util.DisplayMetrics;
 import android.view.View;
 
+import com.android.settings.R;
+
 import java.util.Calendar;
 
 /**
@@ -94,6 +96,9 @@ public class NightstandPreviewView extends View {
         cr.registerContentObserver(
                 Settings.Secure.getUriFor(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE), false,
                 mObserver, UserHandle.USER_ALL);
+        cr.registerContentObserver(
+                Settings.Secure.getUriFor(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_AOD_STYLE),
+                false, mObserver, UserHandle.USER_ALL);
         refresh();
     }
 
@@ -111,8 +116,12 @@ public class NightstandPreviewView extends View {
         int night = Settings.System.getIntForUser(cr, KEY_FACE, -1, UserHandle.USER_CURRENT);
         int current = Settings.Secure.getIntForUser(cr,
                 Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE, 0, UserHandle.USER_CURRENT);
+        int aod = Settings.Secure.getIntForUser(cr,
+                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_AOD_STYLE, 0, UserHandle.USER_CURRENT);
+        int faces = getResources().getStringArray(R.array.clock_face_names).length;
         // Only a custom face swaps for another custom face; the system clock stays.
-        int style = night > 0 && current > 0 ? night : current;
+        int style = night > 0 && current > 0 ? night
+                : aod > 0 && aod < faces && current > 0 ? aod : current;
 
         AlarmManager alarms = getContext().getSystemService(AlarmManager.class);
         AlarmManager.AlarmClockInfo next = alarms != null ? alarms.getNextAlarmClock() : null;

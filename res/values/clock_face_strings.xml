@@ -56,6 +56,12 @@
     <string name="clock_faces_aod_anim">Always-on display transition</string>
     <string name="clock_faces_aod_anim_summary">Shrinks and fades the clock into the always-on display</string>
 
+    <string name="clock_faces_aod_title">Always-on face</string>
+    <string name="clock_faces_aod_same">Same as lock screen</string>
+    <string name="clock_faces_aod_same_desc">Your lock screen face, as the always-on display draws it</string>
+    <string name="clock_faces_aod_system">The system clock keeps its own always-on look. Pick a custom face in Clock faces to use one here.</string>
+    <string name="clock_faces_aod_note">Each face is drawn as the always-on display shows it: white and a little dimmed. Size, position, weight and the info line come from Clock faces. The face swaps in as the screen goes to the always-on display and back as it wakes.</string>
+
     <string name="clock_faces_restart_title">Restart the lock screen?</string>
     <string name="clock_faces_restart_message">Switching between the system clock and custom faces restarts SystemUI. The screen goes dark for a second.</string>
     <string name="clock_faces_restart">Restart</string>

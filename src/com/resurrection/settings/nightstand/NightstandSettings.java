@@ -5,6 +5,7 @@
 package com.resurrection.settings.nightstand;
 
 import android.app.TimePickerDialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
@@ -35,8 +36,8 @@ public class NightstandSettings extends SettingsPreferenceFragment {
     public void onCreate(Bundle icicle) {
         super.onCreate(icicle);
         addPreferencesFromResource(R.xml.remixer_nightstand);
-        timeRow(KEY_FROM, DEFAULT_FROM);
-        timeRow(KEY_TO, DEFAULT_TO);
+        timeRow(findPreference(KEY_FROM), DEFAULT_FROM);
+        timeRow(findPreference(KEY_TO), DEFAULT_TO);
 
         ListPreference face = findPreference(KEY_FACE);
         String[] names = getResources().getStringArray(R.array.clock_face_names);
@@ -71,30 +72,31 @@ public class NightstandSettings extends SettingsPreferenceFragment {
     }
 
     /** A time of day kept as minutes since midnight. */
-    private void timeRow(String key, int def) {
-        Preference row = findPreference(key);
-        row.setSummary(format(minutes(key, def)));
+    public static void timeRow(Preference row, int def) {
+        Context context = row.getContext();
+        String key = row.getKey();
+        row.setSummary(format(context, minutes(context, key, def)));
         row.setOnPreferenceClickListener(p -> {
-            int now = minutes(key, def);
-            new TimePickerDialog(getContext(), (view, hour, minute) -> {
-                Settings.System.putIntForUser(getContentResolver(), key, hour * 60 + minute,
-                        UserHandle.USER_CURRENT);
-                row.setSummary(format(hour * 60 + minute));
-            }, now / 60, now % 60, DateFormat.is24HourFormat(getContext())).show();
+            int now = minutes(context, key, def);
+            new TimePickerDialog(context, (view, hour, minute) -> {
+                Settings.System.putIntForUser(context.getContentResolver(), key,
+                        hour * 60 + minute, UserHandle.USER_CURRENT);
+                row.setSummary(format(context, hour * 60 + minute));
+            }, now / 60, now % 60, DateFormat.is24HourFormat(context)).show();
             return true;
         });
     }
 
-    private int minutes(String key, int def) {
-        return Settings.System.getIntForUser(getContentResolver(), key, def,
+    public static int minutes(Context context, String key, int def) {
+        return Settings.System.getIntForUser(context.getContentResolver(), key, def,
                 UserHandle.USER_CURRENT);
     }
 
-    private CharSequence format(int minutes) {
+    public static CharSequence format(Context context, int minutes) {
         Calendar at = Calendar.getInstance();
         at.set(Calendar.HOUR_OF_DAY, minutes / 60);
         at.set(Calendar.MINUTE, minutes % 60);
-        return DateFormat.getTimeFormat(getContext()).format(at.getTime());
+        return DateFormat.getTimeFormat(context).format(at.getTime());
     }
 
     @Override

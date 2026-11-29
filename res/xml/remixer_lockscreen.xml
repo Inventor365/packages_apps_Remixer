@@ -13,6 +13,11 @@
         android:defaultValue="true" />
 
     <Preference
+        android:key="remixer_aod"
+        android:title="@string/aod_title"
+        android:fragment="com.resurrection.settings.aod.AodSettings" />
+
+    <Preference
         android:key="remixer_nightstand"
         android:title="@string/nightstand_title"
         android:summary="@string/nightstand_summary"

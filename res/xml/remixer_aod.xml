@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/aod_title">
+
+    <ListPreference
+        android:key="rr_aod_mode"
+        android:title="@string/aod_mode"
+        android:summary="%s"
+        android:persistent="false" />
+
+    <Preference
+        android:key="rr_aod_from"
+        android:title="@string/aod_from" />
+
+    <Preference
+        android:key="rr_aod_to"
+        android:title="@string/aod_to" />
+
+    <Preference
+        android:key="remixer_aod_face"
+        android:title="@string/aod_face" />
+
+    <Preference
+        android:key="rr_aod_footer"
+        android:summary="@string/aod_footer"
+        android:selectable="false" />
+</PreferenceScreen>

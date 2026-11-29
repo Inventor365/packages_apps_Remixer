@@ -19,6 +19,7 @@ import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.display.CustomizableLockScreenUtils;
 import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.LayoutPreference;
+import com.resurrection.settings.aod.AodSettings;
 import com.resurrection.settings.homepage.HomepageStyle;
 
 import java.util.Locale;
@@ -100,6 +101,7 @@ public class RemixerSection extends SettingsPreferenceFragment {
         removeUnless("pocket_judge", context.getResources().getBoolean(
                 com.android.internal.R.bool.config_pocketModeSupported));
         removeUnless("remixer_quick_launch", QuickLaunchActivity.isSupported(context));
+        removeUnless("remixer_aod", AodSettings.isAvailable(context));
 
         bindVisibility("status_bar_clock_date_display", value -> !"0".equals(value),
                 "status_bar_clock_date_position", "status_bar_clock_date_style",
@@ -172,6 +174,10 @@ public class RemixerSection extends SettingsPreferenceFragment {
         final Preference clockFaces = findPreference("remixer_clock_faces");
         if (clockFaces != null) {
             clockFaces.setSummary(ClockFaceActivity.currentName(getContext()));
+        }
+        final Preference aod = findPreference("remixer_aod");
+        if (aod != null) {
+            aod.setSummary(AodSettings.summary(getContext()));
         }
         final Preference quickLaunch = findPreference("remixer_quick_launch");
         if (quickLaunch != null) {

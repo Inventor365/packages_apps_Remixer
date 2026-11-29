@@ -10,6 +10,7 @@ import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.app.WallpaperManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -79,7 +80,9 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private static final String EXTRA_STYLE = "style";
     private static final String EXTRA_WIDTH = "width";
     private static final String EXTRA_HEIGHT_FRACTION = "height_fraction";
+    private static final String EXTRA_DOZING = "dozing";
     private static final String EXTRA_PNG = "png";
+    private static final String EXTRA_AOD = "aod";
     private static final String STATE_SELECTED = "selected";
 
     // Part of the lock screen shown, from the top: the clock and what sits under it.
@@ -89,6 +92,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private static final float STAGE_COMPACT = 0.42f;
 
     private static final String KEY_STYLE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE;
+    private static final String KEY_AOD_STYLE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_AOD_STYLE;
     private static final String KEY_COLOR_MODE = Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_COLOR_MODE;
     private static final String KEY_CUSTOM_COLOR =
             Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_CUSTOM_COLOR;
@@ -168,6 +172,8 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private final Runnable mLookChanged = this::onLookChanged;
 
     private String[] mNames;
+    private boolean mAod;
+    private int mLockStyle;
     private int mApplied;
     private int mSelected;
     private int mStageGeneration;
@@ -218,6 +224,23 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         return style >= 0 && style < names.length ? names[style] : names[0];
     }
 
+    public static Intent aodIntent(Context context) {
+        return new Intent(context, ClockFaceActivity.class).putExtra(EXTRA_AOD, true);
+    }
+
+    public static String currentAodName(Context context) {
+        String[] names = context.getResources().getStringArray(R.array.clock_face_names);
+        int lock = Settings.Secure.getIntForUser(context.getContentResolver(), KEY_STYLE, 0,
+                UserHandle.USER_CURRENT);
+        if (lock == 0) {
+            return context.getString(R.string.clock_faces_aod_system);
+        }
+        int aod = Settings.Secure.getIntForUser(context.getContentResolver(), KEY_AOD_STYLE, 0,
+                UserHandle.USER_CURRENT);
+        return aod > 0 && aod < names.length ? names[aod]
+                : context.getString(R.string.clock_faces_aod_same);
+    }
+
     static int hueColor(Context context) {
         int hue = Settings.Secure.getIntForUser(context.getContentResolver(), KEY_HUE,
                 DEFAULT_HUE, UserHandle.USER_CURRENT);
@@ -231,10 +254,12 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        mAod = getIntent().getBooleanExtra(EXTRA_AOD, false);
         setContentView(R.layout.remixer_clock_faces);
-        setTitle(R.string.remixer_clock_faces);
+        setTitle(mAod ? R.string.clock_faces_aod_title : R.string.remixer_clock_faces);
         mNames = getResources().getStringArray(R.array.clock_face_names);
-        mApplied = clampStyle(getInt(KEY_STYLE, 0));
+        mLockStyle = clampStyle(getInt(KEY_STYLE, 0));
+        mApplied = clampStyle(getInt(mAod ? KEY_AOD_STYLE : KEY_STYLE, 0));
         mSelected = savedInstanceState != null
                 ? clampStyle(savedInstanceState.getInt(STATE_SELECTED, mApplied)) : mApplied;
 
@@ -361,9 +386,16 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         bindSwitchRow(findViewById(R.id.clock_aod_row), R.string.clock_faces_aod_anim,
                 R.string.clock_faces_aod_anim_summary, KEY_AOD_ANIM);
 
+        if (mAod) {
+            mLook.setVisibility(View.GONE);
+            ((TextView) findViewById(R.id.clock_note)).setText(R.string.clock_faces_aod_note);
+            mStageCard.setCardBackgroundColor(Color.BLACK);
+        }
         updateColorViews();
         updateSelection();
-        mExecutor.execute(this::loadWallpaper);
+        if (!mAod) {
+            mExecutor.execute(this::loadWallpaper);
+        }
     }
 
     @Override
@@ -391,8 +423,10 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     }
 
     private void updateSelection() {
-        mName.setText(mNames[mSelected]);
-        mPosition.setText(mSelected == 0 ? getString(R.string.clock_faces_system_desc)
+        mName.setText(mAod && mSelected == 0 ? getString(R.string.clock_faces_aod_same)
+                : mNames[mSelected]);
+        mPosition.setText(mSelected == 0 ? getString(mAod ? R.string.clock_faces_aod_same_desc
+                : R.string.clock_faces_system_desc)
                 : getString(R.string.clock_faces_position, mSelected, mNames.length - 1));
         boolean applied = mSelected == mApplied;
         mApply.setEnabled(!applied);
@@ -408,7 +442,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         if (mSelected == mApplied) {
             return;
         }
-        if ((mApplied == 0) != (mSelected == 0)) {
+        if (!mAod && (mApplied == 0) != (mSelected == 0)) {
             // The lock screen sets custom faces up when SystemUI starts.
             new AlertDialog.Builder(this)
                     .setTitle(R.string.clock_faces_restart_title)
@@ -426,7 +460,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     }
 
     private boolean writeStyle() {
-        if (!putInt(KEY_STYLE, mSelected)) {
+        if (!putInt(mAod ? KEY_AOD_STYLE : KEY_STYLE, mSelected)) {
             return false;
         }
         int old = mApplied;
@@ -761,11 +795,12 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
 
     private void renderStage() {
         final int generation = ++mStageGeneration;
-        final int style = mSelected;
+        final int style = mAod && mSelected == 0 ? mLockStyle : mSelected;
         mStageFace.setImageDrawable(null);
         if (style == 0) {
             mStageProgress.setVisibility(View.GONE);
-            mStageMessage.setText(R.string.clock_faces_system);
+            mStageMessage.setText(mAod ? R.string.clock_faces_aod_system
+                    : R.string.clock_faces_system);
             mStageMessage.setVisibility(View.VISIBLE);
             return;
         }
@@ -853,6 +888,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         extras.putInt(EXTRA_STYLE, style);
         extras.putInt(EXTRA_WIDTH, width);
         extras.putFloat(EXTRA_HEIGHT_FRACTION, REGION);
+        extras.putBoolean(EXTRA_DOZING, mAod);
         try {
             Bundle result = getContentResolver().call(AUTHORITY, METHOD_RENDER, null, extras);
             byte[] png = result != null ? result.getByteArray(EXTRA_PNG) : null;
@@ -910,6 +946,9 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
             mAppliedBadge.setBackgroundTintList(ColorStateList.valueOf(primary));
             mAppliedBadge.setImageTintList(ColorStateList.valueOf(MaterialColors.getColor(view,
                     com.google.android.material.R.attr.colorOnPrimary)));
+            if (mAod) {
+                mCard.setCardBackgroundColor(Color.BLACK);
+            }
             view.setOnClickListener(v -> select(mStyle));
         }
 
@@ -927,7 +966,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
             mAppliedBadge.setVisibility(style == mApplied ? View.VISIBLE : View.GONE);
             if (style == 0) {
                 mFace.setImageDrawable(null);
-                mLabel.setText(R.string.clock_faces_system);
+                mLabel.setText(mAod ? R.string.clock_faces_aod_same : R.string.clock_faces_system);
                 mLabel.setVisibility(View.VISIBLE);
                 return;
             }
