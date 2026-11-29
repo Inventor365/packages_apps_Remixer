@@ -121,6 +121,19 @@
             android:orientation="horizontal"
             android:paddingHorizontal="12dp" />
 
+        <TextView
+            style="@style/RemixerHeaderSectionTitle"
+            android:paddingHorizontal="16dp"
+            android:text="@string/clock_faces_grid" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/clock_grid_strip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:orientation="horizontal"
+            android:paddingHorizontal="12dp" />
+
         <LinearLayout
             android:id="@+id/clock_look"
             android:layout_width="match_parent"
@@ -239,6 +252,28 @@
                 style="@style/RemixerHeaderSectionTitle"
                 android:text="@string/clock_faces_text" />
 
+            <LinearLayout
+                android:id="@+id/clock_grid_typeface"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clock_faces_typeface"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/clock_grid_typefaces"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
+            </LinearLayout>
+
             <TextView
                 android:id="@+id/clock_weight_label"
                 android:layout_width="match_parent"
@@ -257,6 +292,49 @@
             <TextView
                 style="@style/RemixerHeaderSectionTitle"
                 android:text="@string/clock_faces_size_position" />
+
+            <LinearLayout
+                android:id="@+id/clock_grid_size"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clock_faces_size"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/clock_grid_sizes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/clock_faces_grid_size_hint"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <TextView
+                    android:id="@+id/clock_grid_position_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/clock_faces_grid_position"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/clock_grid_positions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/clock_size_label"

@@ -9,6 +9,15 @@
     <string name="clock_faces_preview_unavailable">Preview unavailable</string>
     <string name="clock_faces_failed">Couldn\'t change the clock</string>
 
+    <string name="clock_faces_grid">Grid clocks</string>
+    <string name="clock_faces_grid_gala">Hours over minutes in wide serif digits.</string>
+    <string name="clock_faces_grid_column">Four stacked digits with the date in the middle.</string>
+    <string name="clock_faces_grid_marquee">The date over a big centered time.</string>
+    <string name="clock_faces_grid_ledger">Date, info line and time, all on one edge.</string>
+    <string name="clock_faces_grid_stack">Hour over minute on one edge.</string>
+    <string name="clock_faces_grid_ticker">One row: time, day and info, a big light date.</string>
+    <string name="clock_faces_grid_card">Day and info, the time, then a big date.</string>
+
     <string name="clock_faces_color">Color</string>
     <string name="clock_faces_color_default">Default</string>
     <string name="clock_faces_color_accent">Accent</string>
@@ -25,6 +34,7 @@
     <string name="clock_faces_weight">Weight</string>
     <string name="clock_faces_weight_value">Weight · <xliff:g id="weight" example="500">%1$d</xliff:g></string>
     <string name="clock_faces_weight_face">Weight · The face\'s own</string>
+    <string name="clock_faces_typeface">Typeface</string>
 
     <string name="clock_faces_size_position">Size and position</string>
     <string name="clock_faces_size">Size</string>
@@ -38,6 +48,12 @@
     <string name="clock_faces_horizontal_fixed">This face stays centered.</string>
     <string name="clock_faces_opacity">Opacity</string>
     <string name="clock_faces_opacity_value">Opacity · <xliff:g id="percent" example="90">%1$d</xliff:g>%%</string>
+    <string name="clock_faces_grid_size"><xliff:g id="columns" example="4">%1$d</xliff:g>×<xliff:g id="rows" example="4">%2$d</xliff:g></string>
+    <string name="clock_faces_grid_size_hint">Columns × rows on the lock screen grid</string>
+    <string name="clock_faces_grid_position">Position</string>
+    <string name="clock_faces_grid_left">Left</string>
+    <string name="clock_faces_grid_center">Center</string>
+    <string name="clock_faces_grid_right">Right</string>
 
     <string name="clock_faces_info">Info line</string>
     <string name="clock_faces_info_off">Off</string>
@@ -89,6 +105,16 @@
         <item>Chartreuse</item>
         <item>Yellow</item>
         <item>Orange</item>
+    </string-array>
+
+    <string-array name="clock_faces_grid_typefaces" translatable="false">
+        <item>Sans</item>
+        <item>Rounded</item>
+        <item>Stencil</item>
+        <item>Serif</item>
+        <item>Slab</item>
+        <item>Playfair</item>
+        <item>Bodoni</item>
     </string-array>
 
     <!-- Indexed by Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE; SystemUI's ClockStyle has the layouts. -->
@@ -190,5 +216,12 @@
         <item>Flatline Vitals</item>
         <item>Flatline Signature</item>
         <item>Glass</item>
+        <item>Gala</item>
+        <item>Column</item>
+        <item>Marquee</item>
+        <item>Ledger</item>
+        <item>Stack</item>
+        <item>Ticker</item>
+        <item>Card</item>
     </string-array>
 </resources>
