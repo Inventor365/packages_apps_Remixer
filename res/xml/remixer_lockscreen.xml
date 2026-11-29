@@ -39,6 +39,16 @@
         android:fragment="com.resurrection.settings.nowbar.NowBarSettings" />
 
     <Preference
+        android:key="remixer_lockscreen_shortcuts"
+        android:title="@string/lockscreen_quick_affordances_title" />
+
+    <lineageos.preference.SystemSettingSwitchPreference
+        android:key="rr_lockscreen_shortcut_swipe"
+        android:title="@string/lockscreen_shortcut_swipe_title"
+        android:summary="@string/lockscreen_shortcut_swipe_summary"
+        android:defaultValue="false" />
+
+    <Preference
         android:key="remixer_quick_launch"
         android:title="@string/quick_launch_main" />
 

@@ -16,6 +16,8 @@ import androidx.preference.Preference;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.display.CustomizableLockScreenUtils;
+import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.LayoutPreference;
 import com.resurrection.settings.homepage.HomepageStyle;
 
@@ -175,6 +177,19 @@ public class RemixerSection extends SettingsPreferenceFragment {
         if (quickLaunch != null) {
             quickLaunch.setSummary(QuickLaunchActivity.summary(getContext()));
         }
+        final Preference shortcuts = findPreference("remixer_lockscreen_shortcuts");
+        if (shortcuts != null) {
+            final Context context = getContext();
+            ThreadUtils.postOnBackgroundThread(() -> {
+                final boolean enabled = CustomizableLockScreenUtils.isFeatureEnabled(context);
+                final CharSequence summary = enabled
+                        ? CustomizableLockScreenUtils.getQuickAffordanceSummary(context) : null;
+                ThreadUtils.postOnMainThread(() -> {
+                    shortcuts.setVisible(enabled);
+                    shortcuts.setSummary(summary);
+                });
+            });
+        }
         final Preference lockMedia = findPreference("remixer_lock_media_style");
         if (lockMedia != null) {
             lockMedia.setSummary(QsStyleActivity.currentLockMediaName(getContext()));
@@ -294,6 +309,8 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 return new Intent(getContext(), LooksActivity.class);
             case "remixer_quick_launch":
                 return new Intent(getContext(), QuickLaunchActivity.class);
+            case "remixer_lockscreen_shortcuts":
+                return shortcutsIntent();
             case "remixer_charging_animation":
                 return new Intent(getContext(), ChargingAnimationActivity.class);
             case "remixer_charging_effects":
@@ -309,6 +326,13 @@ public class RemixerSection extends SettingsPreferenceFragment {
             default:
                 return null;
         }
+    }
+
+    private Intent shortcutsIntent() {
+        final Intent intent = CustomizableLockScreenUtils.newIntent()
+                .putExtra("destination", "quick_affordances");
+        final String picker = getString(R.string.config_wallpaper_picker_package);
+        return picker.isEmpty() ? intent : intent.setPackage(picker);
     }
 
     private static Intent external(String pkg, String cls) {
