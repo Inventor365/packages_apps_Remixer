@@ -471,8 +471,7 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             if (motion.length() > 0) look.put("qs_motion", motion);
             int face = Settings.Secure.getIntForUser(getContentResolver(), CLOCK_FACE, 0,
                     UserHandle.USER_CURRENT);
-            String[] names = getResources().getStringArray(R.array.clock_face_names);
-            look.put("clock_face", face == 0 || face >= names.length ? "System" : names[face]);
+            look.put("clock_face", Looks.faceName(this, face));
             String mode = Settings.Secure.getStringForUser(getContentResolver(), CLOCK_COLOR_MODE,
                     UserHandle.USER_CURRENT);
             if ("custom".equals(mode)) {

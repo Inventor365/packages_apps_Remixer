@@ -351,8 +351,8 @@ public class LookEditorActivity extends CollapsingToolbarBaseActivity {
             }
             case ROW_FACE: {
                 String[] names = getResources().getStringArray(R.array.clock_face_names);
-                String[] values = names.clone();
-                values[0] = "System";
+                String[] values = new String[names.length];
+                for (int i = 0; i < values.length; i++) values[i] = Looks.faceName(this, i);
                 int checked = 0;
                 for (int i = 0; i < values.length; i++) {
                     if (values[i].equalsIgnoreCase(String.valueOf(current(row)))) checked = i;

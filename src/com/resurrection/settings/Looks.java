@@ -284,11 +284,23 @@ public final class Looks {
         }
     }
 
+    static String faceName(Context context, int face) {
+        String[] names = context.getResources().getStringArray(R.array.clock_face_names);
+        if (face <= 0 || face >= names.length) return "System";
+        for (int i = 0; i < face; i++) {
+            if (names[i].equalsIgnoreCase(names[face])) return names[face] + " " + face;
+        }
+        return names[face];
+    }
+
     static int faceIndex(Context context, String name) {
         String[] names = context.getResources().getStringArray(R.array.clock_face_names);
         if ("System".equals(name)) return 0;
         for (int i = 0; i < names.length; i++) {
             if (names[i].equalsIgnoreCase(name)) return i;
+        }
+        for (int i = 1; i < names.length; i++) {
+            if ((names[i] + " " + i).equalsIgnoreCase(name)) return i;
         }
         return -1;
     }
