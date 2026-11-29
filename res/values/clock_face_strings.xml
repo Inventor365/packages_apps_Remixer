@@ -10,6 +10,10 @@
     <string name="clock_faces_failed">Couldn\'t change the clock</string>
 
     <string name="clock_faces_grid">Grid clocks</string>
+    <string name="clock_faces_grid_tower">The date over one tall line.</string>
+    <string name="clock_faces_grid_pillar">Hour over minute. The minute takes the second color.</string>
+    <string name="clock_faces_grid_stagger">Four digits, the right pair set 46 dp higher.</string>
+    <string name="clock_faces_grid_block">Like Tower with no colon and square corners.</string>
     <string name="clock_faces_grid_gala">Hours over minutes in wide serif digits.</string>
     <string name="clock_faces_grid_column">Four stacked digits with the date in the middle.</string>
     <string name="clock_faces_grid_marquee">The date over a big centered time.</string>
@@ -34,6 +38,7 @@
     <string name="clock_faces_weight">Weight</string>
     <string name="clock_faces_weight_value">Weight · <xliff:g id="weight" example="500">%1$d</xliff:g></string>
     <string name="clock_faces_weight_face">Weight · The face\'s own</string>
+    <string name="clock_faces_weight_drawn">Weight sets the stroke width of the drawn digits.</string>
     <string name="clock_faces_typeface">Typeface</string>
 
     <string name="clock_faces_size_position">Size and position</string>
@@ -115,6 +120,8 @@
         <item>Slab</item>
         <item>Playfair</item>
         <item>Bodoni</item>
+        <item>Round</item>
+        <item>Square</item>
     </string-array>
 
     <!-- Indexed by Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE; SystemUI's ClockStyle has the layouts. -->
@@ -223,5 +230,9 @@
         <item>Stack</item>
         <item>Ticker</item>
         <item>Card</item>
+        <item>Tower</item>
+        <item>Pillar</item>
+        <item>Stagger</item>
+        <item>Block</item>
     </string-array>
 </resources>

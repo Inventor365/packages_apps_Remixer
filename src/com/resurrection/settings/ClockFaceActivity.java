@@ -172,15 +172,27 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private static final String GRID_TYPEFACE = "face";
     private static final int GRID_COLUMNS = 4;
     private static final String[] TYPEFACES = {"sans", "rounded", "stencil", "serif", "slab",
-            "playfair", "bodoni"};
+            "playfair", "bodoni", "round", "square"};
+    private static final String[] STRETCH = {"round", "square"};
     private static final String[] CLASSIC = {"sans", "rounded", "stencil", "serif", "slab"};
     private static final String[] CONTRAST = {"playfair", "bodoni"};
+    private static final String[] WIDE_SIZES = {"4x2", "4x3", "4x4", "4x5", "4x6", "3x2", "3x3",
+            "3x4"};
+    private static final String[] TALL_SIZES = {"2x4", "2x5", "2x6", "3x5", "3x6", "4x5", "4x6"};
 
     private record GridFace(int style, String id, int description, String[] sizes, String size,
             int column, String[] typefaces, String typeface) {
     }
 
     private static final GridFace[] GRID_FACES = {
+            new GridFace(104, "tower", R.string.clock_faces_grid_tower, WIDE_SIZES, "4x4", 0,
+                    STRETCH, "round"),
+            new GridFace(105, "pillar", R.string.clock_faces_grid_pillar, TALL_SIZES, "2x4", 0,
+                    STRETCH, "round"),
+            new GridFace(106, "stagger", R.string.clock_faces_grid_stagger, TALL_SIZES, "2x5", 0,
+                    STRETCH, "round"),
+            new GridFace(107, "block", R.string.clock_faces_grid_block, WIDE_SIZES, "4x4", 0,
+                    STRETCH, "square"),
             new GridFace(97, "gala", R.string.clock_faces_grid_gala,
                     new String[] {"4x4", "4x5", "4x6"}, "4x4", 0, CONTRAST, "playfair"),
             new GridFace(98, "column", R.string.clock_faces_grid_column,
@@ -251,6 +263,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
     private LinearLayout[] mHueRows;
     private TextView mBrightnessLabel;
     private TextView mWeightLabel;
+    private View mWeightHint;
     private TextView mSizeLabel;
     private TextView mTopLabel;
     private TextView mStartLabel;
@@ -346,6 +359,7 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
                 findViewById(R.id.clock_hue_swatches_more)};
         mBrightnessLabel = findViewById(R.id.clock_brightness_label);
         mWeightLabel = findViewById(R.id.clock_weight_label);
+        mWeightHint = findViewById(R.id.clock_weight_hint);
         mSizeLabel = findViewById(R.id.clock_size_label);
         mTopLabel = findViewById(R.id.clock_top_label);
         mStartLabel = findViewById(R.id.clock_start_label);
@@ -691,6 +705,8 @@ public class ClockFaceActivity extends CollapsingToolbarBaseActivity {
         boolean grid = face != null;
         mGridTypeface.setVisibility(grid ? View.VISIBLE : View.GONE);
         mGridSize.setVisibility(grid ? View.VISIBLE : View.GONE);
+        boolean drawn = grid && Arrays.asList(STRETCH).contains(face.typeface());
+        mWeightHint.setVisibility(drawn ? View.VISIBLE : View.GONE);
         mSizeLabel.setVisibility(grid ? View.GONE : View.VISIBLE);
         mSizeSlider.setVisibility(grid ? View.GONE : View.VISIBLE);
         mStartLabel.setVisibility(grid ? View.GONE : View.VISIBLE);

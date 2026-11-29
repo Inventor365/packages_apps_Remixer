@@ -290,6 +290,15 @@
                 android:valueTo="900" />
 
             <TextView
+                android:id="@+id/clock_weight_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/clock_faces_weight_drawn"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:visibility="gone" />
+
+            <TextView
                 style="@style/RemixerHeaderSectionTitle"
                 android:text="@string/clock_faces_size_position" />
 
