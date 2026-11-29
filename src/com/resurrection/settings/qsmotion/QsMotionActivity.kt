@@ -18,6 +18,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
+import com.android.internal.rr.RemixMotion
 import com.android.settings.R
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 import com.android.systemui.rr.qsmotion.QsMotionFeel
@@ -286,6 +287,7 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
             getSystemService(PowerManager::class.java).isPowerSaveMode ->
                 R.string.qs_motion_paused_saver
             !ValueAnimator.areAnimatorsEnabled() -> R.string.qs_motion_paused_animations
+            RemixMotion.reduceMotion(this) -> R.string.qs_motion_paused_reduced
             else -> 0
         }
 

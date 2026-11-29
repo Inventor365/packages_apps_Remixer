@@ -101,6 +101,11 @@
     <string name="misc_category_scrolling">Scrolling</string>
     <string name="scroll_haptics_title">Tap at the end of a scroll</string>
     <string name="scroll_haptics_summary">A light vibration when a list or page can\'t go any further</string>
+    <string name="misc_category_motion">Motion</string>
+    <string name="origin_transitions_title">Origin transitions</string>
+    <string name="origin_transitions_summary">Screens push in from the side, dialogs pop in and sheets rise with a small settle</string>
+    <string name="reduce_motion_title">Reduce motion</string>
+    <string name="reduce_motion_summary">Quick settings move the way Android\'s do and glass highlights stay put. Your picks come back when it\'s off</string>
     <string name="usb_mode_picker_title">USB mode picker</string>
     <string name="usb_mode_picker_summary">Pick a mode when you plug into a computer</string>
     <string name="misc_category_screenshots">Screenshots</string>
