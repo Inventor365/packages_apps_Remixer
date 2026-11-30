@@ -14,6 +14,11 @@
         android:summary="@string/pie_summary"
         android:fragment="com.resurrection.settings.gestures.PieSettings" />
 
+    <Preference
+        android:key="remixer_workbench"
+        android:title="@string/workbench_settings_title"
+        android:summary="@string/workbench_settings_summary" />
+
     <lineageos.preference.LineageSystemSettingListPreference
         android:key="key_three_fingers_swipe_action"
         android:title="@string/three_finger_swipe_title"

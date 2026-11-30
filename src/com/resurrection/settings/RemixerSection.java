@@ -299,6 +299,9 @@ public class RemixerSection extends SettingsPreferenceFragment {
             case "remixer_qs_motion":
                 return new Intent(getContext(),
                         com.resurrection.settings.qsmotion.QsMotionActivity.class);
+            case "remixer_workbench":
+                return new Intent(getContext(),
+                        com.resurrection.settings.workbench.WorkbenchActivity.class);
             case "remixer_lock_media_style":
                 return QsStyleActivity.lockMediaIntent(getContext());
             case "remixer_signal_icon":

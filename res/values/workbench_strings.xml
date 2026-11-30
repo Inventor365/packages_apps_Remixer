@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="workbench_settings_title">Workbench</string>
+    <string name="workbench_settings_summary">Up to five recent apps on one screen</string>
+    <string name="workbench_feature">Workbench</string>
+    <string name="workbench_feature_summary">Use recent apps together on one screen</string>
+    <string name="workbench_stage_off">Workbench is off</string>
+    <string name="workbench_stage_left">Strip on the left</string>
+    <string name="workbench_stage_top">Strip on top</string>
+    <string name="workbench_stage_flat">Flat small windows</string>
+    <string name="workbench_stage_clipped">Clipped small windows</string>
+    <string name="workbench_stage_tilted">Tilted small windows</string>
+    <string name="workbench_layout">Default layout</string>
+    <string name="workbench_layout_left">On the left</string>
+    <string name="workbench_layout_left_summary">Small windows in a column</string>
+    <string name="workbench_layout_top">On top</string>
+    <string name="workbench_layout_top_summary">Small windows in a row</string>
+    <string name="workbench_windows">Small windows</string>
+    <string name="workbench_windows_flat">Flat</string>
+    <string name="workbench_windows_clipped">Clipped</string>
+    <string name="workbench_windows_tilted">Tilted</string>
+    <string name="workbench_ways_in">Ways in</string>
+    <string name="workbench_recents_menu">Recents menu</string>
+    <string name="workbench_recents_menu_summary">Send to workbench on an app\'s menu</string>
+    <string name="workbench_tile_title">Quick settings tile</string>
+    <string name="workbench_tile_summary">A Workbench tile in quick settings</string>
+    <string name="workbench_shortcut_title">Home screen shortcut</string>
+    <string name="workbench_shortcut_summary">A Workbench icon on the home screen</string>
+    <string name="workbench_shortcut_unavailable">This launcher cannot pin shortcuts</string>
+    <string name="workbench_add">Add</string>
+    <string name="workbench_added">Added</string>
+    <string name="workbench_tile_adding">Adding Workbench to quick settings</string>
+    <string name="workbench_shortcut_request">Choose where to put the Workbench shortcut</string>
+    <string name="workbench_add_failed">Could not add that way in</string>
+    <string name="workbench_save_failed">Could not save that Workbench setting</string>
+</resources>

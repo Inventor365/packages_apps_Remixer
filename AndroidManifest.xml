@@ -71,6 +71,11 @@
             android:label="@string/remixer_clock_faces" />
 
         <activity
+            android:name=".workbench.WorkbenchActivity"
+            android:exported="false"
+            android:label="@string/workbench_settings_title" />
+
+        <activity
             android:name=".BootAnimationActivity"
             android:exported="false"
             android:label="@string/remixer_boot_animation" />
