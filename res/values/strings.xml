@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="remixer_app_name">Remixer</string>
+    <string name="workbench_shortcut_label">Workbench</string>
     <string name="remixer_dashboard_summary">Status bar, theme, lock screen, and more</string>
     <string name="rr_homepage_account">Account</string>
     <string name="rr_homepage_storage">Storage</string>
