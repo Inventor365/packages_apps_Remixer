@@ -72,25 +72,6 @@
     </PreferenceCategory>
 
     <PreferenceCategory
-        android:key="misc_motion"
-        android:title="@string/misc_category_motion">
-
-        <lineageos.preference.SystemSettingSwitchPreference
-            android:key="rr_origin_transitions"
-            android:icon="@drawable/ic_misc_transitions"
-            android:title="@string/origin_transitions_title"
-            android:summary="@string/origin_transitions_summary"
-            android:defaultValue="false" />
-
-        <lineageos.preference.SystemSettingSwitchPreference
-            android:key="rr_reduce_motion"
-            android:icon="@drawable/ic_misc_reduce_motion"
-            android:title="@string/reduce_motion_title"
-            android:summary="@string/reduce_motion_summary"
-            android:defaultValue="false" />
-    </PreferenceCategory>
-
-    <PreferenceCategory
         android:key="misc_usb"
         android:title="@string/misc_category_usb">
 

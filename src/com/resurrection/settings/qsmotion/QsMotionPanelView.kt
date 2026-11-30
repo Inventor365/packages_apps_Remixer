@@ -41,6 +41,7 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
     private val camera = Camera()
     private val matrix = Matrix()
     private var pages = QsMotionPages.SLIDE
+    private var touch = QsMotionTouch.STOCK
     private var unit = 1f
     private var last = 0L
     private var pagePosition = 0f
@@ -55,6 +56,7 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
         pull: Boolean,
     ) {
         this.pages = pages
+        this.touch = touch
         engine.pages = pages
         engine.touch = touch
         engine.setSpec(spec, bounce, speed)
@@ -252,9 +254,11 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
             pagePosition = 0f
             return
         }
-        for (n in PRESS_AT.indices) {
-            if (before < PRESS_AT[n] && now >= PRESS_AT[n]) {
-                engine.press(PRESS_TILE[n], n % 2 == 0)
+        if (touch != QsMotionTouch.STOCK) {
+            for (n in PRESS_AT.indices) {
+                if (before < PRESS_AT[n] && now >= PRESS_AT[n]) {
+                    engine.press(PRESS_TILE[n], n % 2 == 0)
+                }
             }
         }
         pagePosition =

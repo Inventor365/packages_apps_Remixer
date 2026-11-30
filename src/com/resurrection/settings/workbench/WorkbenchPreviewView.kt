@@ -16,7 +16,6 @@ import android.view.View
 import com.android.internal.dynamicanimation.animation.FloatValueHolder
 import com.android.internal.dynamicanimation.animation.SpringAnimation
 import com.android.internal.dynamicanimation.animation.SpringForce
-import com.android.internal.rr.RemixMotion
 import com.android.systemui.rr.workbench.WorkbenchInsets
 import com.android.systemui.rr.workbench.WorkbenchLayout
 import com.android.systemui.rr.workbench.WorkbenchMotion
@@ -110,8 +109,7 @@ constructor(context: Context, attrs: AttributeSet? = null) : View(context, attrs
         val nextWindows = windows.coerceIn(WINDOWS_FLAT, WINDOWS_TILTED)
         val sideChanged = this.side != side
         val changed = from.isEmpty() || sideChanged || this.windows != nextWindows
-        val motionAllowed =
-            ValueAnimator.areAnimatorsEnabled() && !RemixMotion.reduceMotion(context)
+        val motionAllowed = ValueAnimator.areAnimatorsEnabled()
         this.side = side
         this.windows = nextWindows
         alpha = if (featureEnabled) 1f else OFF_ALPHA

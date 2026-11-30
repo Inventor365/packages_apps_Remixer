@@ -16,7 +16,6 @@
     <string name="qs_motion_pull_summary">The motion begins under your finger</string>
     <string name="qs_motion_paused_saver">Paused while Battery Saver is on</string>
     <string name="qs_motion_paused_animations">Off while animations are removed</string>
-    <string name="qs_motion_paused_reduced">Off while Reduce motion is on</string>
 
     <string name="qs_motion_stock">Stock</string>
     <string name="qs_motion_wobbly">Wobbly</string>
@@ -27,7 +26,6 @@
     <string name="qs_motion_deal">Deal</string>
     <string name="qs_motion_flap">Flap board</string>
     <string name="qs_motion_pulse">Pulse</string>
-    <string name="qs_motion_origin">Origin</string>
     <string name="qs_motion_mix">Your mix</string>
     <string name="qs_motion_mix_summary">Pick a shape, an order and a feel below</string>
 
@@ -40,7 +38,6 @@
     <string name="qs_motion_deal_tag">Dealt from a deck</string>
     <string name="qs_motion_flap_tag">Flips like a board</string>
     <string name="qs_motion_pulse_tag">Lands with a heartbeat</string>
-    <string name="qs_motion_origin_tag">Grows in, swells to a touch</string>
 
     <string name="qs_motion_pages_slide">Slide</string>
     <string name="qs_motion_pages_depth">Depth</string>

@@ -19,7 +19,6 @@ import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.graphics.ColorUtils
-import com.android.internal.rr.RemixMotion
 import com.android.settings.R
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 import com.android.systemui.rr.workbench.WorkbenchSide
@@ -149,7 +148,6 @@ class WorkbenchActivity : CollapsingToolbarBaseActivity() {
             KEY_LAYOUT,
             KEY_WINDOWS,
             KEY_RECENTS,
-            RemixMotion.REDUCE_MOTION,
         )) {
             resolver.registerContentObserver(
                 Settings.System.getUriFor(key),

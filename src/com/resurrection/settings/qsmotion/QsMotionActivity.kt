@@ -18,7 +18,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
-import com.android.internal.rr.RemixMotion
 import com.android.settings.R
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity
 import com.android.systemui.rr.qsmotion.QsMotionFeel
@@ -227,7 +226,7 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
 
     private fun choose(spec: QsMotionSpec) {
         this.spec = spec
-        if (spec.id != QsMotionSpec.MIX && spec.shape in QsMotionShape.MIXABLE) {
+        if (spec.id != QsMotionSpec.MIX) {
             shape = spec.shape
             order = spec.order
             feel = spec.feel
@@ -287,7 +286,6 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
             getSystemService(PowerManager::class.java).isPowerSaveMode ->
                 R.string.qs_motion_paused_saver
             !ValueAnimator.areAnimatorsEnabled() -> R.string.qs_motion_paused_animations
-            RemixMotion.reduceMotion(this) -> R.string.qs_motion_paused_reduced
             else -> 0
         }
 
@@ -321,7 +319,7 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
             QsMotionShape.of(parts.getOrNull(0))?.takeIf { it in QsMotionShape.MIXABLE } ?: shape
         order = QsMotionOrder.of(parts.getOrNull(1)) ?: order
         feel = QsMotionFeel.of(parts.getOrNull(2)) ?: feel
-        if (spec.id != QsMotionSpec.MIX && !spec.stock && spec.shape in QsMotionShape.MIXABLE) {
+        if (spec.id != QsMotionSpec.MIX && !spec.stock) {
             shape = spec.shape
             order = spec.order
             feel = spec.feel
@@ -356,7 +354,6 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
                 R.string.qs_motion_deal,
                 R.string.qs_motion_flap,
                 R.string.qs_motion_pulse,
-                R.string.qs_motion_origin,
             )
         private val TAGS =
             intArrayOf(
@@ -369,7 +366,6 @@ class QsMotionActivity : CollapsingToolbarBaseActivity() {
                 R.string.qs_motion_deal_tag,
                 R.string.qs_motion_flap_tag,
                 R.string.qs_motion_pulse_tag,
-                R.string.qs_motion_origin_tag,
             )
         private val PAGES =
             intArrayOf(
