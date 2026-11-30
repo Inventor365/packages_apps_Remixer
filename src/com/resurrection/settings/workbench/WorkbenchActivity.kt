@@ -183,7 +183,7 @@ class WorkbenchActivity : CollapsingToolbarBaseActivity() {
     }
 
     private fun chips(vararg entries: Pair<Int, Int>) {
-        val inflater = LayoutInflater.from(this)
+        val inflater = LayoutInflater.from(windowChips.context)
         entries.forEach { (label, value) ->
             val chip = inflater.inflate(R.layout.remixer_font_chip, windowChips, false) as Chip
             chip.id = View.generateViewId()
