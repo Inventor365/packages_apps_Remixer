@@ -3,6 +3,7 @@ package com.resurrection.settings;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
@@ -102,6 +103,9 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 com.android.internal.R.bool.config_pocketModeSupported));
         removeUnless("remixer_quick_launch", QuickLaunchActivity.isSupported(context));
         removeUnless("remixer_aod", AodSettings.isAvailable(context));
+        removeUnless("misc_flash_call", context.getPackageManager()
+                .hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH));
+        bindFlashOnCall();
 
         bindVisibility("status_bar_clock_date_display", value -> !"0".equals(value),
                 "status_bar_clock_date_position", "status_bar_clock_date_style",
@@ -138,6 +142,30 @@ public class RemixerSection extends SettingsPreferenceFragment {
         };
         apply.accept(list.getValue());
         list.setOnPreferenceChangeListener((preference, value) -> {
+            apply.accept((String) value);
+            return true;
+        });
+    }
+
+    private void bindFlashOnCall() {
+        final ListPreference mode = findPreference("flashlight_on_call");
+        final Preference dnd = findPreference("flashlight_on_call_ignore_dnd");
+        final Preference rate = findPreference("flashlight_on_call_rate");
+        if (mode == null || dnd == null || rate == null) {
+            return;
+        }
+        final Consumer<String> apply = value -> {
+            int level = 0;
+            try {
+                level = Integer.parseInt(value);
+            } catch (NumberFormatException ignored) {
+            }
+            rate.setVisible(level > 0);
+            // An audible ringer is already silenced by Do Not Disturb.
+            dnd.setVisible(level > 1);
+        };
+        apply.accept(mode.getValue());
+        mode.setOnPreferenceChangeListener((preference, value) -> {
             apply.accept((String) value);
             return true;
         });

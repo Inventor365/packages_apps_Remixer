@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="misc_category_flash_call">Incoming calls</string>
+    <string name="flashlight_on_call_title">Blink flashlight on incoming call</string>
+    <string name="flashlight_on_call_ignore_dnd_title">Ignore Do Not Disturb</string>
+    <string name="flashlight_on_call_ignore_dnd_summary">Blink even when Do Not Disturb is active</string>
+    <string name="flashlight_on_call_rate_title">Blink rate</string>
+    <string name="flashlight_on_call_rate_value">%1$d Hz</string>
+
+    <string-array name="flashlight_on_call_entries">
+        <item>Disabled</item>
+        <item>When ringing</item>
+        <item>When ringer is silent</item>
+        <item>When entirely silent (no ringer or vibration)</item>
+        <item>Always</item>
+    </string-array>
+    <string-array name="flashlight_on_call_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+</resources>
