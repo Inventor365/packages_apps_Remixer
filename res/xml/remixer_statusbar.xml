@@ -222,4 +222,26 @@
             app:valueFormat="@string/statusbar_extra_padding_value" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="sb_privacy_indicators_category"
+        android:title="@string/sb_privacy_indicators_category">
+
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="enable_camera_privacy_indicator"
+            android:title="@string/sb_mic_camera_indicator_title"
+            android:summary="@string/sb_mic_camera_indicator_summary"
+            android:defaultValue="true" />
+
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="enable_location_privacy_indicator"
+            android:title="@string/sb_location_indicator_title"
+            android:summary="@string/sb_location_indicator_summary"
+            android:defaultValue="true" />
+
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="enable_projection_privacy_indicator"
+            android:title="@string/sb_projection_indicator_title"
+            android:summary="@string/sb_projection_indicator_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
 </PreferenceScreen>

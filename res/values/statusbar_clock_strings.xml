@@ -155,4 +155,13 @@
     <!-- RR Flatline beside the time -->
     <string name="sb_clock_flatline_title">Flatline beside the time</string>
     <string name="sb_clock_flatline_summary">RR\u2019s heartbeat line inside the chip: beats with music, spikes when a notification lands</string>
+
+    <!-- Privacy indicators -->
+    <string name="sb_privacy_indicators_category">Privacy indicators</string>
+    <string name="sb_mic_camera_indicator_title">Mic and camera indicator</string>
+    <string name="sb_mic_camera_indicator_summary">Show an indicator when an app uses the mic or camera</string>
+    <string name="sb_location_indicator_title">Location indicator</string>
+    <string name="sb_location_indicator_summary">Show an indicator when an app uses location</string>
+    <string name="sb_projection_indicator_title">Screen sharing indicator</string>
+    <string name="sb_projection_indicator_summary">Show an indicator when the screen is shared or recorded</string>
 </resources>
