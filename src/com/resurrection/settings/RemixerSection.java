@@ -5,7 +5,9 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.GradientDrawable;
+import android.hardware.display.AmbientDisplayConfiguration;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -21,15 +23,18 @@ import com.android.settings.display.CustomizableLockScreenUtils;
 import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.LayoutPreference;
 import com.resurrection.settings.aod.AodSettings;
+import com.resurrection.settings.charging.ChargingAnimationActivity;
+import com.resurrection.settings.charging.ChargingEffectsActivity;
+import com.resurrection.settings.haptics.HapticRemixActivity;
 import com.resurrection.settings.homepage.HomepageStyle;
+import com.resurrection.settings.volume.VolumePanelActivity;
+
+import lineageos.hardware.LineageHardwareManager;
+import lineageos.hardware.TouchscreenGesture;
 
 import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
-import com.resurrection.settings.haptics.HapticRemixActivity;
-import com.resurrection.settings.charging.ChargingAnimationActivity;
-import com.resurrection.settings.charging.ChargingEffectsActivity;
-import com.resurrection.settings.volume.VolumePanelActivity;
 
 /**
  * One Remixer section, picked by the "section" extra of its hub entry: a banner in the
@@ -103,6 +108,8 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 com.android.internal.R.bool.config_pocketModeSupported));
         removeUnless("remixer_quick_launch", QuickLaunchActivity.isSupported(context));
         removeUnless("remixer_aod", AodSettings.isAvailable(context));
+        removeUnless("doze_tap_gesture_ambient", tapAmbientAvailable(context));
+        bindTapAmbient();
         removeUnless("misc_flash_call", context.getPackageManager()
                 .hasSystemFeature(PackageManager.FEATURE_CAMERA_FLASH));
         bindFlashOnCall();
@@ -303,6 +310,51 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 RemixerHubView.hsl(hue, 0.7f * sat, 0.14f));
         ((TextView) banner.findViewById(R.id.remixer_section_title)).setText(section.title);
         ((TextView) banner.findViewById(R.id.remixer_section_summary)).setText(section.summary);
+    }
+
+    /**
+     * Tap-to-ambient is the Evolution/Lunaris doze setting. Phones with a doze tap sensor
+     * honor it in SystemUI. OnePlus reports the tap as a touchscreen gesture instead, so
+     * the switch stays available when that gesture exists.
+     */
+    private static boolean tapAmbientAvailable(Context context) {
+        if (new AmbientDisplayConfiguration(context).tapSensorAvailable()) {
+            return true;
+        }
+        try {
+            final LineageHardwareManager hardware = LineageHardwareManager.getInstance(context);
+            if (!hardware.isSupported(LineageHardwareManager.FEATURE_TOUCHSCREEN_GESTURES)) {
+                return false;
+            }
+            final TouchscreenGesture[] gestures = hardware.getTouchscreenGestures();
+            if (gestures == null) {
+                return false;
+            }
+            for (TouchscreenGesture gesture : gestures) {
+                if ("Single tap".equals(gesture.name)) {
+                    return true;
+                }
+            }
+        } catch (RuntimeException ignored) {
+        }
+        return false;
+    }
+
+    private void bindTapAmbient() {
+        final Preference tap = findPreference("doze_tap_gesture_ambient");
+        if (tap == null) {
+            return;
+        }
+        tap.setOnPreferenceChangeListener((preference, value) -> {
+            if (Boolean.TRUE.equals(value)) {
+                // The doze path only pulses when tap-to-check and doze itself are on.
+                Settings.Secure.putInt(getContext().getContentResolver(),
+                        Settings.Secure.DOZE_TAP_SCREEN_GESTURE, 1);
+                Settings.Secure.putInt(getContext().getContentResolver(),
+                        Settings.Secure.DOZE_ENABLED, 1);
+            }
+            return true;
+        });
     }
 
     private Intent intentFor(String key) {

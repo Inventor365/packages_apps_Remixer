@@ -17,6 +17,12 @@
         android:title="@string/aod_title"
         android:fragment="com.resurrection.settings.aod.AodSettings" />
 
+    <lineageos.preference.SecureSettingSwitchPreference
+        android:key="doze_tap_gesture_ambient"
+        android:title="@string/lockscreen_tap_ambient_title"
+        android:summary="@string/lockscreen_tap_ambient_summary"
+        android:defaultValue="false" />
+
     <Preference
         android:key="remixer_nightstand"
         android:title="@string/nightstand_title"

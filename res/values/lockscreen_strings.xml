@@ -8,4 +8,6 @@
     <string name="pocket_mode_summary">While the proximity sensor is covered, the screen doesn\'t wake up and ignores touches</string>
     <string name="screen_on_time_title">Screen-on time</string>
     <string name="screen_on_time_summary">Show screen-on time since the last full charge on the lock screen while charging and on the Battery Saver tile</string>
+    <string name="lockscreen_tap_ambient_title">Tap to show ambient</string>
+    <string name="lockscreen_tap_ambient_summary">A tap while the screen is off shows the ambient display instead of waking the phone</string>
 </resources>
