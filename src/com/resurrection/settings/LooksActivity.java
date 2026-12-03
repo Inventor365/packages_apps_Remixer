@@ -743,6 +743,8 @@ public class LooksActivity extends CollapsingToolbarBaseActivity {
             look.put("haptic_assign", new JSONObject(assign != null ? assign : "{}"));
             String wallpaper = currentWallpaper();
             if (wallpaper != null) look.put("wallpaper", wallpaper);
+            look.put("depth", Settings.System.getIntForUser(getContentResolver(),
+                    com.android.internal.util.rr.DepthWallpaper.KEY, 0, UserHandle.USER_CURRENT));
             int boot = SystemProperties.getInt(BOOT_PROP, 0);
             String[] boots = getResources().getStringArray(R.array.boot_animation_names);
             if (boot >= 0 && boot < boots.length - 1) look.put("boot", boot);

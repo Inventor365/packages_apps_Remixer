@@ -76,6 +76,11 @@
             android:label="@string/workbench_settings_title" />
 
         <activity
+            android:name=".depth.DepthActivity"
+            android:exported="false"
+            android:label="@string/remixer_depth" />
+
+        <activity
             android:name=".BootAnimationActivity"
             android:exported="false"
             android:label="@string/remixer_boot_animation" />

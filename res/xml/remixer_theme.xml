@@ -43,6 +43,11 @@
         android:summary="@string/remixer_wallpapers_summary" />
 
     <Preference
+        android:key="remixer_depth"
+        android:title="@string/remixer_depth"
+        android:summary="@string/remixer_depth_summary" />
+
+    <Preference
         android:key="remixer_boot_animation"
         android:title="@string/remixer_boot_animation" />
 

@@ -21,6 +21,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.settings.R;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
 
+import com.android.internal.util.rr.DepthWallpaper;
+
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.io.InputStream;
@@ -123,6 +125,9 @@ public class WallpaperActivity extends CollapsingToolbarBaseActivity {
                             LooksActivity.WALLPAPER_ID, id, android.os.UserHandle.USER_CURRENT);
                 }
                 ok = true;
+                if ((which & WallpaperManager.FLAG_LOCK) != 0 && DepthWallpaper.enabled(this)) {
+                    DepthWallpaper.requestRecut(this);
+                }
             } catch (Exception e) {
                 ok = false;
             }

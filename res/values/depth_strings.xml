@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="remixer_depth">Depth</string>
+    <string name="remixer_depth_summary">Subject over the clock</string>
+    <string name="depth_feature">Depth</string>
+    <string name="depth_feature_summary">Cut the person or pet from the wallpaper and sit them over the clock</string>
+    <string name="depth_stage_off">Depth is off</string>
+    <string name="depth_stage_on">Subject over the clock</string>
+    <string name="depth_stage_empty">No subject found</string>
+    <string name="depth_stage_off_tag">The clock sits on the wallpaper, same as today.</string>
+    <string name="depth_stage_on_tag">The person sits on the lock screen.</string>
+    <string name="depth_stage_empty_tag">Use a photo with a clear person or pet.</string>
+    <string name="depth_show_on">Show on</string>
+    <string name="depth_show_lock">Lock</string>
+    <string name="depth_show_home">Home</string>
+    <string name="depth_show_both">Both</string>
+    <string name="depth_later">Later</string>
+    <string name="depth_subject">Subject</string>
+    <string name="depth_recut">Recut subject</string>
+    <string name="depth_recut_summary">Run the cut-out again on this wallpaper</string>
+    <string name="depth_recut_empty_summary">Use a photo with a clear person or pet.</string>
+    <string name="depth_recut_action">Recut</string>
+    <string name="depth_looks_note">Looks will remember this switch.</string>
+    <string name="depth_hint">Overlap the subject with the lower half of the clock. Home comes later.</string>
+    <string name="depth_no_subject">No subject found</string>
+    <string name="depth_save_failed">Could not save that Depth setting</string>
+</resources>

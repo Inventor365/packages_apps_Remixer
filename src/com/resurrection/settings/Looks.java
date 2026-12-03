@@ -12,6 +12,7 @@ import android.os.SystemProperties;
 import android.os.UserHandle;
 import android.provider.Settings;
 
+import com.android.internal.util.rr.DepthWallpaper;
 import com.android.internal.util.rr.Utils;
 import com.android.settings.R;
 import com.android.systemui.rr.qsmotion.QsMotionSettings;
@@ -264,6 +265,10 @@ public final class Looks {
             if (parts[P_BOOT] && look.has("boot")) {
                 SystemProperties.set(BOOT_PROP, String.valueOf(look.getInt("boot")));
             }
+            if (look.has("depth")) {
+                putSystem(context, DepthWallpaper.KEY, look.getInt("depth"));
+                if (look.getInt("depth") == 1) DepthWallpaper.requestRecut(context);
+            }
             if (parts[P_WALLPAPER] && look.has("wallpaper")) {
                 String wallpaper = look.getString("wallpaper");
                 Context app = context.getApplicationContext();
@@ -318,6 +323,9 @@ public final class Looks {
                         UserHandle.USER_CURRENT);
                 Settings.System.putIntForUser(context.getContentResolver(), WALLPAPER_ID, id,
                         UserHandle.USER_CURRENT);
+            }
+            if (DepthWallpaper.enabled(context)) {
+                DepthWallpaper.requestRecut(context);
             }
         } catch (Exception e) {
             // The rest of the look still applies.
