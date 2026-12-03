@@ -4,6 +4,7 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/island_title">
 
     <lineageos.preference.SystemSettingSwitchPreference
@@ -11,6 +12,30 @@
         android:title="@string/island_show"
         android:summary="@string/island_summary"
         android:defaultValue="true" />
+
+    <PreferenceCategory
+        android:key="island_size_category"
+        android:title="@string/island_size"
+        android:dependency="rr_island">
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_island_pill"
+            android:title="@string/island_pill"
+            android:summary="@string/island_pill_summary"
+            android:defaultValue="100"
+            android:max="140"
+            app:min="70"
+            app:updatesContinuously="true"
+            app:showSeekBarValue="true" />
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_island_lens"
+            android:title="@string/island_lens"
+            android:summary="@string/island_lens_summary"
+            android:defaultValue="100"
+            android:max="140"
+            app:min="70"
+            app:updatesContinuously="true"
+            app:showSeekBarValue="true" />
+    </PreferenceCategory>
 
     <PreferenceCategory
         android:key="island_look_category"

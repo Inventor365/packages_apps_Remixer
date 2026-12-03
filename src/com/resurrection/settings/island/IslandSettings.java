@@ -36,7 +36,10 @@ public class IslandSettings extends SettingsPreferenceFragment {
     private static final String DUO = "rr_island_duo";
     private static final String CALM_BARS = "rr_island_calm_bars";
     private static final String PHOTO_FIRST = "rr_island_photo_first";
-    private static final String[] STAGE_KEYS = {ENABLED, LOOK, RIM, DUO, CALM_BARS, PHOTO_FIRST};
+    private static final String PILL = "rr_island_pill";
+    private static final String LENS = "rr_island_lens";
+    private static final String[] STAGE_KEYS = {
+            ENABLED, LOOK, RIM, DUO, CALM_BARS, PHOTO_FIRST, PILL, LENS};
     /** The sample menu's first id, for all of them; each sample follows in order. */
     private static final int MENU_ALL = 1;
     private static final int STAGE_RIPPLE = 0x33FFFFFF;
@@ -139,6 +142,7 @@ public class IslandSettings extends SettingsPreferenceFragment {
         mPreview.setDuo(get(DUO, 1) != 0);
         mPreview.setCalmBars(get(CALM_BARS, 0) != 0);
         mPreview.setPhotoFirst(get(PHOTO_FIRST, 1) != 0);
+        mPreview.setSize(get(PILL, 100), get(LENS, 100));
         mPreview.setAlpha(get(ENABLED, 1) != 0 ? 1f : 0.4f);
     }
 
