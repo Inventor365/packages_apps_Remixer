@@ -313,7 +313,7 @@ public class RemixerSection extends SettingsPreferenceFragment {
     }
 
     /**
-     * Tap-to-ambient is the Evolution/Lunaris doze setting. Phones with a doze tap sensor
+     * Tap-to-ambient is the doze setting. Phones with a doze tap sensor
      * honor it in SystemUI. OnePlus reports the tap as a touchscreen gesture instead, so
      * the switch stays available when that gesture exists.
      */

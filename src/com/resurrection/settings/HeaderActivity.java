@@ -66,8 +66,8 @@ import java.util.concurrent.Executors;
 import java.util.function.IntConsumer;
 
 /**
- * Quick settings header image. The setting names match Evolution's header screen;
- * SystemUI's StatusBarHeaderMachine draws the result.
+ * Quick settings header image. The stored keys are enable, provider, pack, image,
+ * height, and shadow.
  */
 public class HeaderActivity extends CollapsingToolbarBaseActivity {
     private static final String PROVIDER_DAYLIGHT = "daylight";
