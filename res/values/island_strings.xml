@@ -18,6 +18,7 @@
     <string name="island_rim">Rim colour</string>
     <string name="island_apply">Apply</string>
     <string name="island_applied">Applied</string>
+    <string name="island_sweep">Sweep</string>
     <string name="island_motion">Motion</string>
     <string name="island_motion_summary">When you go home from its app</string>
     <string name="island_duo">Duo</string>

@@ -25,6 +25,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
+import com.android.systemui.rr.island.render.IslandPreviewView;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -126,6 +127,15 @@ public class IslandLookPreference extends Preference {
         update();
     }
 
+    private static void sweep(View anchor) {
+        final View preview = anchor.getRootView().findViewById(R.id.island_preview);
+        if (preview instanceof IslandPreviewView) {
+            ((IslandPreviewView) preview).triggerSweep();
+        } else {
+            IslandPreviewView.triggerActiveSweep();
+        }
+    }
+
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
@@ -166,6 +176,16 @@ public class IslandLookPreference extends Preference {
                 ui.ripple);
         mApply.setOnClickListener(v -> apply());
         mApply.setAlpha(enabled ? 1f : 0.5f);
+
+        final TextView sweep = (TextView) holder.findViewById(R.id.island_sweep);
+        sweep.setTypeface(Typeface.create(Typeface.DEFAULT, 600, false));
+        sweep.setTextColor(ui.text);
+        ui.setPillBackground(sweep, ColorStateList.valueOf(Color.TRANSPARENT),
+                ColorStateList.valueOf(ui.outline), 48, ui.ripple);
+        sweep.setEnabled(enabled);
+        sweep.setAlpha(enabled ? 1f : 0.5f);
+        sweep.setOnClickListener(IslandLookPreference::sweep);
+
         update();
     }
 
