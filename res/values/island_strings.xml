@@ -22,7 +22,13 @@
     <string name="island_motion_summary">When you go home from its app</string>
     <string name="island_duo">Duo</string>
     <string name="island_duo_summary">A second activity splits off as a bubble</string>
+    <string name="island_card_pager">Swipe between open cards</string>
+    <string name="island_card_pager_summary">Cycle all active activities inside an open card</string>
+    <string name="island_sweep_glow">Status sweep glow</string>
+    <string name="island_sweep_glow_summary">Brief 1.2 s edge light on arrival and track change</string>
+    <string name="island_bubble_swipe">Bubble sideways swipe</string>
     <string name="island_shows">What shows</string>
+    <string name="island_shows_ringer">Ringer</string>
     <string name="island_calls_messages">Calls and messages</string>
     <string name="island_photo_first">Photo first</string>
     <string name="island_photo_first_summary">A caller\'s or sender\'s photo for 3 s, then the app icon</string>
@@ -30,6 +36,15 @@
     <string name="island_messages_popup_summary">Conversations show in the island, not as a heads-up</string>
     <string name="island_message_preview">Message preview</string>
     <string name="island_message_preview_summary">Show what the message says, not just who sent it</string>
+    <string name="island_all_popups">All pop-up notifications</string>
+    <string name="island_all_popups_summary">Route heads-up alerts into the island using the safe filter</string>
+    <string name="island_extras">Card extras</string>
+    <string name="island_music_art_blur">Blurred album backdrop</string>
+    <string name="island_music_art_blur_summary">Soft cover art tint behind the Music card</string>
+    <string name="island_charging_persistent">Keep while charging</string>
+    <string name="island_charging_persistent_summary">Stay in the status bar until unplugged</string>
+    <string name="island_buds_persistent">Keep earbuds in island</string>
+    <string name="island_buds_persistent_summary">Off shows a brief connect toast; on stays while connected</string>
     <string name="island_battery">Battery</string>
     <string name="island_calm_bars">Calm bars</string>
     <string name="island_calm_bars_summary">Music bars hold still in the album colour</string>
@@ -59,6 +74,15 @@
         <item>Absorb</item>
         <item>Off</item>
     </string-array>
+    <!-- rr_island_bubble_swipe 0 to 1 -->
+    <string-array name="island_bubble_swipe_entries">
+        <item>Dismiss</item>
+        <item>Swap with main pill</item>
+    </string-array>
+    <string-array name="island_bubble_swipe_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
     <!-- The stage's samples, in the order of IslandPreviewView's SAMPLE_ constants -->
     <string-array name="island_samples">
         <item>Music</item>
@@ -76,14 +100,20 @@
         <item>Messages</item>
         <item>Calls</item>
         <item>Timers</item>
+        <item>Stopwatch</item>
+        <item>Screen record</item>
         <item>Charging</item>
-        <item>Scores</item>
+        <item>Live scores</item>
         <item>Navigation</item>
         <item>Live Updates</item>
-        <item>Recording</item>
+        <item>Voice rec</item>
         <item>Unlock</item>
         <item>Alert slider</item>
         <item>Flashlight</item>
         <item>Downloads</item>
+        <item>Earbuds</item>
+        <item>Hotspot</item>
+        <item>VPN</item>
+        <item>Now Playing</item>
     </string-array>
 </resources>

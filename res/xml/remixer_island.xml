@@ -57,6 +57,23 @@
             android:title="@string/island_duo"
             android:summary="@string/island_duo_summary"
             android:defaultValue="true" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_card_pager"
+            android:title="@string/island_card_pager"
+            android:summary="@string/island_card_pager_summary"
+            android:defaultValue="true" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_sweep_glow"
+            android:title="@string/island_sweep_glow"
+            android:summary="@string/island_sweep_glow_summary"
+            android:defaultValue="true" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_bubble_swipe"
+            android:title="@string/island_bubble_swipe"
+            android:entries="@array/island_bubble_swipe_entries"
+            android:entryValues="@array/island_bubble_swipe_values"
+            android:summary="%s"
+            android:defaultValue="0" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -86,6 +103,32 @@
             android:title="@string/island_message_preview"
             android:summary="@string/island_message_preview_summary"
             android:defaultValue="true" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_all_popups"
+            android:title="@string/island_all_popups"
+            android:summary="@string/island_all_popups_summary"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="island_extras_category"
+        android:title="@string/island_extras"
+        android:dependency="rr_island">
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_music_art_blur"
+            android:title="@string/island_music_art_blur"
+            android:summary="@string/island_music_art_blur_summary"
+            android:defaultValue="true" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_charging_persistent"
+            android:title="@string/island_charging_persistent"
+            android:summary="@string/island_charging_persistent_summary"
+            android:defaultValue="false" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_buds_persistent"
+            android:title="@string/island_buds_persistent"
+            android:summary="@string/island_buds_persistent_summary"
+            android:defaultValue="false" />
     </PreferenceCategory>
 
     <PreferenceCategory
