@@ -37,8 +37,8 @@ public class UdfpsActivity extends CollapsingToolbarBaseActivity {
     public static final String KIND_ICON = "icon";
     public static final String KIND_ANIMATION = "animation";
     private static final String EXTRA_KIND = "kind";
-    private static final String ICONS_PACKAGE = "org.evolution.udfps.icons";
-    private static final String ANIMATIONS_PACKAGE = "org.evolution.udfps.animations";
+    private static final String ICONS_PACKAGE = "com.resurrection.udfps.icons";
+    private static final String ANIMATIONS_PACKAGE = "com.resurrection.udfps.animations";
     private static final int ICON_SPAN = 3;
     private static final int ANIMATION_SPAN = 2;
     // Preview frame sizes in dp; the swatch sits 12dp inside the selection ring.
