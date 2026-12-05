@@ -19,6 +19,7 @@ import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.resurrection.settings.ClockFaceActivity;
+import com.resurrection.settings.RemixerSection;
 import com.resurrection.settings.nightstand.NightstandSettings;
 
 import java.util.ArrayList;
@@ -77,7 +78,7 @@ public class AodSettings extends SettingsPreferenceFragment {
                     UserHandle.USER_CURRENT);
         }
         AmbientDisplayConfiguration config = new AmbientDisplayConfiguration(context);
-        if (mode >= 0 && mode < MODE_NAMES.length && supported(config, mode)
+        if (mode >= 0 && mode < MODE_NAMES.length && supported(context, config, mode)
                 && mode != mode(context)) {
             apply(context, config, mode);
         }
@@ -101,7 +102,7 @@ public class AodSettings extends SettingsPreferenceFragment {
         AmbientDisplayConfiguration config = new AmbientDisplayConfiguration(context);
         int user = UserHandle.USER_CURRENT;
         boolean on = config.alwaysOnEnabled(user);
-        boolean gesture = config.tapGestureAmbient(user) || config.pickupGestureAmbient(user);
+        boolean gesture = tapAmbient(context, config, user) || config.pickupGestureAmbient(user);
         int mode = Settings.System.getIntForUser(context.getContentResolver(), KEY_MODE,
                 MODE_SETTINGS, user);
         boolean holds = switch (mode) {
@@ -114,10 +115,22 @@ public class AodSettings extends SettingsPreferenceFragment {
         return holds ? mode : MODE_SETTINGS;
     }
 
-    private static boolean supported(AmbientDisplayConfiguration config, int mode) {
+    private static boolean tapAmbient(Context context, AmbientDisplayConfiguration config,
+            int user) {
+        if (config.tapSensorAvailable()) {
+            return config.tapGestureAmbient(user);
+        }
+        return Settings.Secure.getIntForUser(context.getContentResolver(),
+                Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 0, user) != 0
+                && RemixerSection.tapAmbientAvailable(context);
+    }
+
+    private static boolean supported(Context context, AmbientDisplayConfiguration config,
+            int mode) {
         return switch (mode) {
             case MODE_ALL_DAY, MODE_SCHEDULED -> config.alwaysOnAvailable();
-            case MODE_TAP_LIFT -> config.tapSensorAvailable() || config.dozePickupSensorAvailable();
+            case MODE_TAP_LIFT -> RemixerSection.tapAmbientAvailable(context)
+                    || config.dozePickupSensorAvailable();
             case MODE_NOTIFICATIONS -> config.pulseOnNotificationAvailable();
             default -> true;
         };
@@ -144,7 +157,7 @@ public class AodSettings extends SettingsPreferenceFragment {
         List<CharSequence> entries = new ArrayList<>();
         List<CharSequence> values = new ArrayList<>();
         for (int mode = 0; mode < MODE_NAMES.length; mode++) {
-            if (supported(mConfig, mode)) {
+            if (supported(getContext(), mConfig, mode)) {
                 entries.add(getString(MODE_NAMES[mode]));
                 values.add(String.valueOf(mode));
             }
@@ -194,9 +207,12 @@ public class AodSettings extends SettingsPreferenceFragment {
             case MODE_SCHEDULED -> putSecure(context, Settings.Secure.DOZE_ALWAYS_ON, 0);
             case MODE_TAP_LIFT -> {
                 putSecure(context, Settings.Secure.DOZE_ALWAYS_ON, 0);
-                if (config.tapSensorAvailable()) {
+                if (RemixerSection.tapAmbientAvailable(context)) {
                     putSecure(context, Settings.Secure.DOZE_TAP_SCREEN_GESTURE, 1);
                     putSecure(context, Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 1);
+                    if (!config.tapSensorAvailable()) {
+                        putSecure(context, Settings.Secure.DOZE_ENABLED, 1);
+                    }
                 }
                 if (config.dozePickupSensorAvailable()) {
                     putSecure(context, Settings.Secure.DOZE_PICK_UP_GESTURE, 1);

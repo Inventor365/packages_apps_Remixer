@@ -15,6 +15,7 @@ import android.widget.Toast;
 import androidx.core.graphics.ColorUtils;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
+import androidx.preference.TwoStatePreference;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
@@ -197,6 +198,11 @@ public class RemixerSection extends SettingsPreferenceFragment {
         if (qsStyle != null) {
             qsStyle.setSummary(QsStyleActivity.currentName(getContext()));
         }
+        final TwoStatePreference tapAmbient = findPreference("doze_tap_gesture_ambient");
+        if (tapAmbient != null) {
+            tapAmbient.setChecked(Settings.Secure.getInt(getContext().getContentResolver(),
+                    Settings.Secure.DOZE_TAP_GESTURE_AMBIENT, 0) != 0);
+        }
         final Preference qsMotion = findPreference("remixer_qs_motion");
         if (qsMotion != null) {
             qsMotion.setSummary(com.resurrection.settings.qsmotion.QsMotionActivity
@@ -317,7 +323,7 @@ public class RemixerSection extends SettingsPreferenceFragment {
      * honor it in SystemUI. OnePlus reports the tap as a touchscreen gesture instead, so
      * the switch stays available when that gesture exists.
      */
-    private static boolean tapAmbientAvailable(Context context) {
+    public static boolean tapAmbientAvailable(Context context) {
         if (new AmbientDisplayConfiguration(context).tapSensorAvailable()) {
             return true;
         }
