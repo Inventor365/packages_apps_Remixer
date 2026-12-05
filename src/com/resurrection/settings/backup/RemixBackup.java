@@ -93,9 +93,10 @@ public final class RemixBackup {
     private static final String[] SECURE_KEYS = {THEME, "rr_accent_shade", "rr_accent_saturation"};
     /** The clock face page's settings. */
     private static final String SECURE_PREFIX = "lock_screen_custom_clock_";
-    /** Not choices: history, and what System UI writes for Launcher3 while the island shows. */
+    /** Not choices: history, and the state System UI keeps for itself and for Launcher3. */
     private static final Set<String> NEVER = Set.of("charge_report_history", "rr_ember_unlocked",
-            "rr_island_owner", "rr_island_bounds");
+            "rr_island_owner", "rr_island_bounds", "rr_aod_active", "rr_aod_prev",
+            "rr_nightstand_active", "rr_nightstand_prev_aod", "rr_nightstand_prev_face");
     private static final String NEVER_PREFIX = "rr_backup_";
 
     private static final String WEEKLY_PREFIX = "rr-remix-weekly-";
