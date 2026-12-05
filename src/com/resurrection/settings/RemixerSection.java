@@ -368,9 +368,6 @@ public class RemixerSection extends SettingsPreferenceFragment {
                 return new Intent(getContext(), HapticRemixActivity.class);
             case "remixer_wallpapers":
                 return new Intent(getContext(), WallpaperActivity.class);
-            case "remixer_depth":
-                return new Intent(getContext(),
-                        com.resurrection.settings.depth.DepthActivity.class);
             case "remixer_accents":
                 return new Intent(getContext(), AccentActivity.class);
             case "remixer_pulse":
