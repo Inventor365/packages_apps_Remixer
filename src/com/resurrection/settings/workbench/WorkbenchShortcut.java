@@ -13,6 +13,8 @@ import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.Log;
 
+import java.util.List;
+
 import com.android.settings.R;
 
 public final class WorkbenchShortcut {
@@ -37,6 +39,7 @@ public final class WorkbenchShortcut {
         if (!isEnabled(context)) return false;
         ShortcutManager manager = context.getSystemService(ShortcutManager.class);
         if (manager == null || !manager.isRequestPinShortcutSupported()) return false;
+        follow(context, true);
         CharSequence label = context.getString(R.string.workbench_shortcut_label);
         ShortcutInfo shortcut = new ShortcutInfo.Builder(context, SHORTCUT_ID)
                 .setIntent(new Intent(context, WorkbenchShortcutActivity.class)
@@ -50,6 +53,21 @@ public final class WorkbenchShortcut {
         } catch (IllegalArgumentException | IllegalStateException | SecurityException e) {
             Log.w(TAG, "Unable to request the Workbench shortcut", e);
             return false;
+        }
+    }
+
+    public static void follow(Context context, boolean enabled) {
+        ShortcutManager manager = context.getSystemService(ShortcutManager.class);
+        if (manager == null) return;
+        List<String> ids = List.of(SHORTCUT_ID);
+        try {
+            if (enabled) {
+                manager.enableShortcuts(ids);
+            } else {
+                manager.disableShortcuts(ids, context.getString(R.string.workbench_shortcut_off));
+            }
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            Log.w(TAG, "Unable to update the Workbench shortcut", e);
         }
     }
 

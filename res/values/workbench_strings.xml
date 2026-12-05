@@ -30,6 +30,7 @@
     <string name="workbench_add">Add</string>
     <string name="workbench_added">Added</string>
     <string name="workbench_tile_adding">Adding Workbench to quick settings</string>
+    <string name="workbench_shortcut_off">The workbench is off</string>
     <string name="workbench_shortcut_request">Choose where to put the Workbench shortcut</string>
     <string name="workbench_add_failed">Could not add that way in</string>
     <string name="workbench_save_failed">Could not save that Workbench setting</string>

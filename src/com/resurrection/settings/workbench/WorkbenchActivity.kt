@@ -116,7 +116,9 @@ class WorkbenchActivity : CollapsingToolbarBaseActivity() {
             R.string.workbench_windows_tilted to WINDOWS_TILTED,
         )
         enabledSwitch.setOnCheckedChangeListener { _, checked ->
-            if (!filling) putInt(KEY_ENABLED, if (checked) 1 else 0)
+            if (filling) return@setOnCheckedChangeListener
+            putInt(KEY_ENABLED, if (checked) 1 else 0)
+            WorkbenchShortcut.follow(this, isEnabled())
         }
         menuSwitch.setOnCheckedChangeListener { _, checked ->
             if (!filling && isEnabled()) putInt(KEY_RECENTS, if (checked) 1 else 0)
