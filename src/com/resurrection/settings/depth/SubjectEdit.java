@@ -5,6 +5,7 @@
 package com.resurrection.settings.depth;
 
 import android.graphics.Bitmap;
+import android.graphics.BitmapShader;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Matrix;
@@ -12,6 +13,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffXfermode;
+import android.graphics.Shader;
 
 import java.util.Collections;
 import java.util.List;
@@ -143,16 +145,21 @@ final class SubjectEdit {
 
     /** Keeps {@code wallpaper}'s pixels only where {@code mask} has alpha. */
     static void cut(Bitmap wallpaper, Bitmap mask) {
-        final Canvas canvas = new Canvas(wallpaper);
-        final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
-        paint.setXfermode(DST_IN);
-        if (mask.getWidth() == wallpaper.getWidth() && mask.getHeight() == wallpaper.getHeight()) {
-            canvas.drawBitmap(mask, 0, 0, paint);
-        } else {
-            canvas.drawBitmap(mask, null,
-                    new android.graphics.Rect(0, 0, wallpaper.getWidth(), wallpaper.getHeight()),
-                    paint);
+        // A decoded photo is opaque, and an ALPHA_8 bitmap drawn on its own only sets coverage,
+        // so DST_IN kept every pixel. As a shader the mask's alpha is the source alpha.
+        wallpaper.setHasAlpha(true);
+        final BitmapShader shader = new BitmapShader(mask, Shader.TileMode.CLAMP,
+                Shader.TileMode.CLAMP);
+        if (mask.getWidth() != wallpaper.getWidth() || mask.getHeight() != wallpaper.getHeight()) {
+            final Matrix matrix = new Matrix();
+            matrix.setScale(wallpaper.getWidth() / (float) mask.getWidth(),
+                    wallpaper.getHeight() / (float) mask.getHeight());
+            shader.setLocalMatrix(matrix);
         }
+        final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG);
+        paint.setShader(shader);
+        paint.setXfermode(DST_IN);
+        new Canvas(wallpaper).drawRect(0, 0, wallpaper.getWidth(), wallpaper.getHeight(), paint);
     }
 
     /**
