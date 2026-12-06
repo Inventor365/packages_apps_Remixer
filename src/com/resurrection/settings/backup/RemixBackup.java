@@ -93,10 +93,14 @@ public final class RemixBackup {
     private static final String[] SECURE_KEYS = {THEME, "rr_accent_shade", "rr_accent_saturation"};
     /** The clock face page's settings. */
     private static final String SECURE_PREFIX = "lock_screen_custom_clock_";
-    /** Not choices: history, and the state System UI keeps for itself and for Launcher3. */
+    /**
+     * Not choices: history, and the state System UI keeps for itself and for Launcher3. The
+     * depth subject's id names a cut-out only System UI holds, so it can't come back with them.
+     */
     private static final Set<String> NEVER = Set.of("charge_report_history", "rr_ember_unlocked",
             "rr_island_owner", "rr_island_bounds", "rr_aod_active", "rr_aod_prev",
-            "rr_nightstand_active", "rr_nightstand_prev_aod", "rr_nightstand_prev_face");
+            "rr_nightstand_active", "rr_nightstand_prev_aod", "rr_nightstand_prev_face",
+            "rr_depth_subject_id");
     private static final String NEVER_PREFIX = "rr_backup_";
 
     private static final String WEEKLY_PREFIX = "rr-remix-weekly-";
@@ -141,7 +145,8 @@ public final class RemixBackup {
         if (file.contains("statusbar") || file.contains("island")) {
             return R.string.backup_group_status_bar;
         }
-        if (file.contains("lockscreen") || file.contains("now_bar") || file.contains("weather")) {
+        if (file.contains("lockscreen") || file.contains("now_bar") || file.contains("weather")
+                || file.contains("depth")) {
             return R.string.backup_group_lock_screen;
         }
         if (file.contains("theme")) return R.string.backup_group_theme;
@@ -167,7 +172,7 @@ public final class RemixBackup {
             return R.string.backup_group_status_bar;
         }
         if (key.startsWith("lockscreen_") || key.startsWith("lock_screen_")
-                || key.startsWith("now_bar")
+                || key.startsWith("now_bar") || key.startsWith("rr_depth_")
                 || key.startsWith("udfps_") || key.startsWith("pocket_")
                 || key.startsWith("fp_quick_launch")) {
             return R.string.backup_group_lock_screen;
