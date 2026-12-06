@@ -13,6 +13,7 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.ColorStateList;
 import android.database.ContentObserver;
+import android.graphics.Point;
 import android.graphics.Typeface;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -35,12 +36,17 @@ import androidx.preference.Preference;
 import androidx.preference.TwoStatePreference;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
+import com.android.internal.util.rr.Utils;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.systemui.rr.depth.render.DepthClockAdjust;
+import com.android.systemui.rr.depth.render.DepthClockFace;
 import com.android.systemui.rr.depth.render.DepthClockView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.resurrection.settings.preferences.SystemSettingSeekBarPreference;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -54,8 +60,12 @@ public class DepthSettings extends SettingsPreferenceFragment {
     private static final String KEY_NOTICE = "depth_notice";
     private static final String KEY_EDIT = "depth_edit_subject";
     private static final String KEY_REMOVE = "depth_remove_subject";
+    private static final String KEY_CLOCK = "depth_clock";
+    private static final String KEY_ADJUST = "depth_adjust_clock";
     private static final String[] LOOK_KEYS = {DepthClient.ENABLED, DepthClient.FRAMING,
-            DepthClient.PARALLAX, DepthClient.FADE, DepthClient.OPACITY};
+            DepthClient.PARALLAX, DepthClient.FADE, DepthClient.OPACITY, DepthClient.CLOCK_SIZE,
+            DepthClient.CLOCK_X, DepthClient.CLOCK_Y};
+    private static final int NO_PICK = Integer.MIN_VALUE;
     /** The fade band per step, in dp, as the lock screen draws it. */
     private static final float FADE_DP = 4.6f;
     private static final int MIN_OPACITY = 20;
@@ -111,7 +121,9 @@ public class DepthSettings extends SettingsPreferenceFragment {
     private DepthClockView mClock;
     private DepthStageView mStage;
     private DepthTilt mTilt;
+    private DepthFaces mFaces;
     private TextView mStageFraming;
+    private TextView mStageSize;
     private TextView mLive;
     private TextView mTiltLabel;
     private TextView mTiltLess;
@@ -120,13 +132,24 @@ public class DepthSettings extends SettingsPreferenceFragment {
 
     private DepthNoticePreference mNotice;
     private TwoStatePreference mEnabled;
-    private DepthFramingPreference mFraming;
+    private DepthClockPreference mClockCard;
+    private Preference mAdjust;
     private DepthSegmentsPreference mParallax;
     private SystemSettingSeekBarPreference mFade;
     private SystemSettingSeekBarPreference mOpacity;
     private Preference mEdit;
     private Preference mRemove;
     private int mFramingValue = DepthClient.DEFAULT_FRAMING;
+    private int mStyle = DepthFaces.SYSTEM;
+    private int mClockSize = DepthClockAdjust.DEFAULT_SIZE;
+    private int mClockX;
+    private int mClockY;
+    /** A face picked before its picture came in, saved once it does; or NO_PICK. */
+    private int mPendingStyle = NO_PICK;
+    private int mPendingFraming;
+    private boolean mPendingRestart;
+    /** The page has been shown before, so the faces' look may have changed meanwhile. */
+    private boolean mShown;
     private int mParallaxValue = DepthClient.DEFAULT_PARALLAX;
     /** The sliders' values, which follow a drag before it is saved. */
     private int mFadeValue = DepthClient.DEFAULT_FADE;
@@ -138,14 +161,31 @@ public class DepthSettings extends SettingsPreferenceFragment {
         addPreferencesFromResource(R.xml.remixer_depth);
         mNotice = findPreference(KEY_NOTICE);
         mEnabled = findPreference(DepthClient.ENABLED);
-        mFraming = findPreference(DepthClient.FRAMING);
+        mClockCard = findPreference(KEY_CLOCK);
+        mAdjust = findPreference(KEY_ADJUST);
         mParallax = findPreference(DepthClient.PARALLAX);
         mFade = findPreference(DepthClient.FADE);
         mOpacity = findPreference(DepthClient.OPACITY);
         mEdit = findPreference(KEY_EDIT);
         mRemove = findPreference(KEY_REMOVE);
 
-        mFraming.setOnPicked(this::updateLook);
+        mClockCard.setListener(new DepthClockPreference.Listener() {
+            @Override
+            public void onEntryPicked(int entry) {
+                pickEntry(entry);
+            }
+
+            @Override
+            public void onLayerPicked(boolean inFront) {
+                put(getContext().getContentResolver(), DepthClient.FRAMING,
+                        inFront ? DepthClockFace.FRAMING_IN_FRONT : DepthClockFace.FRAMING_BEHIND);
+                updateLook();
+            }
+        });
+        mAdjust.setOnPreferenceClickListener(preference -> {
+            startActivity(new Intent(getContext(), DepthClockActivity.class));
+            return true;
+        });
         mParallax.setOnPicked(this::updateLook);
         mFade.setShowSliderValue(true);
         mFade.setLabelFormater(value -> getString(R.string.depth_dp,
@@ -201,7 +241,14 @@ public class DepthSettings extends SettingsPreferenceFragment {
         mStage.setClock(mClock);
         mStage.setContentDescription(getString(R.string.depth_stage_description));
         mStage.setOnClickListener(v -> playWake());
-        mFraming.setScene(null, mClock);
+        final Point frame = new Point();
+        DepthScene.frame(context, null, frame);
+        mFaces = new DepthFaces(context, Math.round(DepthStageView.screenHeightPx(context)
+                * frame.x / (float) frame.y));
+        mFaces.setListener(this::onFace);
+        mClockCard.setFaces(mFaces);
+        mClockCard.setScene(null, mClock);
+        mAdjust.setIcon(icon(R.drawable.depth_ic_move, mUi.accent));
         mTilt = new DepthTilt(context, (x, y) -> {
             if (mStage != null) {
                 mStage.setTilt(x, y);
@@ -210,6 +257,8 @@ public class DepthSettings extends SettingsPreferenceFragment {
 
         mStageFraming = header.findViewById(R.id.depth_stage_framing);
         stageChip(mStageFraming);
+        mStageSize = header.findViewById(R.id.depth_stage_size);
+        stageChip(mStageSize);
         mLive = header.findViewById(R.id.depth_stage_live);
         stageChip(mLive);
         final GradientDrawable dot = new GradientDrawable();
@@ -272,6 +321,9 @@ public class DepthSettings extends SettingsPreferenceFragment {
             resolver.registerContentObserver(Settings.System.getUriFor(key), false,
                     mLookObserver, UserHandle.USER_CURRENT);
         }
+        resolver.registerContentObserver(Settings.Secure.getUriFor(
+                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE), false, mLookObserver,
+                UserHandle.USER_CURRENT);
         resolver.registerContentObserver(Settings.System.getUriFor(DepthClient.SUBJECT_ID),
                 false, mSubjectObserver, UserHandle.USER_CURRENT);
         context.registerReceiver(mWallpaperReceiver,
@@ -284,6 +336,12 @@ public class DepthSettings extends SettingsPreferenceFragment {
         if (wallpapers != null) {
             wallpapers.addOnColorsChangedListener(mColorsListener, mHandler);
         }
+        if (mShown && mFaces != null) {
+            // Back from elsewhere, maybe the Clock faces page: draw the faces again.
+            mFaces.refresh();
+            mClockCard.rebind();
+        }
+        mShown = true;
         tick();
         updateLook();
         reload();
@@ -331,7 +389,14 @@ public class DepthSettings extends SettingsPreferenceFragment {
             mTilt.stop();
             mTilt = null;
         }
-        mFraming.setScene(null, null);
+        if (mFaces != null) {
+            mFaces.close();
+            mFaces = null;
+        }
+        mPendingStyle = NO_PICK;
+        mShown = false;
+        mClockCard.setFaces(null);
+        mClockCard.setScene(null, null);
         mEdit.setIcon(null);
         if (mStage != null) {
             mStage.setScene(null);
@@ -374,7 +439,7 @@ public class DepthSettings extends SettingsPreferenceFragment {
         final DepthScene scene = DepthScene.from(old, loaded);
         mScene = scene;
         mStage.setScene(scene);
-        mFraming.setScene(scene, mClock);
+        mClockCard.setScene(scene, mClock);
         // A new subject plays the wake once, so the change is seen.
         final boolean newSubject = mLoaded && scene.subject != null
                 && (old == null || old.subjectId != scene.subjectId);
@@ -426,6 +491,7 @@ public class DepthSettings extends SettingsPreferenceFragment {
         }
         mEdit.setIcon(thumb);
         mRemove.setVisible(state != null && state.hasSubject);
+        mAdjust.setEnabled(state != null && state.supported);
     }
 
     /** Reads the saved options into the rows, the stage and the deck. */
@@ -434,12 +500,23 @@ public class DepthSettings extends SettingsPreferenceFragment {
             return;
         }
         final ContentResolver resolver = getContext().getContentResolver();
-        mFramingValue = mFraming.value();
+        final int framing = get(resolver, DepthClient.FRAMING, DepthClient.DEFAULT_FRAMING);
+        mFramingValue = framing >= DepthClockFace.FRAMING_BEHIND
+                && framing <= DepthClockFace.FRAMING_IN_FRONT ? framing
+                : DepthClient.DEFAULT_FRAMING;
+        final int style = DepthFaces.current(getContext());
+        mStyle = mFaces != null && style > 0 && style < mFaces.count() ? style
+                : DepthFaces.SYSTEM;
+        mClockSize = DepthClockAdjust.clampSize(get(resolver, DepthClient.CLOCK_SIZE,
+                DepthClockAdjust.DEFAULT_SIZE));
+        mClockX = DepthClockAdjust.clampX(get(resolver, DepthClient.CLOCK_X, 0));
+        mClockY = DepthClockAdjust.clampY(get(resolver, DepthClient.CLOCK_Y, 0));
         mParallaxValue = DepthSegmentsPreference.value(getContext());
         mFadeValue = clamp(get(resolver, DepthClient.FADE, DepthClient.DEFAULT_FADE), 0, 100);
         mOpacityValue = clamp(get(resolver, DepthClient.OPACITY, DepthClient.DEFAULT_OPACITY),
                 MIN_OPACITY, 100);
-        mFraming.refresh();
+        mClockCard.setState(mFramingValue, mStyle, mClockSize, mClockX, mClockY);
+        updateStageFace();
         mParallax.refresh();
         if (mFade.getValue() != mFadeValue) {
             mFade.setValue(mFadeValue);
@@ -460,8 +537,137 @@ public class DepthSettings extends SettingsPreferenceFragment {
         mTiltMore.setEnabled(mParallaxValue < DepthSegmentsPreference.NAMES.length - 1);
         final int shift = DepthSegmentsPreference.SHIFT_DP[mParallaxValue];
         mLegendClock.setText(shift > 0 ? getString(R.string.depth_legend_shift, shift) : "0");
-        mStageFraming.setText(framingName(mFramingValue));
+        mStageFraming.setText(stageName());
+        mStageSize.setText(getString(R.string.depth_percent, mClockSize));
+        mAdjust.setSummary(adjustHint());
         updateTilt();
+    }
+
+    /** The lock screen's own face on the stage, when the depth layout doesn't draw one. */
+    private void updateStageFace() {
+        final boolean face = mStyle > 0 && mFaces != null
+                && mFramingValue != DepthClockFace.FRAMING_STACKED
+                && mFramingValue != DepthClockFace.FRAMING_FRAMED;
+        if (face) {
+            mFaces.request(mStyle);
+        }
+        mStage.setFace(face ? mFaces.get(mStyle) : null);
+        mStage.setAdjust(mClockSize, mClockX, mClockY);
+    }
+
+    private void onFace(int style) {
+        if (mStage == null) {
+            return;
+        }
+        mClockCard.onFace(style);
+        if (style == mStyle) {
+            updateStageFace();
+        }
+        if (style == mPendingStyle) {
+            mPendingStyle = NO_PICK;
+            saveEntry(style, mPendingFraming, mPendingRestart);
+        }
+    }
+
+    /** A card in the Clock deck: a depth layout, or a lock screen face behind or in front. */
+    private void pickEntry(int entry) {
+        final Context context = getContext();
+        final ContentResolver resolver = context.getContentResolver();
+        mPendingStyle = NO_PICK;
+        if (entry == DepthFaces.STACKED || entry == DepthFaces.FRAMED) {
+            put(resolver, DepthClient.FRAMING, entry == DepthFaces.STACKED
+                    ? DepthClockFace.FRAMING_STACKED : DepthClockFace.FRAMING_FRAMED);
+            putAdjust(resolver, new int[] {DepthClockAdjust.DEFAULT_SIZE, 0, 0});
+            updateLook();
+            return;
+        }
+        final int framing = mFramingValue == DepthClockFace.FRAMING_IN_FRONT
+                ? DepthClockFace.FRAMING_IN_FRONT : DepthClockFace.FRAMING_BEHIND;
+        final int current = DepthFaces.current(context);
+        if (entry != current && (current == DepthFaces.SYSTEM) != (entry == DepthFaces.SYSTEM)) {
+            // The lock screen sets custom faces up when System UI starts.
+            new MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_Remixer_AlertDialog)
+                    .setTitle(R.string.clock_faces_restart_title)
+                    .setMessage(R.string.clock_faces_restart_message)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.clock_faces_restart,
+                            (dialog, which) -> pickFace(entry, framing, true))
+                    .show();
+        } else {
+            pickFace(entry, framing, false);
+        }
+    }
+
+    /** Saves a face once its picture is in, so it can be fitted to the subject. */
+    private void pickFace(int style, int framing, boolean restart) {
+        if (mFaces != null && style > 0 && mFaces.get(style) == null && !mFaces.missing(style)) {
+            mPendingStyle = style;
+            mPendingFraming = framing;
+            mPendingRestart = restart;
+            mFaces.request(style);
+            return;
+        }
+        saveEntry(style, framing, restart);
+    }
+
+    private void saveEntry(int style, int framing, boolean restart) {
+        final Context context = getContext();
+        final ContentResolver resolver = context.getContentResolver();
+        put(resolver, DepthClient.FRAMING, framing);
+        putAdjust(resolver, fit(style));
+        if (style != DepthFaces.current(context)) {
+            DepthFaces.put(context, style);
+        }
+        if (restart) {
+            Utils.restartSystemUI();
+        }
+        updateLook();
+    }
+
+    /** Fit to subject for {@code style}; the face as it is without a picture or a subject. */
+    private int[] fit(int style) {
+        final DepthFaces.Art art = mFaces != null ? mFaces.get(style) : null;
+        final Point frame = new Point();
+        DepthScene.frame(getContext(), mScene, frame);
+        return DepthClockFit.fit(art, mScene != null ? mScene.wide : -1f,
+                frame.y / (float) frame.x);
+    }
+
+    private static void putAdjust(ContentResolver resolver, int[] adjust) {
+        put(resolver, DepthClient.CLOCK_SIZE, adjust[0]);
+        put(resolver, DepthClient.CLOCK_X, adjust[1]);
+        put(resolver, DepthClient.CLOCK_Y, adjust[2]);
+    }
+
+    /** The stage's name chip: the face, and where it sits when that isn't behind. */
+    private CharSequence stageName() {
+        final int entry = mClockCard.selectedEntry();
+        final CharSequence name = mFaces != null ? mFaces.name(entry) : "";
+        return mFramingValue == DepthClockFace.FRAMING_IN_FRONT
+                ? getString(R.string.depth_stage_in_front, name) : name;
+    }
+
+    /** The Adjust clock row's summary: the size, and how far the clock moved in dp. */
+    private CharSequence adjustHint() {
+        if (DepthClockAdjust.isIdentity(mClockSize, mClockX, mClockY)) {
+            return getString(R.string.depth_adjust_none);
+        }
+        final Point frame = new Point();
+        DepthScene.frame(getContext(), mScene, frame);
+        final float widthDp = frame.x / mUi.density;
+        final int down = Math.round(mClockY * widthDp / 1000f);
+        final int right = Math.round(mClockX * widthDp / 1000f);
+        final List<String> parts = new ArrayList<>();
+        parts.add(getString(R.string.depth_percent, mClockSize));
+        if (down != 0) {
+            parts.add(getString(down > 0 ? R.string.depth_adjust_down : R.string.depth_adjust_up,
+                    Math.abs(down)));
+        }
+        if (right != 0) {
+            parts.add(getString(right > 0 ? R.string.depth_adjust_right
+                    : R.string.depth_adjust_left, Math.abs(right)));
+        }
+        return String.join(getString(R.string.depth_adjust_separator), parts);
     }
 
     /** It can always be turned off; on only with a subject cut for this wallpaper. */
@@ -476,7 +682,7 @@ public class DepthSettings extends SettingsPreferenceFragment {
         }
         mStage.setLook(mFramingValue, mFadeValue, mOpacityValue);
         mStage.setParallax(mParallaxValue);
-        mFraming.setLook(mFadeValue, mOpacityValue);
+        mClockCard.setLook(mFadeValue, mOpacityValue);
     }
 
     private void showSliders() {
@@ -509,7 +715,7 @@ public class DepthSettings extends SettingsPreferenceFragment {
         }
         mClock.refreshTime();
         mStage.invalidate();
-        mFraming.invalidateThumbs();
+        mClockCard.invalidateThumbs();
     }
 
     private void playWake() {
@@ -519,7 +725,10 @@ public class DepthSettings extends SettingsPreferenceFragment {
         }
     }
 
-    /** A random framing, never In front, with a random tilt and fade. */
+    /**
+     * A random framing, never In front, with a random tilt and fade. The clock is fitted again:
+     * the depth layouts sit where they're drawn, the user's face fits the subject.
+     */
     private void remix() {
         int framing;
         int parallax;
@@ -533,6 +742,8 @@ public class DepthSettings extends SettingsPreferenceFragment {
         put(resolver, DepthClient.FRAMING, framing);
         put(resolver, DepthClient.PARALLAX, parallax);
         put(resolver, DepthClient.FADE, fade);
+        putAdjust(resolver, framing == DepthClockFace.FRAMING_BEHIND ? fit(mStyle)
+                : new int[] {DepthClockAdjust.DEFAULT_SIZE, 0, 0});
         updateLook();
     }
 
@@ -567,15 +778,6 @@ public class DepthSettings extends SettingsPreferenceFragment {
                 }
                 reload();
             });
-        });
-    }
-
-    private CharSequence framingName(int framing) {
-        return getString(switch (framing) {
-            case 1 -> R.string.depth_framing_stacked;
-            case 2 -> R.string.depth_framing_framed;
-            case 3 -> R.string.depth_framing_in_front;
-            default -> R.string.depth_framing_behind;
         });
     }
 

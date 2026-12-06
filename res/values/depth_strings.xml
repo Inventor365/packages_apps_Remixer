@@ -20,9 +20,28 @@
     <string name="depth_legend_wall">Wall</string>
     <string name="depth_legend_shift">±<xliff:g id="dp" example="6">%1$d</xliff:g></string>
     <string name="depth_legend_unit">dp at full tilt</string>
-    <string name="depth_framing">Clock framing</string>
-    <string name="depth_framing_summary">Auto-fits the time around your subject</string>
-    <string name="depth_framing_behind">Behind</string>
+    <string name="depth_clock">Clock</string>
+    <string name="depth_clock_summary">Any lock screen clock, fitted to your subject</string>
+    <string name="depth_clock_behind">Behind subject</string>
+    <string name="depth_tag_depth">Depth</string>
+    <string name="depth_tag_yours">Yours</string>
+    <string name="depth_stage_in_front"><xliff:g id="face" example="Tower">%1$s</xliff:g> · in front</string>
+    <string name="depth_adjust">Adjust clock</string>
+    <string name="depth_adjust_none">Where the face normally sits</string>
+    <string name="depth_adjust_separator">" · "</string>
+    <string name="depth_adjust_down">down <xliff:g id="dp" example="12">%1$d</xliff:g> dp</string>
+    <string name="depth_adjust_up">up <xliff:g id="dp" example="12">%1$d</xliff:g> dp</string>
+    <string name="depth_adjust_right">right <xliff:g id="dp" example="4">%1$d</xliff:g> dp</string>
+    <string name="depth_adjust_left">left <xliff:g id="dp" example="4">%1$d</xliff:g> dp</string>
+    <string name="depth_adjust_done">Done</string>
+    <string name="depth_adjust_size">Size</string>
+    <string name="depth_adjust_fit">Fit to subject</string>
+    <string name="depth_adjust_label"><xliff:g id="face" example="Tower">%1$s</xliff:g> · <xliff:g id="percent" example="95">%2$d</xliff:g> %%</string>
+    <string name="depth_adjust_canvas">Lock screen clock. Drag it to move it, or drag its corner knob to resize it</string>
+    <string name="depth_adjust_move_up">Move the clock up</string>
+    <string name="depth_adjust_move_down">Move the clock down</string>
+    <string name="depth_adjust_move_left">Move the clock left</string>
+    <string name="depth_adjust_move_right">Move the clock right</string>
     <string name="depth_framing_stacked">Stacked</string>
     <string name="depth_framing_framed">Framed</string>
     <string name="depth_framing_in_front">In front</string>

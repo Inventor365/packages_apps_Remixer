@@ -47,6 +47,15 @@
                 android:singleLine="true"
                 android:textSize="12sp" />
             <TextView
+                android:id="@+id/depth_stage_size"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:textSize="12sp" />
+            <TextView
                 android:id="@+id/depth_stage_live"
                 android:layout_width="wrap_content"
                 android:layout_height="28dp"

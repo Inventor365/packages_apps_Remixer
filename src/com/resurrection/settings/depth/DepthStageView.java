@@ -10,6 +10,7 @@ import android.graphics.Canvas;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.Point;
@@ -24,6 +25,7 @@ import android.view.View;
 import android.view.animation.AnimationUtils;
 
 import com.android.internal.policy.SystemBarUtils;
+import com.android.systemui.rr.depth.render.DepthClockAdjust;
 import com.android.systemui.rr.depth.render.DepthClockFace;
 import com.android.systemui.rr.depth.render.DepthClockView;
 import com.android.systemui.rr.depth.render.DepthMotion;
@@ -32,8 +34,9 @@ import com.android.systemui.rr.depth.render.DepthSweepDrawable;
 
 /**
  * The page's stage: a small phone showing the lock screen as System UI draws it, with the
- * user's wallpaper, subject and clock from the shared renderer. It draws when something changes
- * and otherwise sits still; the wake replay and the tilt run frames only while they move.
+ * user's wallpaper, subject and clock from the shared renderer, and their own clock face as
+ * System UI's provider draws it. It draws when something changes and otherwise sits still; the
+ * wake replay and the tilt run frames only while they move.
  */
 public class DepthStageView extends View {
     static final int STAGE_DP = 300;
@@ -54,6 +57,8 @@ public class DepthStageView extends View {
     private final Paint mBezelEdge = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mScreen = new Paint();
     private final Paint mLayer = new Paint();
+    private final Paint mFacePaint = new Paint(Paint.FILTER_BITMAP_FLAG);
+    private final Matrix mAdjust = new Matrix();
     private final ColorMatrix mInk = new ColorMatrix();
     private final RectF mPhone = new RectF();
     private final RectF mScreenBox = new RectF();
@@ -62,12 +67,16 @@ public class DepthStageView extends View {
     private final Point mFrame = new Point();
     private RenderNode mWallNode;
     private DepthClockView mClock;
+    private DepthFaces.Art mFace;
     private DepthScene mScene;
     private DepthSweepDrawable mSweep;
     private int mFraming = DepthClient.DEFAULT_FRAMING;
     private int mFade = DepthClient.DEFAULT_FADE;
     private int mOpacity = DepthClient.DEFAULT_OPACITY;
     private int mParallax = DepthClient.DEFAULT_PARALLAX;
+    private int mClockSize = DepthClockAdjust.DEFAULT_SIZE;
+    private int mClockX;
+    private int mClockY;
     private float mTiltX;
     private float mTiltY;
     private long mWakeStart = -1;
@@ -100,6 +109,24 @@ public class DepthStageView extends View {
     void setClock(DepthClockView clock) {
         mClock = clock;
         invalidate();
+    }
+
+    /** The user's clock face behind or in front of the subject; null draws the stand-in. */
+    void setFace(DepthFaces.Art face) {
+        if (face != mFace) {
+            mFace = face;
+            invalidate();
+        }
+    }
+
+    /** The clock's size and place; see DepthClockAdjust. */
+    void setAdjust(int size, int x, int y) {
+        if (size != mClockSize || x != mClockX || y != mClockY) {
+            mClockSize = size;
+            mClockX = x;
+            mClockY = y;
+            invalidate();
+        }
     }
 
     /** Shows {@code scene}; null shows the clock on an empty screen. */
@@ -311,26 +338,42 @@ public class DepthStageView extends View {
         canvas.restoreToCount(save);
     }
 
-    /** The clock's {@code parts}, as the shared drawer does it, on the clock plane. */
+    /**
+     * The clock's {@code parts}, as the shared drawer does it, on the clock plane, sized and
+     * placed as the user set it. The user's own face replaces the stand-in when the depth
+     * layout doesn't draw its own.
+     */
     private void drawClock(Canvas canvas, int sw, int sh, int parts, float dx, float dy,
             float doze, float inset) {
-        if (mClock == null) {
+        final boolean ownLayout = mFraming == DepthClockFace.FRAMING_STACKED
+                || mFraming == DepthClockFace.FRAMING_FRAMED;
+        final DepthFaces.Art art = ownLayout ? null : mFace;
+        if (mClock == null && art == null) {
             return;
         }
-        final DepthClockFace face = mClock.getFace();
-        final int savedParts = face.getParts();
-        final int savedFraming = face.getFraming();
-        face.setParts(savedParts & parts);
-        face.setFraming(mFraming);
-        face.setTopInset(inset);
-        face.setDozeAmount(doze);
         final int save = canvas.save();
         canvas.translate(dx, dy);
-        face.draw(canvas, sw, sh);
+        if (!DepthClockAdjust.isIdentity(mClockSize, mClockX, mClockY)) {
+            canvas.concat(DepthClockAdjust.matrix(mClockSize, mClockX, mClockY, sw, mAdjust));
+        }
+        if (art != null) {
+            final float scale = sw / (float) art.frameWidth;
+            canvas.scale(scale, scale);
+            canvas.drawBitmap(art.bitmap, art.bounds.left, art.bounds.top, mFacePaint);
+        } else {
+            final DepthClockFace face = mClock.getFace();
+            final int savedParts = face.getParts();
+            final int savedFraming = face.getFraming();
+            face.setParts(savedParts & parts);
+            face.setFraming(mFraming);
+            face.setTopInset(inset);
+            face.setDozeAmount(doze);
+            face.draw(canvas, sw, sh);
+            face.setDozeAmount(0f);
+            face.setParts(savedParts);
+            face.setFraming(savedFraming);
+        }
         canvas.restoreToCount(save);
-        face.setDozeAmount(0f);
-        face.setParts(savedParts);
-        face.setFraming(savedFraming);
     }
 
     @Override

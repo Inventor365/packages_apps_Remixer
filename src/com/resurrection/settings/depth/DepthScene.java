@@ -38,9 +38,11 @@ final class DepthScene {
     final DepthEdge edge;
     /** The cut-out on a checkerboard, for the Edit subject row. */
     final Bitmap thumb;
+    /** Where the subject gets wide, as a share of the frame's height; -1 without one. */
+    final float wide;
 
     private DepthScene(DepthClient.State state, Bitmap wallpaper, int wallpaperId, Bitmap subject,
-            int subjectId, DepthEdge edge, Bitmap thumb) {
+            int subjectId, DepthEdge edge, Bitmap thumb, float wide) {
         this.state = state;
         this.wallpaper = wallpaper;
         this.wallpaperId = wallpaperId;
@@ -48,6 +50,7 @@ final class DepthScene {
         this.subjectId = subjectId;
         this.edge = edge;
         this.thumb = thumb;
+        this.wide = wide;
     }
 
     /** The lock screen frame {@code scene} is drawn for: System UI's, else this display's. */
@@ -73,6 +76,7 @@ final class DepthScene {
         int subjectId = Integer.MIN_VALUE;
         DepthEdge edge;
         Bitmap thumb;
+        float wide = -1f;
         boolean keepSubject;
 
         void recycle() {
@@ -90,6 +94,12 @@ final class DepthScene {
      */
     static Loaded load(Context context, DepthScene current, int screenHeight, int thumbPx,
             float density) {
+        return load(context, current, screenHeight, thumbPx, density, true);
+    }
+
+    /** As above; {@code withEdge} off skips the wake's rim, and a 0 thumbnail size skips it. */
+    static Loaded load(Context context, DepthScene current, int screenHeight, int thumbPx,
+            float density, boolean withEdge) {
         final Loaded loaded = new Loaded();
         final DepthClient.State state = DepthClient.state(context);
         loaded.state = state;
@@ -137,12 +147,13 @@ final class DepthScene {
             }
             loaded.subject = subject;
             loaded.subjectId = stored.subjectId;
+            loaded.wide = DepthClockFit.wideRow(subject);
             final int w = subject.getWidth();
             final int h = subject.getHeight();
             final float edgePx = Math.max(1.5f, EDGE_DP * density * w / (float) state.width);
             try {
-                loaded.edge = DepthEdge.build(subject, new Rect(0, 0, w, h), new Point(w, h),
-                        edgePx);
+                loaded.edge = withEdge ? DepthEdge.build(subject, new Rect(0, 0, w, h),
+                        new Point(w, h), edgePx) : null;
             } catch (RuntimeException | OutOfMemoryError e) {
                 loaded.edge = null;
             }
@@ -194,7 +205,8 @@ final class DepthScene {
                 keepSubject ? current.subject : loaded.subject,
                 keepSubject ? current.subjectId : loaded.subjectId,
                 keepSubject ? current.edge : loaded.edge,
-                keepSubject ? current.thumb : loaded.thumb);
+                keepSubject ? current.thumb : loaded.thumb,
+                keepSubject ? current.wide : loaded.wide);
     }
 
     /** Recycles what this scene holds and {@code next} doesn't. */

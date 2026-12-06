@@ -28,6 +28,10 @@ final class DepthClient {
     static final String OPACITY = "rr_depth_opacity";
     static final String AOD_REVEAL = "rr_depth_aod_reveal";
     static final String UNLOCK_LIFT = "rr_depth_unlock_lift";
+    /** The clock's size and place over a depth wallpaper; see DepthClockAdjust. */
+    static final String CLOCK_SIZE = "rr_depth_clock_size";
+    static final String CLOCK_X = "rr_depth_clock_x";
+    static final String CLOCK_Y = "rr_depth_clock_y";
 
     static final int DEFAULT_FRAMING = 0;
     static final int DEFAULT_PARALLAX = 1;

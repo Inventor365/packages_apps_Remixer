@@ -16,11 +16,16 @@
         android:defaultValue="false" />
 
     <PreferenceCategory
-        android:key="depth_framing_category"
-        android:title="@string/depth_framing">
-        <com.resurrection.settings.depth.DepthFramingPreference
-            android:key="rr_depth_framing"
-            android:summary="@string/depth_framing_summary" />
+        android:key="depth_clock_category"
+        android:title="@string/depth_clock">
+        <com.resurrection.settings.depth.DepthClockPreference
+            android:key="depth_clock"
+            android:summary="@string/depth_clock_summary" />
+        <Preference
+            android:key="depth_adjust_clock"
+            android:layout="@layout/remixer_depth_subject"
+            android:title="@string/depth_adjust"
+            android:summary="@string/depth_adjust_none" />
     </PreferenceCategory>
 
     <PreferenceCategory

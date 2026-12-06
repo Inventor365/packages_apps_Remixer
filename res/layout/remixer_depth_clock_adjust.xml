@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Adjust clock: the lock screen at full size, and a sheet with the clock's options. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/depth_clock_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black"
+    android:theme="@style/Theme.Material3.DynamicColors.DayNight">
+    <com.resurrection.settings.depth.DepthClockEditView
+        android:id="@+id/depth_clock_editor"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+    <ProgressBar
+        android:id="@+id/depth_clock_progress"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:indeterminateTint="@android:color/white" />
+    <LinearLayout
+        android:id="@+id/depth_clock_sheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_margin="12dp"
+        android:clickable="true"
+        android:orientation="vertical"
+        android:padding="16dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/depth_clock_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityHeading="true"
+                android:singleLine="true"
+                android:text="@string/depth_adjust"
+                android:textSize="17sp" />
+            <TextView
+                android:id="@+id/depth_clock_cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:text="@android:string/cancel"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/depth_clock_done"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:drawablePadding="6dp"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:text="@string/depth_adjust_done"
+                android:textSize="14sp" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/depth_clock_layers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal"
+            android:padding="4dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/depth_clock_size_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:importantForAccessibility="no"
+                android:text="@string/depth_adjust_size"
+                android:textSize="14sp" />
+            <TextView
+                android:id="@+id/depth_clock_size_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:singleLine="true"
+                android:textSize="14sp" />
+        </LinearLayout>
+        <com.google.android.material.slider.Slider
+            android:id="@+id/depth_clock_size"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/depth_adjust_size"
+            android:stepSize="1"
+            android:valueFrom="60"
+            android:valueTo="160"
+            app:labelBehavior="gone" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:id="@+id/depth_clock_fit"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:text="@string/depth_adjust_fit"
+                android:textSize="14sp" />
+            <Space
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+            <TextView
+                android:id="@+id/depth_clock_reset"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:drawablePadding="8dp"
+                android:gravity="center"
+                android:paddingHorizontal="16dp"
+                android:singleLine="true"
+                android:text="@string/depth_reset"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
