@@ -45,6 +45,7 @@ import androidx.core.graphics.ColorUtils;
 import androidx.fragment.app.FragmentActivity;
 
 import com.android.settings.R;
+import com.android.settingslib.core.lifecycle.HideNonSystemOverlayMixin;
 import com.google.android.material.slider.Slider;
 
 import java.io.BufferedOutputStream;
@@ -135,6 +136,8 @@ public class SubjectStudioActivity extends FragmentActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Shared images can open this from any app: keep other apps' overlays off it
+        getLifecycle().addObserver(new HideNonSystemOverlayMixin(this));
         setContentView(R.layout.remixer_depth_studio);
         mUi = new DepthUi(this);
         mPicker = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
