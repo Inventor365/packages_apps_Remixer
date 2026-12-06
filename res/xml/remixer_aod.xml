@@ -24,6 +24,12 @@
         android:key="remixer_aod_face"
         android:title="@string/aod_face" />
 
+    <lineageos.preference.SecureSettingSwitchPreference
+        android:key="rr_aod_minmode_enabled"
+        android:title="@string/aod_minmode_title"
+        android:summary="@string/aod_minmode_summary"
+        android:defaultValue="true" />
+
     <Preference
         android:key="rr_aod_footer"
         android:summary="@string/aod_footer"

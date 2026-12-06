@@ -15,5 +15,7 @@
     <string name="aod_from">Starts</string>
     <string name="aod_to">Ends</string>
     <string name="aod_face">Face</string>
+    <string name="aod_minmode_title">Minimal always-on mode</string>
+    <string name="aod_minmode_summary">Allow supported apps like Google Maps to show a low-power screen instead of the always-on display</string>
     <string name="aod_footer">All day, Tap or lift and New notifications only change the always-on display settings once; you can change them in Settings later. Scheduled turns the always-on display on at the start, from the next time the screen goes off, and off at the end. It waits while Nightstand runs or Battery Saver pauses the always-on display.</string>
 </resources>

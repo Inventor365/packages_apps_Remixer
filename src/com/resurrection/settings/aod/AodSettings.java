@@ -5,6 +5,7 @@
 package com.resurrection.settings.aod;
 
 import android.content.Context;
+import android.content.res.Resources;
 import android.hardware.display.AmbientDisplayConfiguration;
 import android.os.Bundle;
 import android.os.UserHandle;
@@ -31,6 +32,8 @@ public class AodSettings extends SettingsPreferenceFragment {
     static final String KEY_FROM = "rr_aod_from";
     static final String KEY_TO = "rr_aod_to";
     private static final String KEY_FACE = "remixer_aod_face";
+    private static final String KEY_MINMODE = "rr_aod_minmode_enabled";
+    private static final String SYSTEMUI_PACKAGE = "com.android.systemui";
     private static final int DEFAULT_FROM = 7 * 60;
     private static final int DEFAULT_TO = 23 * 60;
     private static final int DAY = 24 * 60;
@@ -175,6 +178,24 @@ public class AodSettings extends SettingsPreferenceFragment {
         NightstandSettings.timeRow(mFrom, DEFAULT_FROM);
         NightstandSettings.timeRow(mTo, DEFAULT_TO);
         mFace.setIntent(ClockFaceActivity.aodIntent(getContext()));
+
+        if (!isMinModeSupported(getContext())) {
+            Preference minMode = findPreference(KEY_MINMODE);
+            if (minMode != null) {
+                getPreferenceScreen().removePreference(minMode);
+            }
+        }
+    }
+
+    private static boolean isMinModeSupported(Context context) {
+        try {
+            Context sysUiContext = context.createPackageContext(SYSTEMUI_PACKAGE, 0);
+            Resources res = sysUiContext.getResources();
+            int resId = res.getIdentifier("config_minmode_enabled", "bool", SYSTEMUI_PACKAGE);
+            return resId != 0 && res.getBoolean(resId);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Override
