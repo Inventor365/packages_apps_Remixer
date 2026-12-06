@@ -19,15 +19,25 @@
     <string name="island_apply">Apply</string>
     <string name="island_applied">Applied</string>
     <string name="island_sweep">Sweep</string>
-    <string name="island_motion">Motion</string>
+    <string name="island_surface">Surface</string>
+    <string name="island_rim_strength">Rim glow strength</string>
+    <string name="island_rim_strength_summary">Outline intensity around the pill and open card</string>
+    <string name="island_card_density">Card density</string>
+    <string name="island_motion">Motion and gestures</string>
     <string name="island_motion_summary">When you go home from its app</string>
     <string name="island_duo">Duo</string>
     <string name="island_duo_summary">A second activity splits off as a bubble</string>
-    <string name="island_card_pager">Swipe between open cards</string>
-    <string name="island_card_pager_summary">Cycle all active activities inside an open card</string>
-    <string name="island_sweep_glow">Status sweep glow</string>
-    <string name="island_sweep_glow_summary">Brief 1.2 s edge light on arrival and track change</string>
+    <string name="island_card_swipe">Card sideways swipe</string>
     <string name="island_bubble_swipe">Bubble sideways swipe</string>
+    <string name="island_tap_action">Tap action</string>
+    <string name="island_hold_action">Long-press action</string>
+    <string name="island_card_timeout">Card auto-collapse</string>
+    <string name="island_sweep_category">Edge sweep</string>
+    <string name="island_sweep_glow">Status sweep glow</string>
+    <string name="island_sweep_glow_summary">Brief edge light orbit on chosen island events</string>
+    <string name="island_sweep_color">Sweep color</string>
+    <string name="island_sweep_style">Sweep style</string>
+    <string name="island_sweep_events">Sweep triggers</string>
     <string name="island_shows">What shows</string>
     <string name="island_shows_ringer">Ringer</string>
     <string name="island_calls_messages">Calls and messages</string>
@@ -51,6 +61,7 @@
     <string name="island_calm_bars_summary">Music bars hold still in the album colour</string>
     <string name="island_hide_fullscreen">Hide in fullscreen apps</string>
     <string name="island_hide_fullscreen_summary">Games and video keep the whole screen</string>
+    <string name="island_fullscreen_mode">Fullscreen behavior</string>
     <string name="island_hide_landscape">Hide in landscape</string>
     <string name="island_footer">Nothing draws while nothing changes. Timers tick once a second, and only while you can see them.</string>
 
@@ -68,12 +79,45 @@
         <item>Grey</item>
         <item>Off</item>
     </string-array>
+    <!-- rr_island_surface 0 to 2 -->
+    <string-array name="island_surface_entries">
+        <item>Liquid Glass</item>
+        <item>Dynamic Monet Tint</item>
+        <item>Pitch AMOLED Black</item>
+    </string-array>
+    <string-array name="island_surface_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <!-- rr_island_card_density 0 to 2 -->
+    <string-array name="island_card_density_entries">
+        <item>Compact</item>
+        <item>Standard</item>
+        <item>Roomy</item>
+    </string-array>
+    <string-array name="island_card_density_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
     <!-- rr_island_motion 0 to 3: how an app goes into the island when you go home -->
     <string-array name="island_motions">
         <item>Fly-in</item>
         <item>Lift</item>
         <item>Absorb</item>
         <item>Off</item>
+    </string-array>
+    <!-- rr_island_card_swipe 0 to 2 -->
+    <string-array name="island_card_swipe_entries">
+        <item>Smart (dismiss single, page multiple)</item>
+        <item>Dismiss always</item>
+        <item>Switch cards only</item>
+    </string-array>
+    <string-array name="island_card_swipe_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
     </string-array>
     <!-- rr_island_bubble_swipe 0 to 1 -->
     <string-array name="island_bubble_swipe_entries">
@@ -83,6 +127,78 @@
     <string-array name="island_bubble_swipe_values" translatable="false">
         <item>0</item>
         <item>1</item>
+    </string-array>
+    <!-- rr_island_tap_action and rr_island_hold_action 0 to 4 -->
+    <string-array name="island_action_entries">
+        <item>Open card</item>
+        <item>Open app</item>
+        <item>Primary action (play/pause)</item>
+        <item>Minimize to ring</item>
+        <item>Dismiss</item>
+    </string-array>
+    <string-array name="island_action_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <!-- rr_island_card_timeout seconds -->
+    <string-array name="island_card_timeout_entries">
+        <item>Off</item>
+        <item>5 seconds</item>
+        <item>8 seconds</item>
+        <item>15 seconds</item>
+    </string-array>
+    <string-array name="island_card_timeout_values" translatable="false">
+        <item>0</item>
+        <item>5</item>
+        <item>8</item>
+        <item>15</item>
+    </string-array>
+    <!-- rr_island_sweep_color 0 to 3 -->
+    <string-array name="island_sweep_color_entries">
+        <item>Activity / album color</item>
+        <item>Accent color</item>
+        <item>Prism spectrum</item>
+        <item>Pure white</item>
+    </string-array>
+    <string-array name="island_sweep_color_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <!-- rr_island_sweep_style 0 to 3 -->
+    <string-array name="island_sweep_style_entries">
+        <item>Crisp (0.9 s)</item>
+        <item>Balanced (1.2 s)</item>
+        <item>Silky (1.8 s)</item>
+        <item>Double orbit</item>
+    </string-array>
+    <string-array name="island_sweep_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+    <!-- In the order of IslandSweepEventsPreference's ids -->
+    <string-array name="island_sweep_events_entries">
+        <item>New alerts</item>
+        <item>Track change</item>
+        <item>Charging</item>
+        <item>Card open</item>
+    </string-array>
+    <!-- rr_island_fullscreen_mode 0 to 2 -->
+    <string-array name="island_fullscreen_mode_entries">
+        <item>Hide all</item>
+        <item>Calls &amp; critical alerts only</item>
+        <item>Ghost camera ring only</item>
+    </string-array>
+    <string-array name="island_fullscreen_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
     </string-array>
     <!-- The stage's samples, in the order of IslandPreviewView's SAMPLE_ constants -->
     <string-array name="island_samples">

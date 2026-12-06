@@ -43,6 +43,29 @@
         android:dependency="rr_island">
         <com.resurrection.settings.island.IslandLookPreference
             android:key="island_look" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_surface"
+            android:title="@string/island_surface"
+            android:entries="@array/island_surface_entries"
+            android:entryValues="@array/island_surface_values"
+            android:summary="%s"
+            android:defaultValue="0" />
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_island_rim_strength"
+            android:title="@string/island_rim_strength"
+            android:summary="@string/island_rim_strength_summary"
+            android:defaultValue="100"
+            android:max="160"
+            app:min="40"
+            app:updatesContinuously="true"
+            app:showSeekBarValue="true" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_card_density"
+            android:title="@string/island_card_density"
+            android:entries="@array/island_card_density_entries"
+            android:entryValues="@array/island_card_density_values"
+            android:summary="%s"
+            android:defaultValue="1" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -57,16 +80,13 @@
             android:title="@string/island_duo"
             android:summary="@string/island_duo_summary"
             android:defaultValue="true" />
-        <lineageos.preference.SystemSettingSwitchPreference
-            android:key="rr_island_card_pager"
-            android:title="@string/island_card_pager"
-            android:summary="@string/island_card_pager_summary"
-            android:defaultValue="true" />
-        <lineageos.preference.SystemSettingSwitchPreference
-            android:key="rr_island_sweep_glow"
-            android:title="@string/island_sweep_glow"
-            android:summary="@string/island_sweep_glow_summary"
-            android:defaultValue="true" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_card_swipe"
+            android:title="@string/island_card_swipe"
+            android:entries="@array/island_card_swipe_entries"
+            android:entryValues="@array/island_card_swipe_values"
+            android:summary="%s"
+            android:defaultValue="0" />
         <com.resurrection.settings.preferences.SystemSettingListPreference
             android:key="rr_island_bubble_swipe"
             android:title="@string/island_bubble_swipe"
@@ -74,6 +94,58 @@
             android:entryValues="@array/island_bubble_swipe_values"
             android:summary="%s"
             android:defaultValue="0" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_tap_action"
+            android:title="@string/island_tap_action"
+            android:entries="@array/island_action_entries"
+            android:entryValues="@array/island_action_values"
+            android:summary="%s"
+            android:defaultValue="0" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_hold_action"
+            android:title="@string/island_hold_action"
+            android:entries="@array/island_action_entries"
+            android:entryValues="@array/island_action_values"
+            android:summary="%s"
+            android:defaultValue="1" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_card_timeout"
+            android:title="@string/island_card_timeout"
+            android:entries="@array/island_card_timeout_entries"
+            android:entryValues="@array/island_card_timeout_values"
+            android:summary="%s"
+            android:defaultValue="0" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="island_sweep_category"
+        android:title="@string/island_sweep_category"
+        android:dependency="rr_island">
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_island_sweep_glow"
+            android:title="@string/island_sweep_glow"
+            android:summary="@string/island_sweep_glow_summary"
+            android:defaultValue="true" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_sweep_color"
+            android:title="@string/island_sweep_color"
+            android:entries="@array/island_sweep_color_entries"
+            android:entryValues="@array/island_sweep_color_values"
+            android:summary="%s"
+            android:defaultValue="0"
+            android:dependency="rr_island_sweep_glow" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_sweep_style"
+            android:title="@string/island_sweep_style"
+            android:entries="@array/island_sweep_style_entries"
+            android:entryValues="@array/island_sweep_style_values"
+            android:summary="%s"
+            android:defaultValue="1"
+            android:dependency="rr_island_sweep_glow" />
+        <com.resurrection.settings.island.IslandSweepEventsPreference
+            android:key="rr_island_sweep_events"
+            android:title="@string/island_sweep_events"
+            android:dependency="rr_island_sweep_glow" />
     </PreferenceCategory>
 
     <PreferenceCategory
@@ -145,6 +217,14 @@
             android:title="@string/island_hide_fullscreen"
             android:summary="@string/island_hide_fullscreen_summary"
             android:defaultValue="true" />
+        <com.resurrection.settings.preferences.SystemSettingListPreference
+            android:key="rr_island_fullscreen_mode"
+            android:title="@string/island_fullscreen_mode"
+            android:entries="@array/island_fullscreen_mode_entries"
+            android:entryValues="@array/island_fullscreen_mode_values"
+            android:summary="%s"
+            android:defaultValue="0"
+            android:dependency="rr_island_hide_fullscreen" />
         <lineageos.preference.SystemSettingSwitchPreference
             android:key="rr_island_hide_landscape"
             android:title="@string/island_hide_landscape"
