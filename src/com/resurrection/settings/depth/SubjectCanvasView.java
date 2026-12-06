@@ -672,6 +672,16 @@ public final class SubjectCanvasView extends View {
         if (!isReady() || mFrameRect.isEmpty()) {
             return false;
         }
+        if (!isEnabled()) {
+            // Auto cut runs and replaces the edit: end a drag it caught, take no new one.
+            if (mDrag == DRAG_PAINT) {
+                cancelStroke();
+            }
+            if (mDrag != DRAG_NONE) {
+                finishDrag();
+            }
+            return false;
+        }
         if (mTool == TOOL_MOVE && mSource != null) {
             mScaleDetector.onTouchEvent(event);
         }
@@ -728,7 +738,7 @@ public final class SubjectCanvasView extends View {
     @Override
     public boolean onGenericMotionEvent(MotionEvent event) {
         if (event.getActionMasked() == MotionEvent.ACTION_SCROLL && mTool == TOOL_MOVE
-                && mSource != null && mDrag == DRAG_NONE) {
+                && mSource != null && mDrag == DRAG_NONE && isEnabled()) {
             final float scroll = event.getAxisValue(MotionEvent.AXIS_VSCROLL);
             if (scroll != 0f) {
                 stepScale(scroll > 0f ? 1 : -1);

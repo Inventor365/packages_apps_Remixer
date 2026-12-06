@@ -75,8 +75,6 @@
     <string name="depth_tool_soft">Softness</string>
     <string name="depth_tool_move">Move</string>
     <string name="depth_tool_undo">Undo</string>
-    <string name="depth_soon">Soon</string>
-    <string name="depth_auto_soon">Auto cut is coming soon</string>
     <string name="depth_move_hint">Drag to line it up</string>
     <string name="depth_lined_up">Lined up with the photo</string>
     <string name="depth_move_detail">X <xliff:g id="x" example="14">%1$d</xliff:g> · Y <xliff:g id="y" example="-12">%2$d</xliff:g> dp · snaps to fit</string>
@@ -100,6 +98,10 @@
     <string name="depth_saved">Subject saved</string>
     <string name="depth_loading">Loading the wallpaper…</string>
     <string name="depth_canvas_empty">Pick a cut-out image below, or paint the subject with Add</string>
+    <string name="depth_canvas_empty_auto">Tap Auto cut, or pick a cut-out image below</string>
+    <string name="depth_auto_working">Finding the subject…</string>
+    <string name="depth_auto_none">No subject found. Try a cut-out image.</string>
+    <string name="depth_auto_failed">Auto cut didn\'t work. Try a cut-out image.</string>
     <string name="depth_no_alpha">This image has no transparent background. Use a cut-out: copy the subject in Photos or Gallery, or remove the background in any editor</string>
     <string name="depth_bad_image">Couldn\'t open that image</string>
     <string name="depth_empty_image">That image is fully transparent</string>

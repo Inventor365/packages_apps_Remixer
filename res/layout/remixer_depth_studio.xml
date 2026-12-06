@@ -72,18 +72,35 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:paddingBottom="76dp" />
-        <TextView
-            android:id="@+id/depth_studio_message"
+        <LinearLayout
+            android:id="@+id/depth_studio_message_box"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_marginBottom="38dp"
-            android:gravity="center"
-            android:maxWidth="240dp"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
             android:paddingHorizontal="16dp"
             android:paddingVertical="10dp"
-            android:textSize="14sp"
-            android:visibility="gone" />
+            android:visibility="gone">
+            <ProgressBar
+                android:id="@+id/depth_studio_progress"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="10dp"
+                android:importantForAccessibility="no"
+                android:indeterminateTint="@android:color/white"
+                android:visibility="gone" />
+            <TextView
+                android:id="@+id/depth_studio_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:maxWidth="208dp"
+                android:textSize="14sp" />
+        </LinearLayout>
         <LinearLayout
             android:id="@+id/depth_studio_tools"
             android:layout_width="match_parent"

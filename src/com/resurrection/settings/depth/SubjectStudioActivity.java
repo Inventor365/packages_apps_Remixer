@@ -60,7 +60,8 @@ import java.util.concurrent.RejectedExecutionException;
 
 /**
  * The subject studio: a cut-out image placed over the lock wallpaper, refined with Add, Erase and
- * Softness, and saved through System UI's depth provider. Auto cut is shown but held back.
+ * Softness, and saved through System UI's depth provider. Auto cut finds the subject with the
+ * models of Google's Magic Portrait app, when that is installed as a system app.
  */
 public class SubjectStudioActivity extends FragmentActivity
         implements SubjectCanvasView.Listener {
@@ -86,7 +87,9 @@ public class SubjectStudioActivity extends FragmentActivity
     private SubjectCanvasView mCanvas;
     private TextView mSubtitle;
     private TextView mReset;
+    private View mMessageBox;
     private TextView mMessage;
+    private View mProgress;
     private View mMoveRow;
     private TextView mMoveTitle;
     private TextView mMoveDetail;
@@ -105,16 +108,23 @@ public class SubjectStudioActivity extends FragmentActivity
     private File mWallFile;
     private DepthClient.Frame mFrame;
     private String mSourceName;
+    private boolean mSourceAuto;
     private boolean mReady;
     private boolean mLoading;
     private boolean mSaving;
     private boolean mSliderIsSoftness;
+    /** Magic Portrait's models can be read. */
+    private boolean mAutoCut;
+    /** The auto cut that runs, or null. */
+    private PortraitSegmenter mSegmenter;
 
     /** A cut-out read from an image, or why it can't be one. */
     private static final class Source {
         Bitmap bitmap;
         final Rect bounds = new Rect();
         String name;
+        /** Cut by Auto cut, not read from an image. */
+        boolean auto;
         int error;
 
         static Source failed(int error) {
@@ -131,6 +141,7 @@ public class SubjectStudioActivity extends FragmentActivity
         DepthClient.Frame frame;
         Bitmap preview;
         Source source;
+        boolean autoCut;
     }
 
     @Override
@@ -169,6 +180,9 @@ public class SubjectStudioActivity extends FragmentActivity
 
     @Override
     protected void onDestroy() {
+        if (mSegmenter != null) {
+            mSegmenter.cancel();
+        }
         mExecutor.shutdown();
         mCanvas.release();
         if (!mSaving) {
@@ -205,12 +219,14 @@ public class SubjectStudioActivity extends FragmentActivity
         mCanvas.setLook(get(DepthClient.FRAMING, DepthClient.DEFAULT_FRAMING),
                 get(DepthClient.FADE, DepthClient.DEFAULT_FADE),
                 get(DepthClient.OPACITY, DepthClient.DEFAULT_OPACITY));
+        mMessageBox = findViewById(R.id.depth_studio_message_box);
         mMessage = findViewById(R.id.depth_studio_message);
         mMessage.setTextColor(Color.WHITE);
+        mProgress = findViewById(R.id.depth_studio_progress);
         final GradientDrawable messageBg = new GradientDrawable();
         messageBg.setColor(0x99000000);
         messageBg.setCornerRadius(16 * mUi.density);
-        mMessage.setBackground(messageBg);
+        mMessageBox.setBackground(messageBg);
 
         final LinearLayout tools = findViewById(R.id.depth_studio_tools);
         final GradientDrawable bar = new GradientDrawable();
@@ -319,7 +335,6 @@ public class SubjectStudioActivity extends FragmentActivity
         column.setOrientation(LinearLayout.VERTICAL);
         column.setGravity(Gravity.CENTER);
         final FrameLayout iconBox = new FrameLayout(this);
-        iconBox.setClipChildren(false);
         final ImageView icon = new ImageView(this);
         icon.setImageResource(TOOL_ICONS[index]);
         icon.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -353,29 +368,9 @@ public class SubjectStudioActivity extends FragmentActivity
         column.setBackground(new android.graphics.drawable.RippleDrawable(
                 ColorStateList.valueOf(0x33FFFFFF), null, mask));
         if (index == AUTO) {
-            // Held until the on-device models are cleared: dimmed, with a badge.
-            iconBox.setAlpha(0.45f);
-            label.setAlpha(0.45f);
-            final TextView soon = new TextView(this);
-            soon.setText(R.string.depth_soon);
-            soon.setAllCaps(true);
-            soon.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8);
-            soon.setTypeface(Typeface.create(Typeface.DEFAULT, 800, false));
-            soon.setTextColor(mUi.onAccent);
-            soon.setPadding(Math.round(5 * d), 0, Math.round(5 * d), 0);
-            final GradientDrawable badge = new GradientDrawable();
-            badge.setColor(mUi.accent);
-            badge.setCornerRadius(6 * d);
-            soon.setBackground(badge);
-            final FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                    Gravity.TOP | Gravity.START);
-            lp.topMargin = Math.round(-6 * d);
-            soon.setLayoutParams(lp);
-            iconBox.addView(soon);
-            column.setContentDescription(getString(R.string.depth_auto_soon));
-            column.setOnClickListener(v -> Toast.makeText(this, R.string.depth_auto_soon,
-                    Toast.LENGTH_SHORT).show());
+            // Hidden until the studio knows Magic Portrait's models are there.
+            column.setVisibility(View.GONE);
+            column.setOnClickListener(v -> autoCut());
         } else if (index == UNDO) {
             column.setOnClickListener(v -> mCanvas.undo());
         } else {
@@ -393,18 +388,23 @@ public class SubjectStudioActivity extends FragmentActivity
 
     /** Brings every control in line with the canvas and the studio's state. */
     private void update() {
-        final boolean ready = mReady && !mSaving && mCanvas.isReady();
+        final boolean ready = mReady && !mSaving && !isCutting() && mCanvas.isReady();
         final int tool = mCanvas.getTool();
         for (int i = 0; i < mTools.length; i++) {
             final View view = mTools[i];
-            if (i == AUTO) {
-                continue;
-            }
             final boolean enabled = ready && (i != UNDO || mCanvas.canUndo());
             view.setEnabled(enabled);
+            if (i == AUTO) {
+                // Lit while it runs.
+                view.setVisibility(mAutoCut ? View.VISIBLE : View.GONE);
+                view.setAlpha(enabled || isCutting() ? 1f : 0.45f);
+                view.setSelected(isCutting());
+                continue;
+            }
             view.setAlpha(enabled ? 1f : 0.45f);
             view.setSelected(TOOLS[i] >= 0 && TOOLS[i] == tool);
         }
+        mCanvas.setEnabled(!isCutting());
         mReset.setEnabled(ready && (mCanvas.canUndo() || !mCanvas.isLinedUp()));
 
         final boolean slider = tool == SubjectCanvasView.TOOL_ADD
@@ -445,24 +445,38 @@ public class SubjectStudioActivity extends FragmentActivity
 
         mImport.setEnabled(ready);
         mImport.setAlpha(ready ? 1f : 0.6f);
-        mImportSummary.setText(mSourceName != null
+        // An auto cut is no image of the user's: the row still offers one.
+        final boolean imported = mSourceName != null && !mSourceAuto;
+        mImportSummary.setText(imported
                 ? getString(R.string.depth_import_found, mSourceName)
                 : getString(R.string.depth_import_none));
-        mImportAction.setText(mCanvas.hasSource() ? R.string.depth_replace : R.string.depth_pick);
+        mImportAction.setText(imported ? R.string.depth_replace : R.string.depth_pick);
         mSubtitle.setText(mSourceName);
         mSubtitle.setVisibility(mSourceName != null ? View.VISIBLE : View.GONE);
 
         mApply.setEnabled(ready && mCanvas.hasContent());
         mApply.setText(mSaving ? R.string.depth_saving : R.string.depth_apply);
-        if (mReady && !mLoading && mMessage.getVisibility() == View.VISIBLE
+        if (mReady && !mLoading && !isCutting() && mMessageBox.getVisibility() == View.VISIBLE
                 && mCanvas.hasContent()) {
-            mMessage.setVisibility(View.GONE);
+            mMessageBox.setVisibility(View.GONE);
         }
     }
 
     private void showMessage(int text) {
         mMessage.setText(text);
-        mMessage.setVisibility(View.VISIBLE);
+        mProgress.setVisibility(View.GONE);
+        mMessageBox.setVisibility(View.VISIBLE);
+    }
+
+    /** A message with a spinner, while something runs. */
+    private void showProgress(int text) {
+        showMessage(text);
+        mProgress.setVisibility(View.VISIBLE);
+    }
+
+    /** What the empty canvas suggests. */
+    private int emptyMessage() {
+        return mAutoCut ? R.string.depth_canvas_empty_auto : R.string.depth_canvas_empty;
     }
 
     private int get(String key, int def) {
@@ -473,7 +487,7 @@ public class SubjectStudioActivity extends FragmentActivity
     /** Loads the wallpaper and the cut-out to start from: {@code shared}, or the stored one. */
     private void load(Uri shared) {
         mLoading = true;
-        showMessage(R.string.depth_loading);
+        showProgress(R.string.depth_loading);
         final Context app = getApplicationContext();
         try {
             mExecutor.execute(() -> {
@@ -515,6 +529,7 @@ public class SubjectStudioActivity extends FragmentActivity
             loaded.wallFile = wall;
             loaded.frame = frame;
             loaded.preview = preview;
+            loaded.autoCut = PortraitSegmenter.isAvailable(context);
         } catch (IOException e) {
             loaded.error = R.string.depth_error_service;
             DepthImages.delete(wall);
@@ -549,11 +564,12 @@ public class SubjectStudioActivity extends FragmentActivity
         mFrame = loaded.frame;
         mCanvas.setFrame(loaded.preview, mFrame.width, mFrame.height);
         mReady = true;
-        mMessage.setVisibility(View.GONE);
+        mAutoCut = loaded.autoCut;
+        mMessageBox.setVisibility(View.GONE);
         if (loaded.source != null) {
             onSource(loaded.source);
         } else {
-            showMessage(R.string.depth_canvas_empty);
+            showMessage(emptyMessage());
         }
         update();
     }
@@ -563,14 +579,15 @@ public class SubjectStudioActivity extends FragmentActivity
             Toast.makeText(this, source.error != 0 ? source.error : R.string.depth_bad_image,
                     Toast.LENGTH_LONG).show();
             if (!mCanvas.hasSource()) {
-                showMessage(R.string.depth_canvas_empty);
+                showMessage(emptyMessage());
             }
             return;
         }
         mSourceName = source.name;
+        mSourceAuto = source.auto;
         mCanvas.setTool(SubjectCanvasView.TOOL_MOVE);
         mCanvas.setSource(source.bitmap, source.bounds);
-        mMessage.setVisibility(View.GONE);
+        mMessageBox.setVisibility(View.GONE);
         update();
     }
 
@@ -679,6 +696,109 @@ public class SubjectStudioActivity extends FragmentActivity
             // Unnamed.
         }
         return context.getString(R.string.depth_import_image);
+    }
+
+    private boolean isCutting() {
+        return mSegmenter != null;
+    }
+
+    /**
+     * Auto cut: Magic Portrait's models find the subject in the wallpaper, and its alpha starts
+     * the edit like an imported cut-out. Closing the studio cancels it.
+     */
+    private void autoCut() {
+        if (!mAutoCut || !mReady || mSaving || isCutting() || mWallFile == null
+                || mFrame == null) {
+            return;
+        }
+        final PortraitSegmenter segmenter = new PortraitSegmenter(getApplicationContext());
+        final File wallFile = mWallFile;
+        final DepthClient.Frame frame = mFrame;
+        final String name = getString(R.string.depth_tool_auto);
+        try {
+            mExecutor.execute(() -> {
+                final Source source = autoCutInBackground(segmenter, wallFile, frame, name);
+                mHandler.post(() -> onAutoCut(segmenter, source));
+            });
+        } catch (RejectedExecutionException e) {
+            // Finishing.
+            return;
+        }
+        mSegmenter = segmenter;
+        showProgress(R.string.depth_auto_working);
+        update();
+    }
+
+    /**
+     * The models see the wallpaper the studio edits, at their own size; only their alpha is scaled
+     * up, over the frame-size wallpaper. Null when cancelled.
+     */
+    private static Source autoCutInBackground(PortraitSegmenter segmenter, File wallFile,
+            DepthClient.Frame frame, String name) {
+        Bitmap input = null;
+        Bitmap alpha = null;
+        Bitmap cut = null;
+        try {
+            // Both sides at least the largest model input; the models squeeze it from there.
+            final float scale = Math.min(1f, Math.max(
+                    PortraitSegmenter.SOURCE_EDGE / (float) frame.width,
+                    PortraitSegmenter.SOURCE_EDGE / (float) frame.height));
+            input = DepthImages.decode(wallFile, Math.max(1, Math.round(frame.width * scale)),
+                    Math.max(1, Math.round(frame.height * scale)), false);
+            if (input == null) {
+                return segmenter.isCancelled() ? null : Source.failed(R.string.depth_auto_failed);
+            }
+            alpha = segmenter.segment(input);
+            input.recycle();
+            input = null;
+            if (segmenter.isCancelled()) {
+                return null;
+            }
+            if (alpha == null) {
+                return Source.failed(R.string.depth_auto_none);
+            }
+            cut = DepthImages.decode(wallFile, frame.width, frame.height, true);
+            if (cut == null) {
+                return Source.failed(R.string.depth_auto_failed);
+            }
+            SubjectEdit.cut(cut, alpha);
+            alpha.recycle();
+            alpha = null;
+            final DepthImages.Alpha found = DepthImages.scan(cut);
+            if (!found.isCutOut()) {
+                return Source.failed(R.string.depth_auto_none);
+            }
+            final Source source = new Source();
+            source.bitmap = cut;
+            cut = null;
+            source.bounds.set(found.bounds);
+            source.name = name;
+            source.auto = true;
+            return source;
+        } catch (IOException | RuntimeException | LinkageError | OutOfMemoryError e) {
+            return segmenter.isCancelled() ? null : Source.failed(R.string.depth_auto_failed);
+        } finally {
+            for (Bitmap bitmap : new Bitmap[] {input, alpha, cut}) {
+                if (bitmap != null) {
+                    bitmap.recycle();
+                }
+            }
+        }
+    }
+
+    private void onAutoCut(PortraitSegmenter segmenter, Source source) {
+        if (mSegmenter == segmenter) {
+            mSegmenter = null;
+        }
+        if (isDestroyed() || source == null) {
+            if (source != null && source.bitmap != null) {
+                source.bitmap.recycle();
+            }
+            return;
+        }
+        mMessageBox.setVisibility(View.GONE);
+        onSource(source);
+        update();
     }
 
     /** The photo picker, or the files app where there is none. */
