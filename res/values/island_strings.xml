@@ -232,5 +232,9 @@
         <item>Hotspot</item>
         <item>VPN</item>
         <item>Now Playing</item>
+        <item>Cast</item>
+        <item>Low battery</item>
+        <item>Do Not Disturb</item>
+        <item>Clipboard</item>
     </string-array>
 </resources>

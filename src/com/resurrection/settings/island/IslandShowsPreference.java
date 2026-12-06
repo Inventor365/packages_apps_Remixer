@@ -28,9 +28,11 @@ public class IslandShowsPreference extends Preference {
     /** The ids System UI reads, in the order of R.array.island_shows_entries. */
     private static final String[] IDS = {"music", "messages", "calls", "timers", "stopwatch",
             "screenrecord", "charging", "scores", "navigation", "live", "recording", "unlock",
-            "slider", "flashlight", "downloads", "buds", "hotspot", "vpn", "nowplaying"};
+            "slider", "flashlight", "downloads", "buds", "hotspot", "vpn", "nowplaying",
+            "cast", "lowbattery", "dnd", "clipboard"};
     private static final String KEY_OPTIN = "rr_island_optin";
-    private static final Set<String> OPTIN_IDS = Set.of("hotspot", "vpn", "nowplaying");
+    private static final Set<String> OPTIN_IDS = Set.of("hotspot", "vpn", "nowplaying",
+            "dnd", "clipboard");
 
     private final CharSequence[] mLabels;
     private final CharSequence mRingerLabel;

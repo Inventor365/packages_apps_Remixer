@@ -7,10 +7,14 @@ package com.resurrection.settings.island;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.database.ContentObserver;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.AttributeSet;
@@ -27,6 +31,7 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.settings.R;
 import com.android.systemui.rr.island.render.IslandPreviewView;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -38,16 +43,40 @@ import java.util.Random;
 public class IslandLookPreference extends Preference {
     private static final int COUNT = 4;
 
+    private static final String KEY_SURFACE = "rr_island_surface";
+    private static final String KEY_RIM_STRENGTH = "rr_island_rim_strength";
+    private static final String KEY_SWEEP_GLOW = "rr_island_sweep_glow";
+    private static final String KEY_SWEEP_COLOR = "rr_island_sweep_color";
+    private static final String KEY_SWEEP_STYLE = "rr_island_sweep_style";
+
+    private static final Uri URI_SURFACE = Settings.System.getUriFor(KEY_SURFACE);
+    private static final Uri URI_RIM_STRENGTH = Settings.System.getUriFor(KEY_RIM_STRENGTH);
+    private static final Uri URI_SWEEP_GLOW = Settings.System.getUriFor(KEY_SWEEP_GLOW);
+    private static final Uri URI_SWEEP_COLOR = Settings.System.getUriFor(KEY_SWEEP_COLOR);
+    private static final Uri URI_SWEEP_STYLE = Settings.System.getUriFor(KEY_SWEEP_STYLE);
+
     private final CharSequence[] mLooks;
     private final CharSequence[] mRims;
     private final List<View> mLookViews = new ArrayList<>();
     private final List<View> mRimViews = new ArrayList<>();
     private TextView mApply;
     private Runnable mOnPicked;
+    private WeakReference<IslandPreviewView> mPreview;
+    private boolean mObserving;
     private int mLook;
     private int mRim;
     private int mAppliedLook;
     private int mAppliedRim;
+
+    private final ContentObserver mStageObserver = new ContentObserver(
+            new Handler(Looper.getMainLooper())) {
+        @Override
+        public void onChange(boolean selfChange, Uri uri) {
+            final boolean sweepChanged = URI_SWEEP_COLOR.equals(uri)
+                    || URI_SWEEP_STYLE.equals(uri);
+            syncStage(resolvePreview(null), sweepChanged);
+        }
+    };
 
     public IslandLookPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -94,6 +123,37 @@ public class IslandLookPreference extends Preference {
             mRim = mAppliedRim;
         }
         update();
+        syncStage(resolvePreview(null), false);
+    }
+
+    @Override
+    public void onAttached() {
+        super.onAttached();
+        if (mObserving) {
+            return;
+        }
+        final ContentResolver resolver = getContext().getContentResolver();
+        resolver.registerContentObserver(URI_SURFACE, false, mStageObserver,
+                UserHandle.USER_CURRENT);
+        resolver.registerContentObserver(URI_RIM_STRENGTH, false, mStageObserver,
+                UserHandle.USER_CURRENT);
+        resolver.registerContentObserver(URI_SWEEP_GLOW, false, mStageObserver,
+                UserHandle.USER_CURRENT);
+        resolver.registerContentObserver(URI_SWEEP_COLOR, false, mStageObserver,
+                UserHandle.USER_CURRENT);
+        resolver.registerContentObserver(URI_SWEEP_STYLE, false, mStageObserver,
+                UserHandle.USER_CURRENT);
+        mObserving = true;
+    }
+
+    @Override
+    public void onDetached() {
+        if (mObserving) {
+            getContext().getContentResolver().unregisterContentObserver(mStageObserver);
+            mObserving = false;
+        }
+        mPreview = null;
+        super.onDetached();
     }
 
     private void readApplied() {
@@ -127,10 +187,48 @@ public class IslandLookPreference extends Preference {
         update();
     }
 
-    private static void sweep(View anchor) {
-        final View preview = anchor.getRootView().findViewById(R.id.island_preview);
-        if (preview instanceof IslandPreviewView) {
-            ((IslandPreviewView) preview).triggerSweep();
+    private IslandPreviewView resolvePreview(View anchor) {
+        if (anchor != null) {
+            final View found = anchor.getRootView().findViewById(R.id.island_preview);
+            if (found instanceof IslandPreviewView) {
+                final IslandPreviewView preview = (IslandPreviewView) found;
+                mPreview = new WeakReference<>(preview);
+                return preview;
+            }
+        }
+        return mPreview != null ? mPreview.get() : null;
+    }
+
+    private void syncStage(IslandPreviewView preview, boolean triggerSweep) {
+        if (preview == null) {
+            return;
+        }
+        final ContentResolver resolver = getContext().getContentResolver();
+        final int surface = Settings.System.getIntForUser(resolver, KEY_SURFACE, 0,
+                UserHandle.USER_CURRENT);
+        final int rimStrength = Settings.System.getIntForUser(resolver, KEY_RIM_STRENGTH, 100,
+                UserHandle.USER_CURRENT);
+        final boolean sweepGlow = Settings.System.getIntForUser(resolver, KEY_SWEEP_GLOW, 1,
+                UserHandle.USER_CURRENT) != 0;
+        final int sweepColor = Settings.System.getIntForUser(resolver, KEY_SWEEP_COLOR, 0,
+                UserHandle.USER_CURRENT);
+        final int sweepStyle = Settings.System.getIntForUser(resolver, KEY_SWEEP_STYLE, 1,
+                UserHandle.USER_CURRENT);
+        preview.setSurface(surface);
+        preview.setRimStrength(rimStrength);
+        preview.setSweepGlow(sweepGlow);
+        preview.setSweepColor(sweepColor);
+        preview.setSweepStyle(sweepStyle);
+        if (triggerSweep && sweepGlow) {
+            preview.triggerSweep();
+        }
+    }
+
+    private void sweep(View anchor) {
+        final IslandPreviewView preview = resolvePreview(anchor);
+        if (preview != null) {
+            syncStage(preview, false);
+            preview.triggerSweep();
         } else {
             IslandPreviewView.triggerActiveSweep();
         }
@@ -184,9 +282,16 @@ public class IslandLookPreference extends Preference {
                 ColorStateList.valueOf(ui.outline), 48, ui.ripple);
         sweep.setEnabled(enabled);
         sweep.setAlpha(enabled ? 1f : 0.5f);
-        sweep.setOnClickListener(IslandLookPreference::sweep);
+        sweep.setOnClickListener(this::sweep);
 
         update();
+        final View itemView = holder.itemView;
+        final IslandPreviewView bound = resolvePreview(itemView);
+        if (bound != null) {
+            syncStage(bound, false);
+        } else {
+            itemView.post(() -> syncStage(resolvePreview(itemView), false));
+        }
     }
 
     /** A look's tile and name; the whole column is the button. */
