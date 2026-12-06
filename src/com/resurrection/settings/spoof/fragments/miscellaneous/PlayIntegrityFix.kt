@@ -205,7 +205,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                 val profiles = withContext(Dispatchers.IO) {
                     PixelDeviceRepository.getProfiles(requireContext(), true)
                 }
-                val defaultCodename = PixelDeviceRepository.getDefaultPhoneCodename(profiles)
+                val defaultCodename = PixelDeviceRepository.getDefaultPifCodename(profiles)
                 val matched = withContext(Dispatchers.IO) {
                     PixelDeviceRepository.getProfileByCodename(requireContext(), defaultCodename, false)
                 } ?: return@launch
