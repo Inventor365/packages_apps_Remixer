@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/depth_title">
+
+    <com.resurrection.settings.depth.DepthNoticePreference
+        android:key="depth_notice" />
+
+    <lineageos.preference.SystemSettingMainSwitchPreference
+        android:key="rr_depth_enabled"
+        android:title="@string/depth_use"
+        android:defaultValue="false" />
+
+    <PreferenceCategory
+        android:key="depth_framing_category"
+        android:title="@string/depth_framing">
+        <com.resurrection.settings.depth.DepthFramingPreference
+            android:key="rr_depth_framing"
+            android:summary="@string/depth_framing_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="depth_depth_category"
+        android:title="@string/depth_depth">
+        <com.resurrection.settings.depth.DepthSegmentsPreference
+            android:key="rr_depth_parallax"
+            android:title="@string/depth_tilt"
+            android:summary="@string/depth_tilt_summary" />
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_depth_fade"
+            android:title="@string/depth_fade"
+            android:defaultValue="30"
+            android:max="100"
+            app:min="0" />
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_depth_opacity"
+            android:title="@string/depth_opacity"
+            android:defaultValue="100"
+            android:max="100"
+            app:min="20" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="depth_motion_category"
+        android:title="@string/depth_motion">
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_depth_aod_reveal"
+            android:title="@string/depth_aod_reveal"
+            android:summary="@string/depth_aod_reveal_summary"
+            android:defaultValue="true" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_depth_unlock_lift"
+            android:title="@string/depth_unlock_lift"
+            android:summary="@string/depth_unlock_lift_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="depth_subject_category"
+        android:title="@string/depth_subject">
+        <Preference
+            android:key="depth_edit_subject"
+            android:layout="@layout/remixer_depth_subject"
+            android:title="@string/depth_studio_title"
+            android:summary="@string/depth_subject_none" />
+        <Preference
+            android:key="depth_remove_subject"
+            android:title="@string/depth_remove"
+            android:summary="@string/depth_remove_summary"
+            app:isPreferenceVisible="false" />
+    </PreferenceCategory>
+
+    <Preference
+        android:key="depth_footer"
+        android:summary="@string/depth_footer"
+        android:selectable="false" />
+</PreferenceScreen>

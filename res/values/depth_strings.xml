@@ -4,6 +4,62 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Depth wallpaper page -->
+    <string name="depth_title">Depth wallpaper</string>
+    <string name="depth_summary">Put your photo\'s subject in front of the clock</string>
+    <string name="depth_use">Use depth wallpaper</string>
+    <string name="depth_stage_description">Lock screen preview. Tap to replay the wake</string>
+    <string name="depth_remix">Remix it</string>
+    <string name="depth_wake">Wake</string>
+    <string name="depth_tilt_stepper">Tilt <xliff:g id="level" example="Subtle">%1$s</xliff:g></string>
+    <string name="depth_tilt_less">Less tilt</string>
+    <string name="depth_tilt_more">More tilt</string>
+    <string name="depth_live">Live</string>
+    <string name="depth_legend_clock">Clock</string>
+    <string name="depth_legend_subject">Subject</string>
+    <string name="depth_legend_wall">Wall</string>
+    <string name="depth_legend_shift">±<xliff:g id="dp" example="6">%1$d</xliff:g></string>
+    <string name="depth_legend_unit">dp at full tilt</string>
+    <string name="depth_framing">Clock framing</string>
+    <string name="depth_framing_summary">Auto-fits the time around your subject</string>
+    <string name="depth_framing_behind">Behind</string>
+    <string name="depth_framing_stacked">Stacked</string>
+    <string name="depth_framing_framed">Framed</string>
+    <string name="depth_framing_in_front">In front</string>
+    <string name="depth_depth">Depth</string>
+    <string name="depth_tilt">3D tilt</string>
+    <string name="depth_tilt_summary">The gyro slides the clock behind the subject</string>
+    <string name="depth_tilt_value">clock ±<xliff:g id="dp" example="6">%1$d</xliff:g> dp</string>
+    <string name="depth_tilt_off">Off</string>
+    <string name="depth_tilt_subtle">Subtle</string>
+    <string name="depth_tilt_strong">Strong</string>
+    <string name="depth_fade">Bottom fade</string>
+    <string name="depth_fade_summary">Blends the subject into the widgets area · <xliff:g id="dp" example="138">%1$d</xliff:g> dp</string>
+    <string name="depth_fade_off">Off · the subject runs to the bottom</string>
+    <string name="depth_opacity">Subject opacity</string>
+    <string name="depth_opacity_summary">Lower it to let the clock show through · <xliff:g id="percent" example="100">%1$d</xliff:g> %%</string>
+    <string name="depth_motion">Motion</string>
+    <string name="depth_aod_reveal">AOD reveal</string>
+    <string name="depth_aod_reveal_summary">Subject stays as dim ink with an accent hairline; waking reveals the photo around it</string>
+    <string name="depth_unlock_lift">Unlock lift</string>
+    <string name="depth_unlock_lift_summary">The cut-out lifts off and fades as you unlock</string>
+    <string name="depth_subject">Subject</string>
+    <string name="depth_subject_ready">Cut out for this wallpaper</string>
+    <string name="depth_subject_stale">Cut for an older wallpaper</string>
+    <string name="depth_subject_none">Pick a cut-out image</string>
+    <string name="depth_remove">Remove subject</string>
+    <string name="depth_remove_summary">The lock screen goes back to the plain photo</string>
+    <string name="depth_remove_title">Remove the subject?</string>
+    <string name="depth_remove_message">Depth wallpaper turns off until you cut a subject out again.</string>
+    <string name="depth_footer">Widgets, Now Bar and notifications always stay above the subject. The subject fades out when you pull down the shade.</string>
+    <string name="depth_notice_none_title">Pick a subject first</string>
+    <string name="depth_notice_none">Cut the subject out of your lock screen photo to put it in front of the clock.</string>
+    <string name="depth_notice_stale_title">The wallpaper changed.</string>
+    <string name="depth_notice_stale">Cut the subject out again.</string>
+    <string name="depth_notice_unsupported_title">Depth isn\'t available</string>
+    <string name="depth_notice_service_title">Couldn\'t load the lock screen</string>
+    <string name="depth_retry">Try again</string>
+
     <!-- Subject studio -->
     <string name="depth_studio_title">Edit subject</string>
     <string name="depth_studio_canvas">Subject editor. Drag the handle to compare before and after</string>

@@ -6,6 +6,12 @@
         android:key="remixer_clock_faces"
         android:title="@string/remixer_clock_faces" />
 
+    <Preference
+        android:key="remixer_depth"
+        android:title="@string/depth_title"
+        android:summary="@string/depth_summary"
+        android:fragment="com.resurrection.settings.depth.DepthSettings" />
+
     <lineageos.preference.SecureSettingSwitchPreference
         android:key="lockscreen_weather_enabled"
         android:title="@string/glance_title"
