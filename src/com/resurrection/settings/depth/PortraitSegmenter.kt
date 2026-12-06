@@ -18,6 +18,9 @@
 package com.resurrection.settings.depth
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
+import android.content.res.AssetManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -25,10 +28,12 @@ import android.graphics.Paint
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.util.Log
-import java.io.File
-import java.io.FileOutputStream
+import java.io.FileInputStream
+import java.io.FileNotFoundException
+import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.nio.channels.FileChannel
 import kotlin.math.min
 import kotlin.math.roundToInt
 import org.tensorflow.lite.DataType
@@ -47,67 +52,112 @@ private const val TAG = "PortraitSegmenter"
 private const val RAID_MODEL = "mobile_bg_removal_mosaic_dm1_w_metadata.f16.tflite"
 private const val DEEP_MATTING_MODEL = "deep_matting.tflite"
 private const val FG_ESTIMATION_MODEL = "foreground_estimator_5680_512_512.tflite"
-private const val MODELS_DIR = "segmentation_models_v2"
+
+/**
+ * Google's Magic Portrait wallpaper app, which ships these models. They are read from its APK in
+ * place: never copied, cached, hosted or downloaded.
+ */
+private const val MODELS_PACKAGE = "com.google.android.apps.magicportrait"
+private const val MAX_MODEL_BYTES = 64 shl 20
 
 class PortraitSegmenter(private val context: Context) {
 
-    private var raidModelFile: File? = null
-    private var mattingModelFile: File? = null
-    private var fgEstModelFile: File? = null
+    private var models: AssetManager? = null
     private var hasFullPipeline = false
     private val interpreterOptions = Interpreter.Options().apply { setNumThreads(4) }
 
-    fun init() {
-        try {
-            raidModelFile = cacheModel(RAID_MODEL)
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to cache RAID model", e)
-            return
+    companion object {
+        /** True when Magic Portrait is a system app, enabled for this user, with its models. */
+        @JvmStatic
+        fun isAvailable(context: Context): Boolean =
+            modelAssets(context)?.let { hasModel(it, RAID_MODEL) } ?: false
+
+        /**
+         * Magic Portrait's assets, from a system copy only: Settings runs as system and must not
+         * parse flatbuffers from an app anyone could install under that name.
+         */
+        private fun modelAssets(context: Context): AssetManager? {
+            return try {
+                val info = context.packageManager.getApplicationInfo(MODELS_PACKAGE,
+                    PackageManager.ApplicationInfoFlags.of(PackageManager.MATCH_SYSTEM_ONLY.toLong()))
+                if (!info.enabled || (info.flags and ApplicationInfo.FLAG_SYSTEM) == 0) {
+                    return null
+                }
+                val app = context.createPackageContext(MODELS_PACKAGE, 0)
+                if ((app.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM) == 0) null
+                else app.assets
+            } catch (e: PackageManager.NameNotFoundException) {
+                null
+            } catch (e: RuntimeException) {
+                null
+            }
         }
-        try {
-            mattingModelFile = cacheModel(DEEP_MATTING_MODEL)
-        } catch (e: Exception) {
-            Log.w(TAG, "Deep matting model not available", e)
+
+        private fun hasModel(assets: AssetManager, fileName: String): Boolean = try {
+            assets.open(fileName, AssetManager.ACCESS_STREAMING).close()
+            true
+        } catch (e: IOException) {
+            false
         }
-        try {
-            fgEstModelFile = cacheModel(FG_ESTIMATION_MODEL)
-        } catch (e: Exception) {
-            Log.w(TAG, "FG estimation model not available", e)
-        }
-        hasFullPipeline = mattingModelFile != null && fgEstModelFile != null
-        Log.d(TAG, "Pipeline: ${if (hasFullPipeline) "FULL 3-stage" else "RAID-only fallback"}")
     }
 
-    fun isReady(): Boolean = raidModelFile != null
-
-    private fun cacheModel(fileName: String): File {
-        val deContext = context.createDeviceProtectedStorageContext()
-        val modelsDir = File(deContext.cacheDir.absolutePath, MODELS_DIR)
-        modelsDir.mkdirs()
-        val cachedModel = File(modelsDir, fileName)
-        if (!cachedModel.exists() || cachedModel.length() == 0L) {
-            cachedModel.delete()
-            context.assets.open(fileName).use { input ->
-                FileOutputStream(cachedModel).use { output -> input.copyTo(output) }
-            }
-            Log.d(TAG, "Cached model $fileName: ${cachedModel.length()} bytes")
+    fun init() {
+        val assets = modelAssets(context)
+        if (assets == null || !hasModel(assets, RAID_MODEL)) {
+            Log.w(TAG, "Magic Portrait models not available")
+            return
         }
-        return cachedModel
+        models = assets
+        hasFullPipeline = hasModel(assets, DEEP_MATTING_MODEL) && hasModel(assets, FG_ESTIMATION_MODEL)
+    }
+
+    fun isReady(): Boolean = models != null
+
+    /**
+     * A model straight from Magic Portrait's APK: a stored one is mapped in place, a compressed
+     * one is inflated into a direct buffer.
+     */
+    private fun loadModel(assets: AssetManager, fileName: String): ByteBuffer {
+        try {
+            assets.openFd(fileName).use { fd ->
+                FileInputStream(fd.fileDescriptor).use { input ->
+                    return input.channel.map(FileChannel.MapMode.READ_ONLY, fd.startOffset,
+                        fd.declaredLength)
+                }
+            }
+        } catch (e: FileNotFoundException) {
+            // Compressed in the APK, so there is no descriptor for it.
+        }
+        assets.open(fileName, AssetManager.ACCESS_STREAMING).use { input ->
+            val size = input.available()
+            if (size <= 0 || size > MAX_MODEL_BYTES) {
+                throw IOException("$fileName: bad size $size")
+            }
+            val model = ByteBuffer.allocateDirect(size).order(ByteOrder.nativeOrder())
+            val chunk = ByteArray(1 shl 16)
+            while (model.hasRemaining()) {
+                val read = input.read(chunk, 0, min(chunk.size, model.remaining()))
+                if (read < 0) throw IOException("$fileName: short read")
+                model.put(chunk, 0, read)
+            }
+            model.rewind()
+            return model
+        }
     }
 
     fun segment(bitmap: Bitmap): Bitmap? {
-        val raidFile = raidModelFile ?: return null
-        return if (hasFullPipeline) runFullPipeline(raidFile, bitmap) else fallbackSegment(raidFile, bitmap)
+        val assets = models ?: return null
+        return if (hasFullPipeline) runFullPipeline(assets, bitmap) else fallbackSegment(assets, bitmap)
     }
 
-    private fun runFullPipeline(raidFile: File, bitmap: Bitmap): Bitmap? {
+    private fun runFullPipeline(assets: AssetManager, bitmap: Bitmap): Bitmap? {
         return try {
             val startTime = System.currentTimeMillis()
 
             val raidOutputBuffers = HashMap<Int, TensorBuffer>()
             val raidInputImage: TensorImage
             val coarseMask: Bitmap
-            Interpreter(raidFile, interpreterOptions).use { raid ->
+            Interpreter(loadModel(assets, RAID_MODEL), interpreterOptions).use { raid ->
                 raidInputImage = convertRaidInput(raid, bitmap)
                 runModel(raid, arrayOf(raidInputImage.tensorBuffer.buffer), raidOutputBuffers)
                 coarseMask = convertRaidOutput(raidOutputBuffers, raid)
@@ -119,7 +169,7 @@ class PortraitSegmenter(private val context: Context) {
             val confidenceBitmap: Bitmap
             val refinedAlpha: Bitmap
             val mattingOutputShape: IntArray
-            Interpreter(mattingModelFile!!, interpreterOptions).use { matting ->
+            Interpreter(loadModel(assets, DEEP_MATTING_MODEL), interpreterOptions).use { matting ->
                 val mattingInputImage = convertMattingImageInput(matting, bitmap)
                 val mattingMaskBuffer = convertMaskToInputBuffer(matting, coarseMask)
                 runModel(matting, arrayOf(mattingInputImage.tensorBuffer.buffer, mattingMaskBuffer), mattingOutputBuffers)
@@ -134,7 +184,7 @@ class PortraitSegmenter(private val context: Context) {
             val t3 = System.currentTimeMillis()
             val fgEstOutputBuffers = HashMap<Int, TensorBuffer>()
             val fgEstMaskTensor: TensorBuffer
-            Interpreter(fgEstModelFile!!, interpreterOptions).use { fgEst ->
+            Interpreter(loadModel(assets, FG_ESTIMATION_MODEL), interpreterOptions).use { fgEst ->
                 val fgEstInputImage = normalizeFgEstInput(raidInputImage)
                 fgEstMaskTensor = convertMaskToInputTensor(fgEst, refinedAlpha)
                 runModel(fgEst, arrayOf(fgEstInputImage.tensorBuffer.buffer, fgEstMaskTensor.buffer), fgEstOutputBuffers)
@@ -162,7 +212,7 @@ class PortraitSegmenter(private val context: Context) {
             scaledFGColors
         } catch (e: Exception) {
             Log.e(TAG, "Full pipeline failed, falling back to RAID-only", e)
-            fallbackSegment(raidFile, bitmap)
+            fallbackSegment(assets, bitmap)
         }
     }
 
@@ -303,12 +353,12 @@ class PortraitSegmenter(private val context: Context) {
         return scaled
     }
 
-    private fun fallbackSegment(raidFile: File, bitmap: Bitmap): Bitmap? {
+    private fun fallbackSegment(assets: AssetManager, bitmap: Bitmap): Bitmap? {
         return try {
             val raidOutputBuffers = HashMap<Int, TensorBuffer>()
             val maskIdx: Int
             val shape: IntArray
-            Interpreter(raidFile, interpreterOptions).use { interp ->
+            Interpreter(loadModel(assets, RAID_MODEL), interpreterOptions).use { interp ->
                 val inputImage = convertRaidInput(interp, bitmap)
                 runModel(interp, arrayOf(inputImage.tensorBuffer.buffer), raidOutputBuffers)
                 maskIdx = 1
@@ -402,9 +452,7 @@ class PortraitSegmenter(private val context: Context) {
     }
 
     fun release() {
-        raidModelFile = null
-        mattingModelFile = null
-        fgEstModelFile = null
+        models = null
         hasFullPipeline = false
     }
 }
