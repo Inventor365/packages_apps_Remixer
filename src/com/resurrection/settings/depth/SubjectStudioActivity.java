@@ -728,11 +728,17 @@ public class SubjectStudioActivity extends FragmentActivity
         if (!mReady || mSaving || !mCanvas.hasContent() || mFrame == null) {
             return;
         }
+        // The save reads its own copy: Close or a new import recycles the canvas's meanwhile.
+        final Bitmap live = mCanvas.source();
+        final Bitmap source = live != null ? live.copy(Bitmap.Config.ARGB_8888, false) : null;
+        if (live != null && source == null) {
+            Toast.makeText(this, R.string.depth_error_invalid, Toast.LENGTH_LONG).show();
+            return;
+        }
         mSaving = true;
         update();
         final Context app = getApplicationContext();
         final SubjectEdit.State state = mCanvas.state();
-        final Bitmap source = mCanvas.source();
         final File wallFile = mWallFile;
         final DepthClient.Frame frame = mFrame;
         final float density = mUi.density;
@@ -743,6 +749,9 @@ public class SubjectStudioActivity extends FragmentActivity
             });
         } catch (RejectedExecutionException e) {
             mSaving = false;
+            if (source != null) {
+                source.recycle();
+            }
         }
     }
 
@@ -773,6 +782,9 @@ public class SubjectStudioActivity extends FragmentActivity
         } finally {
             if (cut != null) {
                 cut.recycle();
+            }
+            if (source != null) {
+                source.recycle();
             }
             DepthImages.delete(out);
         }
