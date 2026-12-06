@@ -62,6 +62,8 @@
 
     <!-- Subject studio -->
     <string name="depth_studio_title">Edit subject</string>
+    <!-- The share sheet's name for the studio -->
+    <string name="depth_share_label">Set as depth subject</string>
     <string name="depth_studio_canvas">Subject editor. Drag the handle to compare before and after</string>
     <string name="depth_close">Close</string>
     <string name="depth_reset">Reset</string>

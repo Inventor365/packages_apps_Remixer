@@ -5,6 +5,7 @@
 package com.resurrection.settings.depth;
 
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.ContentProvider;
 import android.content.ContentResolver;
 import android.content.Context;
@@ -145,7 +146,22 @@ public class SubjectStudioActivity extends FragmentActivity
                     }
                 });
         bindViews();
-        load(null);
+        load(sharedUri(getIntent()));
+    }
+
+    /**
+     * The image another app shared as the subject, or null. The manifest makes the sharing app
+     * prove it can read the image itself, so the studio is no way around a provider's rules.
+     */
+    private static Uri sharedUri(Intent intent) {
+        if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction())) {
+            return null;
+        }
+        final ClipData clip = intent.getClipData();
+        if (clip != null && clip.getItemCount() > 0 && clip.getItemAt(0).getUri() != null) {
+            return clip.getItemAt(0).getUri();
+        }
+        return intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri.class);
     }
 
     @Override
@@ -543,6 +559,9 @@ public class SubjectStudioActivity extends FragmentActivity
         if (source.error != 0 || source.bitmap == null) {
             Toast.makeText(this, source.error != 0 ? source.error : R.string.depth_bad_image,
                     Toast.LENGTH_LONG).show();
+            if (!mCanvas.hasSource()) {
+                showMessage(R.string.depth_canvas_empty);
+            }
             return;
         }
         mSourceName = source.name;
