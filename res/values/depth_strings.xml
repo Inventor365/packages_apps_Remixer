@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The Resurrected Remix Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Subject studio -->
+    <string name="depth_studio_title">Edit subject</string>
+    <string name="depth_studio_canvas">Subject editor. Drag the handle to compare before and after</string>
+    <string name="depth_close">Close</string>
+    <string name="depth_reset">Reset</string>
+    <string name="depth_before">Before</string>
+    <string name="depth_after">After</string>
+    <string name="depth_tool_auto">Auto cut</string>
+    <string name="depth_tool_add">Add</string>
+    <string name="depth_tool_erase">Erase</string>
+    <string name="depth_tool_soft">Softness</string>
+    <string name="depth_tool_move">Move</string>
+    <string name="depth_tool_undo">Undo</string>
+    <string name="depth_soon">Soon</string>
+    <string name="depth_auto_soon">Auto cut is coming soon</string>
+    <string name="depth_move_hint">Drag to line it up</string>
+    <string name="depth_lined_up">Lined up with the photo</string>
+    <string name="depth_move_detail">X <xliff:g id="x" example="14">%1$d</xliff:g> · Y <xliff:g id="y" example="-12">%2$d</xliff:g> dp · snaps to fit</string>
+    <string name="depth_move_empty">Pick a cut-out below to place it</string>
+    <string name="depth_smaller">Smaller</string>
+    <string name="depth_bigger">Bigger</string>
+    <string name="depth_percent"><xliff:g id="percent" example="104">%1$d</xliff:g> %%</string>
+    <string name="depth_dp"><xliff:g id="dp" example="22">%1$d</xliff:g> dp</string>
+    <string name="depth_add_brush">Add brush</string>
+    <string name="depth_erase_brush">Erase brush</string>
+    <string name="depth_softness">Edge softness</string>
+    <string name="depth_import">Use a cut-out image</string>
+    <string name="depth_import_none">A PNG with a transparent background</string>
+    <string name="depth_import_found"><xliff:g id="name" example="subject.png">%1$s</xliff:g> · alpha found</string>
+    <string name="depth_import_current">The current subject</string>
+    <string name="depth_import_image">Image</string>
+    <string name="depth_pick">Pick</string>
+    <string name="depth_replace">Replace</string>
+    <string name="depth_apply">Apply</string>
+    <string name="depth_saving">Saving…</string>
+    <string name="depth_saved">Subject saved</string>
+    <string name="depth_loading">Loading the wallpaper…</string>
+    <string name="depth_canvas_empty">Pick a cut-out image below, or paint the subject with Add</string>
+    <string name="depth_no_alpha">This image has no transparent background. Use a cut-out: copy the subject in Photos or Gallery, or remove the background in any editor</string>
+    <string name="depth_bad_image">Couldn\'t open that image</string>
+    <string name="depth_empty_image">That image is fully transparent</string>
+    <string name="depth_error_invalid">Couldn\'t save the subject. Try again</string>
+    <string name="depth_error_empty">Nothing is picked out. Add some of the photo first</string>
+    <string name="depth_error_stale">The wallpaper changed while you were editing. Open Edit subject again</string>
+    <string name="depth_error_unsupported">Depth needs a photo as the lock screen wallpaper</string>
+    <string name="depth_error_service">System UI didn\'t answer. Try again</string>
+</resources>
