@@ -25,6 +25,7 @@ import android.os.PowerManager;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -586,7 +587,7 @@ public class DepthSettings extends SettingsPreferenceFragment {
         final int current = DepthFaces.current(context);
         if (entry != current && (current == DepthFaces.SYSTEM) != (entry == DepthFaces.SYSTEM)) {
             // The lock screen sets custom faces up when System UI starts.
-            new MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_Remixer_AlertDialog)
+            dialog()
                     .setTitle(R.string.clock_faces_restart_title)
                     .setMessage(R.string.clock_faces_restart_message)
                     .setNegativeButton(android.R.string.cancel, null)
@@ -752,8 +753,15 @@ public class DepthSettings extends SettingsPreferenceFragment {
         updateLook();
     }
 
+    /** Settings' theme has none of Material 3's colours, so the dialog brings its own. */
+    private MaterialAlertDialogBuilder dialog() {
+        return new MaterialAlertDialogBuilder(new ContextThemeWrapper(getContext(),
+                com.google.android.material.R.style.Theme_Material3_DynamicColors_DayNight),
+                R.style.ThemeOverlay_Remixer_AlertDialog);
+    }
+
     private void confirmRemove() {
-        new MaterialAlertDialogBuilder(getContext(), R.style.ThemeOverlay_Remixer_AlertDialog)
+        dialog()
                 .setTitle(R.string.depth_remove_title)
                 .setMessage(R.string.depth_remove_message)
                 .setNegativeButton(android.R.string.cancel, null)
