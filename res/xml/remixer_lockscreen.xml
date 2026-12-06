@@ -2,106 +2,136 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/remixer_lockscreen">
 
-    <Preference
-        android:key="remixer_clock_faces"
-        android:title="@string/remixer_clock_faces" />
+    <PreferenceCategory
+        android:key="lock_category_clock"
+        android:title="@string/lock_category_clock">
 
-    <Preference
-        android:key="remixer_depth"
-        android:title="@string/depth_title"
-        android:summary="@string/depth_summary"
-        android:fragment="com.resurrection.settings.depth.DepthSettings" />
+        <Preference
+            android:key="remixer_clock_faces"
+            android:title="@string/remixer_clock_faces" />
 
-    <lineageos.preference.SecureSettingSwitchPreference
-        android:key="lockscreen_weather_enabled"
-        android:title="@string/glance_title"
-        android:summary="@string/glance_summary"
-        android:defaultValue="true" />
+        <Preference
+            android:key="remixer_depth"
+            android:title="@string/depth_title"
+            android:summary="@string/depth_summary"
+            android:fragment="com.resurrection.settings.depth.DepthSettings" />
 
-    <Preference
-        android:key="remixer_aod"
-        android:title="@string/aod_title"
-        android:fragment="com.resurrection.settings.aod.AodSettings" />
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="lockscreen_weather_enabled"
+            android:title="@string/glance_title"
+            android:summary="@string/glance_summary"
+            android:defaultValue="true" />
 
-    <lineageos.preference.SecureSettingSwitchPreference
-        android:key="doze_tap_gesture_ambient"
-        android:title="@string/lockscreen_tap_ambient_title"
-        android:summary="@string/lockscreen_tap_ambient_summary"
-        android:defaultValue="false" />
+        <Preference
+            android:key="remixer_weather"
+            android:title="@string/remixer_weather"
+            android:summary="@string/remixer_weather_page_summary"
+            android:fragment="com.resurrection.settings.RemixerSection">
+            <extra android:name="section" android:value="weather" />
+        </Preference>
+    </PreferenceCategory>
 
-    <Preference
-        android:key="remixer_nightstand"
-        android:title="@string/nightstand_title"
-        android:summary="@string/nightstand_summary"
-        android:fragment="com.resurrection.settings.nightstand.NightstandSettings" />
+    <PreferenceCategory
+        android:key="lock_category_ambient"
+        android:title="@string/lock_category_ambient">
 
-    <Preference
-        android:key="remixer_udfps_icon"
-        android:title="@string/remixer_udfps_icon"
-        android:summary="@string/remixer_udfps_icon_summary" />
+        <Preference
+            android:key="remixer_aod"
+            android:title="@string/aod_title"
+            android:fragment="com.resurrection.settings.aod.AodSettings" />
 
-    <Preference
-        android:key="remixer_udfps_animation"
-        android:title="@string/remixer_udfps_animation"
-        android:summary="@string/remixer_udfps_animation_summary" />
+        <lineageos.preference.SecureSettingSwitchPreference
+            android:key="doze_tap_gesture_ambient"
+            android:title="@string/lockscreen_tap_ambient_title"
+            android:summary="@string/lockscreen_tap_ambient_summary"
+            android:defaultValue="false" />
 
-    <Preference
-        android:key="remixer_lock_media_style"
-        android:title="@string/remixer_lock_media_style" />
+        <Preference
+            android:key="remixer_nightstand"
+            android:title="@string/nightstand_title"
+            android:summary="@string/nightstand_summary"
+            android:fragment="com.resurrection.settings.nightstand.NightstandSettings" />
 
-    <Preference
-        android:key="now_bar_page"
-        android:title="@string/now_bar_title"
-        android:summary="@string/now_bar_summary"
-        android:fragment="com.resurrection.settings.nowbar.NowBarSettings" />
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="pocket_judge"
+            android:title="@string/pocket_mode_title"
+            android:summary="@string/pocket_mode_summary"
+            android:defaultValue="false" />
+    </PreferenceCategory>
 
-    <Preference
-        android:key="remixer_lockscreen_shortcuts"
-        android:title="@string/lockscreen_quick_affordances_title" />
+    <PreferenceCategory
+        android:key="lock_category_fingerprint"
+        android:title="@string/lock_category_fingerprint">
 
-    <lineageos.preference.SystemSettingSwitchPreference
-        android:key="rr_lockscreen_shortcut_swipe"
-        android:title="@string/lockscreen_shortcut_swipe_title"
-        android:summary="@string/lockscreen_shortcut_swipe_summary"
-        android:defaultValue="false" />
+        <Preference
+            android:key="remixer_udfps_icon"
+            android:title="@string/remixer_udfps_icon"
+            android:summary="@string/remixer_udfps_icon_summary" />
 
-    <Preference
-        android:key="remixer_quick_launch"
-        android:title="@string/quick_launch_main" />
+        <Preference
+            android:key="remixer_udfps_animation"
+            android:title="@string/remixer_udfps_animation"
+            android:summary="@string/remixer_udfps_animation_summary" />
 
-    <Preference
-        android:key="remixer_charging_animation"
-        android:title="@string/charging_animation_title"
-        android:summary="@string/charging_animation_summary" />
+        <Preference
+            android:key="remixer_quick_launch"
+            android:title="@string/quick_launch_main" />
+    </PreferenceCategory>
 
-    <Preference
-        android:key="remixer_charging_effects"
-        android:title="@string/charging_effects_title" />
+    <PreferenceCategory
+        android:key="lock_category_media"
+        android:title="@string/lock_category_media">
 
-    <lineageos.preference.SystemSettingSwitchPreference
-        android:key="pocket_judge"
-        android:title="@string/pocket_mode_title"
-        android:summary="@string/pocket_mode_summary"
-        android:defaultValue="false" />
+        <Preference
+            android:key="remixer_lock_media_style"
+            android:title="@string/remixer_lock_media_style" />
 
-    <lineageos.preference.SystemSettingSwitchPreference
-        android:key="lockscreen_battery_info"
-        android:title="@string/lockscreen_battery_info_title"
-        android:summary="@string/lockscreen_battery_info_summary"
-        android:defaultValue="true" />
+        <Preference
+            android:key="now_bar_page"
+            android:title="@string/now_bar_title"
+            android:summary="@string/now_bar_summary"
+            android:fragment="com.resurrection.settings.nowbar.NowBarSettings" />
+    </PreferenceCategory>
 
-    <lineageos.preference.SystemSettingSwitchPreference
-        android:key="screen_on_time_info"
-        android:title="@string/screen_on_time_title"
-        android:summary="@string/screen_on_time_summary"
-        android:defaultValue="true" />
+    <PreferenceCategory
+        android:key="lock_category_shortcuts"
+        android:title="@string/lock_category_shortcuts">
 
-    <Preference
-        android:key="remixer_weather"
-        android:title="@string/remixer_weather"
-        android:summary="@string/remixer_weather_page_summary"
-        android:fragment="com.resurrection.settings.RemixerSection">
-        <extra android:name="section" android:value="weather" />
-    </Preference>
+        <Preference
+            android:key="remixer_lockscreen_shortcuts"
+            android:title="@string/lockscreen_quick_affordances_title" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="rr_lockscreen_shortcut_swipe"
+            android:title="@string/lockscreen_shortcut_swipe_title"
+            android:summary="@string/lockscreen_shortcut_swipe_summary"
+            android:defaultValue="false" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="lock_category_charging"
+        android:title="@string/lock_category_charging">
+
+        <Preference
+            android:key="remixer_charging_animation"
+            android:title="@string/charging_animation_title"
+            android:summary="@string/charging_animation_summary" />
+
+        <Preference
+            android:key="remixer_charging_effects"
+            android:title="@string/charging_effects_title" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="lockscreen_battery_info"
+            android:title="@string/lockscreen_battery_info_title"
+            android:summary="@string/lockscreen_battery_info_summary"
+            android:defaultValue="true" />
+
+        <lineageos.preference.SystemSettingSwitchPreference
+            android:key="screen_on_time_info"
+            android:title="@string/screen_on_time_title"
+            android:summary="@string/screen_on_time_summary"
+            android:defaultValue="true" />
+    </PreferenceCategory>
 
 </PreferenceScreen>

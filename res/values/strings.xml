@@ -87,6 +87,12 @@
     <string name="remixer_theme_summary">Fonts, accents, and wallpapers</string>
     <string name="remixer_lockscreen">Lock screen</string>
     <string name="remixer_lockscreen_summary">UDFPS, charging info and weather</string>
+    <string name="lock_category_clock">Clock</string>
+    <string name="lock_category_ambient">Always-on and wake</string>
+    <string name="lock_category_fingerprint">Fingerprint</string>
+    <string name="lock_category_media">Media</string>
+    <string name="lock_category_shortcuts">Shortcuts</string>
+    <string name="lock_category_charging">Charging</string>
     <string name="remixer_udfps">UDFPS</string>
     <string name="remixer_udfps_icon">UDFPS icon</string>
     <string name="remixer_udfps_icon_summary">Shown over the fingerprint sensor</string>

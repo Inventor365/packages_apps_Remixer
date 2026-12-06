@@ -15,6 +15,8 @@ import android.widget.Toast;
 import androidx.core.graphics.ColorUtils;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
@@ -181,8 +183,18 @@ public class RemixerSection extends SettingsPreferenceFragment {
 
     private void removeUnless(String key, boolean keep) {
         final Preference preference = findPreference(key);
-        if (preference != null && !keep) {
-            getPreferenceScreen().removePreference(preference);
+        if (preference == null || keep) {
+            return;
+        }
+        final PreferenceGroup parent = preference.getParent();
+        if (parent == null) {
+            return;
+        }
+        parent.removePreference(preference);
+        // A category left with nothing in it would show a bare header.
+        if (parent instanceof PreferenceCategory && parent.getPreferenceCount() == 0
+                && parent.getParent() != null) {
+            parent.getParent().removePreference(parent);
         }
     }
 
