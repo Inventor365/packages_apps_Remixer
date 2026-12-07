@@ -43,12 +43,14 @@ import java.util.Random;
 public class IslandLookPreference extends Preference {
     private static final int COUNT = 4;
 
+    private static final String KEY_THICKNESS = "rr_island_thickness";
     private static final String KEY_SURFACE = "rr_island_surface";
     private static final String KEY_RIM_STRENGTH = "rr_island_rim_strength";
     private static final String KEY_SWEEP_GLOW = "rr_island_sweep_glow";
     private static final String KEY_SWEEP_COLOR = "rr_island_sweep_color";
     private static final String KEY_SWEEP_STYLE = "rr_island_sweep_style";
 
+    private static final Uri URI_THICKNESS = Settings.System.getUriFor(KEY_THICKNESS);
     private static final Uri URI_SURFACE = Settings.System.getUriFor(KEY_SURFACE);
     private static final Uri URI_RIM_STRENGTH = Settings.System.getUriFor(KEY_RIM_STRENGTH);
     private static final Uri URI_SWEEP_GLOW = Settings.System.getUriFor(KEY_SWEEP_GLOW);
@@ -68,8 +70,22 @@ public class IslandLookPreference extends Preference {
     private int mAppliedLook;
     private int mAppliedRim;
 
-    private final ContentObserver mStageObserver = new ContentObserver(
-            new Handler(Looper.getMainLooper())) {
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private int mInitialSyncTries;
+
+    private final Runnable mInitialSync = new Runnable() {
+        @Override
+        public void run() {
+            final IslandPreviewView preview = resolvePreview(null);
+            if (preview != null) {
+                syncStage(preview, false);
+            } else if (mObserving && mInitialSyncTries++ < 5) {
+                mHandler.postDelayed(this, 60);
+            }
+        }
+    };
+
+    private final ContentObserver mStageObserver = new ContentObserver(mHandler) {
         @Override
         public void onChange(boolean selfChange, Uri uri) {
             final boolean sweepChanged = URI_SWEEP_COLOR.equals(uri)
@@ -133,6 +149,8 @@ public class IslandLookPreference extends Preference {
             return;
         }
         final ContentResolver resolver = getContext().getContentResolver();
+        resolver.registerContentObserver(URI_THICKNESS, false, mStageObserver,
+                UserHandle.USER_CURRENT);
         resolver.registerContentObserver(URI_SURFACE, false, mStageObserver,
                 UserHandle.USER_CURRENT);
         resolver.registerContentObserver(URI_RIM_STRENGTH, false, mStageObserver,
@@ -144,10 +162,13 @@ public class IslandLookPreference extends Preference {
         resolver.registerContentObserver(URI_SWEEP_STYLE, false, mStageObserver,
                 UserHandle.USER_CURRENT);
         mObserving = true;
+        mInitialSyncTries = 0;
+        mHandler.post(mInitialSync);
     }
 
     @Override
     public void onDetached() {
+        mHandler.removeCallbacks(mInitialSync);
         if (mObserving) {
             getContext().getContentResolver().unregisterContentObserver(mStageObserver);
             mObserving = false;
@@ -196,7 +217,8 @@ public class IslandLookPreference extends Preference {
                 return preview;
             }
         }
-        return mPreview != null ? mPreview.get() : null;
+        final IslandPreviewView bound = mPreview != null ? mPreview.get() : null;
+        return bound != null ? bound : IslandPreviewView.active();
     }
 
     private void syncStage(IslandPreviewView preview, boolean triggerSweep) {
@@ -204,6 +226,8 @@ public class IslandLookPreference extends Preference {
             return;
         }
         final ContentResolver resolver = getContext().getContentResolver();
+        final int thickness = Settings.System.getIntForUser(resolver, KEY_THICKNESS, 100,
+                UserHandle.USER_CURRENT);
         final int surface = Settings.System.getIntForUser(resolver, KEY_SURFACE, 0,
                 UserHandle.USER_CURRENT);
         final int rimStrength = Settings.System.getIntForUser(resolver, KEY_RIM_STRENGTH, 100,
@@ -214,6 +238,7 @@ public class IslandLookPreference extends Preference {
                 UserHandle.USER_CURRENT);
         final int sweepStyle = Settings.System.getIntForUser(resolver, KEY_SWEEP_STYLE, 1,
                 UserHandle.USER_CURRENT);
+        preview.setThickness(thickness);
         preview.setSurface(surface);
         preview.setRimStrength(rimStrength);
         preview.setSweepGlow(sweepGlow);

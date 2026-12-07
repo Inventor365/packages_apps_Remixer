@@ -11,9 +11,11 @@
     <string name="island_preview_all">All</string>
     <string name="island_size">Size</string>
     <string name="island_pill">Pill</string>
-    <string name="island_pill_summary">How long the island is. 100 fills the camera</string>
-    <string name="island_lens">Round part</string>
-    <string name="island_lens_summary">The circle on the camera. 100 matches the cutout, and it stays covered</string>
+    <string name="island_pill_summary">How long the island is. 100 is standard</string>
+    <string name="island_thickness">Thickness</string>
+    <string name="island_thickness_summary">How tall the island is. Lower makes it thinner</string>
+    <string name="island_lens">Camera cutout</string>
+    <string name="island_lens_summary">The circle around the camera cutout. 100 matches the cutout, and it stays covered</string>
     <string name="island_look">Look</string>
     <string name="island_rim">Rim colour</string>
     <string name="island_apply">Apply</string>

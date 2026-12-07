@@ -27,6 +27,15 @@
             app:updatesContinuously="true"
             app:showSeekBarValue="true" />
         <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
+            android:key="rr_island_thickness"
+            android:title="@string/island_thickness"
+            android:summary="@string/island_thickness_summary"
+            android:defaultValue="100"
+            android:max="140"
+            app:min="50"
+            app:updatesContinuously="true"
+            app:showSeekBarValue="true" />
+        <com.resurrection.settings.preferences.SystemSettingSeekBarPreference
             android:key="rr_island_lens"
             android:title="@string/island_lens"
             android:summary="@string/island_lens_summary"
