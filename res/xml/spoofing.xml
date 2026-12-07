@@ -28,6 +28,14 @@
             android:summary="@string/play_integrity_fix_summary"
             android:fragment="com.resurrection.settings.spoof.fragments.miscellaneous.PlayIntegrityFix"
             android:defaultValue="true" />
+
+        <!-- Hide Applist (HMA-OSS) -->
+        <com.resurrection.settings.spoof.preferences.SystemSettingPrimarySwitchPreference
+            android:key="spoof_apphide_enabled"
+            android:title="@string/app_hide_title"
+            android:summary="@string/app_hide_summary"
+            android:fragment="com.resurrection.settings.spoof.fragments.miscellaneous.AppHideSettings"
+            android:defaultValue="true" />
     </PreferenceCategory>
 
     <!-- Device Identity -->

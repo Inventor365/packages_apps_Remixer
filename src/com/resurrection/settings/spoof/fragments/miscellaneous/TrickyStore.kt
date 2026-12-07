@@ -145,6 +145,7 @@ class TrickyStore : SettingsPreferenceFragment() {
         @JvmStatic
         fun resetAllSpoofDefaults(context: Context) {
             val resolver = context.contentResolver
+            Settings.System.putInt(resolver, AppHideClient.MASTER_ENABLED_KEY, 1)
             Settings.Secure.putLong(resolver, PlayIntegrityFix.LAST_AUTO_FETCH_KEY, 0L)
             Settings.Secure.putString(
                 resolver, TARGET_KEY, TrickyStoreAppSettings.buildDefaultTargetSeed())

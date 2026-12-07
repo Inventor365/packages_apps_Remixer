@@ -28,6 +28,7 @@ import java.nio.charset.StandardCharsets
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
@@ -44,6 +45,7 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         ) != 0
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var activeFetchJob: Job? = null
 
     private var activeConfigData: Map<String, String> = emptyMap()
 
@@ -416,48 +418,54 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
     }
 
     private fun fetchDevicesForChannel() {
+        val ctx = context ?: return
         val fetchPref = findPreference<Preference>("pif_fetch_beta") ?: return
-        fetchPref.summary = getString(R.string.pif_fetching)
+        fetchPref.summary = ctx.getString(R.string.pif_fetching)
         fetchPref.isEnabled = false
 
-        scope.launch {
+        activeFetchJob?.cancel()
+        activeFetchJob = scope.launch {
             try {
-                val profiles = withContext(Dispatchers.IO) {
-                    PixelDeviceRepository.getProfiles(requireContext(), true)
+                val devices = withContext(Dispatchers.IO) {
+                    PixelDeviceRepository.fetchAvailableDevices()
                 }
+                val currentCtx = context ?: return@launch
+                if (!isAdded) return@launch
 
-                if (profiles.isEmpty()) {
-                    toast(getString(R.string.pif_failed, getString(R.string.pif_no_devices_found)))
+                if (devices.isEmpty()) {
+                    toast(currentCtx.getString(R.string.pif_failed,
+                        currentCtx.getString(R.string.pif_no_devices_found)))
                     return@launch
                 }
 
                 val currentDevice = android.os.SystemProperties.get(MATCH_DEVICE_PROP, "")
-                val sortedProfiles = profiles.sortedWith(
-                    compareByDescending<PixelDeviceRepository.PixelProfile> {
+                val sortedDevices = devices.sortedWith(
+                    compareByDescending<PixelDeviceRepository.DeviceEntry> {
                         it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME
                     }.thenByDescending {
-                        it.device == currentDevice
+                        it.codename == currentDevice
                     }.thenBy {
                         PixelDeviceRepository.PICKER_ORDER.indexOf(it.codename)
                             .let { idx -> if (idx < 0) Int.MAX_VALUE else idx }
                     }
                 )
-                val modelNames = sortedProfiles.map {
+                val recommendedSuffix = currentCtx.getString(R.string.pif_recommended_suffix)
+                val modelNames = sortedDevices.map {
                     if (it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME) {
-                        "${it.model} — ${getString(R.string.pif_recommended_suffix)}"
+                        "${it.model} — $recommendedSuffix"
                     } else {
                         it.model
                     }
                 }.toTypedArray()
-                val preselectedIndex = sortedProfiles
+                val preselectedIndex = sortedDevices
                     .indexOfFirst { it.codename == PixelDeviceRepository.PIF_DEFAULT_CODENAME }
                     .let { if (it < 0) 0 else it }
 
-                AlertDialog.Builder(requireContext())
+                AlertDialog.Builder(currentCtx)
                     .setTitle(R.string.pif_select_device)
                     .setSingleChoiceItems(modelNames, preselectedIndex) { dialog, which ->
                         dialog.dismiss()
-                        saveProfileAsPif(sortedProfiles[which])
+                        fetchAndSaveDevice(sortedDevices[which])
                     }
                     .setNegativeButton(android.R.string.cancel, null)
                     .show()
@@ -465,53 +473,71 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
                 // The page closed mid-fetch and onDestroy cancelled the scope.
                 throw e
             } catch (e: Exception) {
-                if (isAdded) toast(getString(R.string.pif_failed, e.message ?: ""))
+                context?.let { toast(it.getString(R.string.pif_failed, e.message ?: "")) }
             } finally {
-                // The fetch reads several Google pages and can outlive the page by a minute.
-                if (isAdded) {
-                    fetchPref.summary = getString(R.string.pif_fetch_pixel_beta_summary)
-                    fetchPref.isEnabled = true
+                context?.let {
+                    if (isAdded) {
+                        fetchPref.summary = it.getString(R.string.pif_fetch_pixel_beta_summary)
+                        fetchPref.isEnabled = true
+                    }
                 }
             }
         }
     }
 
-    private fun saveProfileAsPif(profile: PixelDeviceRepository.PixelProfile) {
+    private fun fetchAndSaveDevice(device: PixelDeviceRepository.DeviceEntry) {
+        val ctx = context ?: return
+        val appCtx = ctx.applicationContext
         val fetchPref = findPreference<Preference>("pif_fetch_beta")
-        fetchPref?.summary = getString(R.string.pif_generating)
+        fetchPref?.summary = ctx.getString(R.string.pif_generating)
         fetchPref?.isEnabled = false
 
-        scope.launch {
+        activeFetchJob?.cancel()
+        activeFetchJob = scope.launch {
             try {
-                if (!isPifEnabled) return@launch
-                if (!PixelDeviceRepository.isValidFingerprint(profile.fingerprint)) {
-                    toast(getString(R.string.pif_failed, getString(R.string.pif_invalid_fingerprint)))
+                if (!isAdded || !isPifEnabled) return@launch
+                val profile = withContext(Dispatchers.IO) {
+                    PixelDeviceRepository.fetchProfileForDevice(
+                        appCtx, device.codename, device.model
+                    )
+                }
+                if (profile == null || !PixelDeviceRepository.isValidFingerprint(profile.fingerprint)) {
+                    context?.let {
+                        toast(it.getString(R.string.pif_failed,
+                            it.getString(R.string.pif_invalid_fingerprint)))
+                    }
                     return@launch
                 }
                 val pifJson = buildProfileConfig(
-                    Settings.Secure.getString(requireContext().contentResolver, PIF_CONFIG_KEY),
+                    Settings.Secure.getString(appCtx.contentResolver, PIF_CONFIG_KEY),
                     profile,
                 )
                 withContext(Dispatchers.IO) {
                     Settings.Secure.putString(
-                        requireContext().contentResolver,
+                        appCtx.contentResolver,
                         PIF_CONFIG_KEY,
                         pifJson.toString(2)
                     )
-                    updatePatchDateIfSimple(requireContext().contentResolver, profile.securityPatch)
+                    updatePatchDateIfSimple(appCtx.contentResolver, profile.securityPatch)
+                }
+                if (!isAdded || context == null) {
+                    stopGmsPackages(appCtx)
+                    return@launch
                 }
                 killGmsWithConfirmation {
-                    toast(getString(R.string.pif_fetched_model, profile.model))
+                    context?.let { toast(it.getString(R.string.pif_fetched_model, profile.model)) }
                     refreshStatus()
                 }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                if (isAdded) toast(getString(R.string.pif_failed, e.message ?: ""))
+                context?.let { toast(it.getString(R.string.pif_failed, e.message ?: "")) }
             } finally {
-                if (isAdded) {
-                    fetchPref?.summary = getString(R.string.pif_fetch_pixel_beta_summary)
-                    fetchPref?.isEnabled = true
+                context?.let {
+                    if (isAdded) {
+                        fetchPref?.summary = it.getString(R.string.pif_fetch_pixel_beta_summary)
+                        fetchPref?.isEnabled = true
+                    }
                 }
             }
         }
@@ -554,13 +580,11 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
         }
     }
 
-    private fun stopGmsPackages() {
+    private fun stopGmsPackages(ctx: Context? = context) {
         try {
-            val am = requireContext().getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+            val am = ctx?.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager ?: return
             am.forceStopPackage(VENDING_PACKAGE)
-            am.forceStopPackage(DROIDGUARD_PACKAGE)
             am.forceStopPackage(GMS_PACKAGE)
-            am.forceStopPackage(GMS_PERSISTENT_PACKAGE)
             am.forceStopPackage(RKPD_PACKAGE)
             am.forceStopPackage(GSF_PACKAGE)
             am.forceStopPackage(CONTACT_KEYS_PACKAGE)
