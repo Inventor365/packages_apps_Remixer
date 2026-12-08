@@ -210,6 +210,8 @@ public class RingSyncActivity extends Activity {
                     if (radius(ring) < target() * (1 - GOOD)) {
                         it.remove();
                         miss();
+                        // A third miss ends the game and clears mRings.
+                        if (mState != PLAYING) break;
                     }
                 }
             }
