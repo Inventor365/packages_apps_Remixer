@@ -10,4 +10,16 @@
     <string name="screen_on_time_summary">Show screen-on time since the last full charge on the lock screen while charging and on the Battery Saver tile</string>
     <string name="lockscreen_tap_ambient_title">Tap to show ambient</string>
     <string name="lockscreen_tap_ambient_summary">A tap while the screen is off shows the ambient display instead of waking the phone</string>
+    <string name="lock_category_unlock">Unlocking</string>
+    <string name="unlock_to_home_title">After unlocking</string>
+    <string-array name="unlock_to_home_entries">
+        <item>Return to the last app</item>
+        <item>Go home after a PIN, pattern or password</item>
+        <item>Always go home</item>
+    </string-array>
+    <string-array name="unlock_to_home_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
 </resources>
