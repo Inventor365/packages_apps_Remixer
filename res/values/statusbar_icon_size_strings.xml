@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sb_signal_size_title">Signal icon size</string>
+    <string name="sb_wifi_size_title">Wi-Fi icon size</string>
+    <string name="sb_battery_size_title">Battery size</string>
+    <string name="sb_icon_size_value">%1$d%%</string>
+</resources>
