@@ -153,7 +153,9 @@ public class IslandSettings extends SettingsPreferenceFragment {
 
     private void showSample(int sample) {
         if (sample >= 0 && sample < mSampleNames.length) {
-            mSample.setText(getString(R.string.island_preview, mSampleNames[sample]));
+            // The preview can still tick while the page closes, after the fragment detaches.
+            mSample.setText(mSample.getContext().getString(R.string.island_preview,
+                    mSampleNames[sample]));
         }
     }
 
